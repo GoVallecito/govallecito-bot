@@ -1,4 +1,9 @@
-=== storm watch @ 2026-11-29 04:52 MST ===
-decision: fire=False -- already posted about the 2026-12-02 system and it has not materially escalated
-  window 2026-12-01T00:00 -> 2026-12-03T23:00, 0.5in liquid / 2.8in snow, peak 2026-12-02T07:00
+=== storm watch @ 2026-11-29 16:05 MST ===
+decision: fire=True -- new system peaking 2026-12-03 clears the threshold
+  window 2026-12-01T00:00 -> 2026-12-03T23:00, 0.45in liquid / 2.1in snow, peak 2026-12-03T00:00
+guardrails: BLOCK
+  - draft states a present-tense road surface condition ('The passes stay dry today.') with no live CDOT data behind it -- forecast the roads and the passes, link CDOT for status
+  - draft states a bare percentage ('184%'); this voice never gives one, it names which models disagree instead
+  - first-30-days policy: review everything
+BLOCKED -- nothing published.
 exit=0
