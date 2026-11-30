@@ -38,6 +38,7 @@ scripts/wx/
     snotel.py        NRCS, home station 843, computed basin percent-of-median
     water.py         USGS streamflow + CDSS reservoir
     caic.py          avalanche zone resolution (by name, never hardcoded)
+    site_forecast.py govallecito.com's lake forecast: THE Vallecito high/low
   snowline.py        the signature derivation. Ships UNCALIBRATED, on purpose.
   bundle.py          assembles the day's data with provenance and gaps named
   compose.py         renders the brief, builds the messages
@@ -49,6 +50,31 @@ scripts/wx/
   selftest.py        live endpoint check -- RUN THIS FIRST
 tests/               39 offline tests, no network required
 ```
+
+## One lake forecast, not two
+
+The website's Valley Forecaster (`https://govallecito.com/data/valley-forecast.json`)
+is THE Vallecito high and low. The bot keeps its own Open-Meteo bands for
+Durango, Bayfield and the Weminuche, and keeps Open-Meteo for everything else
+about Vallecito (precip, snow line, gusts), but its Vallecito high and low are
+the site's, so Facebook and the site never print different numbers.
+
+- `sources/site_forecast.py` reads the file, rounds the way the site does
+  (half up), and returns the post's day plus the next two. A file older than
+  3 hours (the site's own limit), malformed, or missing any of those days is
+  MISSING; nothing is invented.
+- `bundle.py` puts it in `bundle["lake_forecast"]`; the brief prints it as
+  "Vallecito (the lake): from govallecito.com's lake forecast" and the
+  Vallecito band prints no temperatures of its own.
+- `guardrails.lake_temp_mismatch()` BLOCKs (one rewrite allowed) any
+  Vallecito / lake / "up here" temperature more than 2 F from the site's
+  value for that day (or outside the site's range plus 2). A decade phrase
+  ("upper 40s") passes only if its bucket holds the site's value. Mirrored in
+  `tools/draft-lint.mjs` rule 10 (it reads `lakeForecast` from the staged
+  draft's front matter); both are pinned to `tools/fixtures/lake-temp-cases.json`.
+- When the site's forecast is MISSING, the brief says so, the Vallecito band
+  falls back to Open-Meteo, and the draft is held for REVIEW. A magistrate
+  approval does not clear that hold (`guardrails.holds_past_panel`).
 
 ## Three things to understand before trusting it
 
