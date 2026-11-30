@@ -451,6 +451,14 @@ def run(slot=None, llm=None, first_30_days=None, site_dir=None, dry_bundle=None,
                     verdict = G.BLOCK
                     reasons = r3 + ["magistrate approved, but the rule gate blocks "
                                     "the approved text"]
+                elif G.holds_past_panel(r3):
+                    # The panel judges writing; it cannot know what the
+                    # website shows. Without the site's lake forecast the
+                    # Vallecito numbers are Open-Meteo's, so a person looks.
+                    verdict = G.REVIEW
+                    reasons = r3 + ["magistrate approved, but govallecito.com's "
+                                    "lake forecast was missing, so this is held "
+                                    "for a person"]
                 else:
                     print(f"MAGISTRATE APPROVED ({panel['reason']}); publishing "
                           "to the website")

@@ -122,7 +122,23 @@ def front_matter(bundle, post_type, title):
         "sources": sorted({(v or {}).get("source") for v in
                            (bundle.get("sources") or {}).values()
                            if (v or {}).get("source")}),
+        # The site's lake high/low the draft was written against, so
+        # tools/draft-lint.mjs rule 10 can check the staged draft without the
+        # bundle. null when the site's forecast was missing that run.
+        "lakeForecast": _lake_front_matter(bundle.get("lake_forecast")),
         "generatedBy": "govallecito-wx",
+    }
+
+
+def _lake_front_matter(lake):
+    if not lake:
+        return None
+    return {
+        "asof": lake.get("asof"),
+        "days": [{"date": d["date"],
+                  "high": {"value": d["high"]["value"], "range": d["high"].get("range")},
+                  "low": {"value": d["low"]["value"], "range": d["low"].get("range")}}
+                 for d in lake.get("days") or []],
     }
 
 

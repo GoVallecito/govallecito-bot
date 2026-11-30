@@ -174,6 +174,153 @@ const UNKNOWABLE = [
   /\blast week\b/i, /\blately\b/i, /\ball month\b/i, /\bin years\b/i
 ];
 
+// --- rule 10: the lake's temperature is govallecito.com's --------------------
+//
+// Mirrors guardrails.lake_temp_mismatch() line for line; both are pinned to
+// tools/fixtures/lake-temp-cases.json, and the parity test runs the corpus
+// through both. Where they disagree, system.md decides and this file is wrong.
+//
+// The site's values come from the draft's front matter (`lakeForecast`, written
+// by scripts/wx/site.py front_matter). A draft without it -- an archived
+// state/drafts file, or a day the site's forecast was missing -- is not checked.
+const LAKE_TOL = 2;
+const LAKE_ANCHOR = /(?<!snotel at )(?<!snotel )\b(?:vallecito\b(?!\s+(?:creek|snotel)\b)|the lake\b|lakeside\b|up here\b|the florida\b(?!\s+road\b))/gi;
+const OTHER_ANCHOR = /\b(?:vallecito\s+(?:creek|snotel)|snotel|durango|animas|the valley|town|bayfield|up the pine|the pine|ignacio|south county|weminuche|high country|up high|the passes|coal bank|molas|red mountain|wolf creek|lizard head|cumbres|elmore|the summits|the peaks|pass level)\b/gi;
+const TEMP_BUCKET = /(?<![\w-])(?:(low|lower|mid|middle|upper|high)(?:[- ]?(?:to|or)[- ]?(low|lower|mid|middle|upper|high))?[- ])?(single digits|teens|([1-9])0'?s)\b/gid;
+const TEMP_NOT_UNIT = `(?!\\d|[.,:]\\d|['"%]|\\s*(?:%|percent|in\\b|inch|ft\\b|feet|cfs|mph|am\\b|pm\\b)|s\\b)`;
+const TEMP_DEGREE = /(?<![\w.,/:-])(-?\d{1,3})(?:\s*(?:-|to|and)\s*(-?\d{1,3}))?\s*(?:°\s*F?|degrees?\b|deg\b|F\b)/gid;
+const TEMP_AFTER_KIND = new RegExp(`\\b(?:highs?|lows?|high temps?|low temps?|tops? out|topping out|bottoms? out|bottoming out)\\b(?:\\s+(?:of|in|the|near|around|about|at|right|only|just|up|to|into|reaching|somewhere|maybe|probably|close|between|roughly|a|for))*\\s+(-?\\d{1,3})(?:\\s*(?:-|to|and)\\s*(-?\\d{1,3}))?${TEMP_NOT_UNIT}`, 'gid');
+const TEMP_BETWEEN = new RegExp(`\\bbetween\\s+(-?\\d{1,3})\\s+and\\s+(-?\\d{1,3})${TEMP_NOT_UNIT}`, 'gid');
+const TEMP_BEFORE_ANCHOR = /(?<![\w.,/:-])(-?\d{1,3})\s+(?=(?:up here|at the lake|on the lake|by the lake|at vallecito|lakeside)\b)/gid;
+const TEMP_CONTEXT = /\b(?:highs?|lows?|temps?|temperatures?|degrees|warm\w*|cold\w*|chilly|freez\w*|tops? out|bottoms? out)\b|°/i;
+const WIND_BEFORE = /\b(?:gusts?|gusting|winds?|mph)\b/i;
+const KIND_WORD = /(?<!up )\b(?:(highs?|tops? out|topping out)|(lows?|bottoms? out|bottoming out))\b(?!\s+(?:country|weminuche|terrain|elevations?|ground|clouds?|end|pressure|water)\b)(?![- ]?(?:to|or)[- ]?(?:low|lower|mid|middle|upper|high)\b)/gi;
+const DAY_WORD = /\b(?:(sunday|monday|tuesday|wednesday|thursday|friday|saturday)|(tomorrow)|(tonight|overnight)|(today|this morning|this afternoon)|(next week|this weekend|the weekend|later this week|later in the week|late week))\b/gi;
+const TEMP_CLAUSE_BREAK = /,|;|\s(?:and|but)\s/gi;
+
+function bucketBounds(mod, mod2, body, digit) {
+  body = body.toLowerCase();
+  if (body === 'single digits') return [0, 9];
+  const base = body === 'teens' ? 10 : Number(digit) * 10;
+  const one = m => {
+    m = (m || '').toLowerCase();
+    if (m === 'low' || m === 'lower') return [base, base + 3];
+    if (m === 'mid' || m === 'middle') return [base + 3, base + 7];
+    if (m === 'upper' || m === 'high') return [base + 7, base + 9];
+    return [base, base + 9];
+  };
+  const a = one(mod), b = mod2 ? one(mod2) : a;
+  return [Math.min(a[0], b[0]), Math.max(a[1], b[1])];
+}
+
+function tempTokens(s) {
+  const toks = [];
+  const free = (a, b) => toks.every(t => b <= t.start || a >= t.end);
+  for (const m of s.matchAll(TEMP_BUCKET)) {
+    if (WIND_BEFORE.test(s.slice(Math.max(0, m.index - 25), m.index))) continue;
+    const end = m.index + m[0].length;
+    if (free(m.index, end)) toks.push({ start: m.index, end, bucket: bucketBounds(m[1], m[2], m[3], m[4]) });
+  }
+  const hasContext = TEMP_CONTEXT.test(s);
+  for (const [rx, always] of [[TEMP_DEGREE, true], [TEMP_AFTER_KIND, true], [TEMP_BETWEEN, false], [TEMP_BEFORE_ANCHOR, false]]) {
+    if (!always && !hasContext) continue;
+    for (const m of s.matchAll(rx)) {
+      const a = m.indices[1][0];
+      let b = m[2] !== undefined && m.indices[2] ? m.indices[2][1] : m.indices[1][1];
+      if (rx === TEMP_DEGREE) b = m.index + m[0].length;
+      if (!free(a, b)) continue;
+      let nums = [m[1], m[2]].filter(x => x !== undefined).map(Number);
+      if (/^\s+below\b/i.test(s.slice(m.index + m[0].length))) nums = nums.map(n => -Math.abs(n));
+      if (!nums.length || nums.some(n => n < -40 || n > 110)) continue;
+      toks.push({ start: a, end: b, nums });
+    }
+  }
+  return toks.sort((x, y) => x.start - y.start);
+}
+
+function dayChoice(m, days) {
+  if (m[1]) {
+    const want = m[1].toLowerCase();
+    const i = days.findIndex(d => {
+      const [y, mo, dd] = d.date.split('-').map(Number);
+      return WEEKDAYS[new Date(Date.UTC(y, mo - 1, dd)).getUTCDay()].toLowerCase() === want;
+    });
+    return i >= 0 ? [i] : null;
+  }
+  if (m[2]) return [1];
+  if (m[3]) return [0, 1];
+  if (m[4]) return [0];
+  return null;
+}
+
+function clauseSpan(s, pos) {
+  const br = [...s.matchAll(TEMP_CLAUSE_BREAK)];
+  const start = Math.max(0, ...br.filter(m => m.index + m[0].length <= pos).map(m => m.index + m[0].length));
+  const nxt = br.filter(m => m.index >= pos).map(m => m.index);
+  return [start, nxt.length ? Math.min(...nxt) : s.length];
+}
+
+function tempSupported(tok, cands) {
+  if (tok.bucket) {
+    const [lo, hi] = tok.bucket;
+    return cands.some(([d, k]) => lo <= d[k].value && d[k].value <= hi);
+  }
+  return tok.nums.every(n => cands.some(([d, k]) => {
+    const side = d[k], rng = side.range;
+    return Math.abs(n - side.value) <= LAKE_TOL || (rng && rng[0] - LAKE_TOL <= n && n <= rng[1] + LAKE_TOL);
+  }));
+}
+
+function lakeTempMismatch(days, text, forDate) {
+  if (!Array.isArray(days) || !days.length) return null;
+  if (forDate && days[0].date !== forDate) return null;
+  for (const para of text.split(/\n\s*\n/)) {
+    let zone = null, dayCtx = [0];
+    for (const line of para.split('\n')) {
+      for (const s of line.trim().split(/(?<=[.!?])\s+/)) {
+        if (!s) continue;
+        const anchors = [...[...s.matchAll(LAKE_ANCHOR)].map(m => [m.index, 'lake']),
+                         ...[...s.matchAll(OTHER_ANCHOR)].map(m => [m.index, 'other'])]
+          .sort((x, y) => x[0] - y[0] || (x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : 0));
+        const toks = tempTokens(s);
+        const mk = s.split('');
+        for (const t of toks) for (let i = t.start; i < t.end; i++) mk[i] = ' ';
+        const masked = mk.join('');
+        const dayWords = [...s.matchAll(DAY_WORD)];
+        for (const t of toks) {
+          const [c0, c1] = clauseSpan(s, t.start);
+          const after = anchors.filter(([p]) => t.end <= p && p < c1).map(([, z]) => z);
+          const before = anchors.filter(([p]) => p < t.start).map(([, z]) => z);
+          // An anchor earlier in the SAME clause is nearer than one after it: "Durango tops out near 55 while the lake ..."
+          const inClause = anchors.filter(([p]) => c0 <= p && p < t.start).map(([, z]) => z);
+          const tz = inClause.length ? inClause[inClause.length - 1] : after.length ? after[0] : before.length ? before[before.length - 1] : zone;
+          if (tz !== 'lake') continue;
+          const prior = dayWords.filter(m => m.index < t.start);
+          let idx = prior.length ? dayChoice(prior[prior.length - 1], days) : dayCtx;
+          if (idx === null) continue;
+          idx = idx.filter(i => i < days.length);
+          if (!idx.length) continue;
+          const bk = [...masked.slice(c0, t.start).matchAll(KIND_WORD)];
+          const ak = [...masked.slice(t.end, c1).matchAll(KIND_WORD)];
+          const km = bk.length ? bk[bk.length - 1] : ak.length ? ak[0] : null;
+          const kinds = km ? [km[1] ? 'high' : 'low'] : ['high', 'low'];
+          const cands = idx.flatMap(i => kinds.map(k => [days[i], k]));
+          if (!tempSupported(t, cands)) {
+            return {
+              phrase: s.slice(t.start, t.end).trim(), sentence: s,
+              site: cands.map(([d, k]) => `${d.date} ${k} ${d[k].value}` +
+                (d[k].range ? ` (range ${d[k].range[0]}-${d[k].range[1]})` : '')).join(', '),
+            };
+          }
+        }
+        if (anchors.length) zone = anchors[anchors.length - 1][1];
+        if (dayWords.length) dayCtx = dayChoice(dayWords[dayWords.length - 1], days);
+      }
+    }
+  }
+  return null;
+}
+
 // --- parsing ----------------------------------------------------------------
 
 function parseDraft(raw) {
@@ -361,6 +508,15 @@ function lint(raw, dateStr, historyDir) {
       if (close && jaccard(close, closingOf(pb)) >= 0.6)
         fails.push(['repeat-close', `Closing line repeats ${f}: ${q(close)}`]);
     }
+  }
+
+  // 10. A Vallecito temperature must be govallecito.com's (see lakeTempMismatch).
+  const lake = meta.lakeForecast;
+  if (lake && Array.isArray(lake.days)) {
+    const bad = lakeTempMismatch(lake.days, text, meta.forDate || dateStr);
+    if (bad)
+      fails.push(['lake-temp', `Vallecito temperature ${q(bad.phrase)} does not match ` +
+        `govallecito.com's lake forecast (${bad.site}): ${q(bad.sentence)}`]);
   }
 
   return { fails, warns, stats: { sentences: S.length, personal: personal.length, words: norm(text).length } };

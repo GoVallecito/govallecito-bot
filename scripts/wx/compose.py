@@ -154,6 +154,51 @@ def _stamp_time_lines(bundle, post_type):
             "     not when you are writing. It is never the COMPOSED AT time below."]
 
 
+LAKE_LABEL = "Vallecito (the lake): from govallecito.com's lake forecast"
+
+
+def _lake_forecast_lines(bundle):
+    """The site's lake high and low, or the loud statement that it is missing.
+
+    Always one of the two. The bundle records the source either way, so a
+    bundle with neither (a hand-built test dict) prints nothing.
+    """
+    lake = bundle.get("lake_forecast")
+    src = (bundle.get("sources") or {}).get("site_forecast")
+    if lake:
+        L = [f"{LAKE_LABEL.upper()} (as of {lake.get('asof')}). THESE are the "
+             "Vallecito high and low.",
+             "govallecito.com prints these exact numbers, so the post must too:"]
+        for d in lake.get("days") or []:
+            def side(name):
+                x = d[name]
+                rng = x.get("range")
+                return (f"{name} {x['value']}"
+                        + (f" (range {rng[0]}-{rng[1]})" if rng else ""))
+            L.append(f"  {d['weekday']} {d['date']}: {side('high')}, {side('low')}")
+        L += [
+            "  -> Quote a Vallecito, lake or 'up here' temperature EXACTLY as given:",
+            "     'a high of 47', 'down to 22 by morning'. When a number is given, do",
+            "     not round it into 'upper 40s' or 'mid 40s'. Where a range is given",
+            "     you may say 'between 42 and 46' instead of the single number.",
+            "  -> Durango, Bayfield and the Weminuche keep their own numbers from the",
+            "     bands below. Only the lake's high and low come from here.",
+            "",
+        ]
+        return L
+    if src is not None and not src.get("ok"):
+        return [
+            "VALLECITO (THE LAKE): GOVALLECITO.COM'S LAKE FORECAST IS UNAVAILABLE "
+            f"({src.get('error')}).",
+            "  -> The Vallecito temperatures in the band below are Open-Meteo's, not",
+            "     the website's, and may not match what govallecito.com shows. This",
+            "     draft will be held for a person to check before it goes anywhere.",
+            "  -> Do not mention the website's forecast and do not guess its numbers.",
+            "",
+        ]
+    return []
+
+
 def render_bundle(bundle, post_type="school_call"):
     """Turn the bundle into the compact brief the model actually reads."""
     L = []
@@ -271,6 +316,11 @@ def render_bundle(bundle, post_type="school_call"):
                   f"[{t['feet_above_snow_line']:+d} ft vs line]")
         A("")
 
+    # --- the lake's own high and low: govallecito.com's number ---
+    for line in _lake_forecast_lines(bundle):
+        A(line)
+    lake_from_site = bool(bundle.get("lake_forecast"))
+
     # --- per-band forecast ---
     A("FORECAST BY ELEVATION BAND (Open-Meteo, elevation-corrected):")
     for key in C.BAND_ORDER:
@@ -282,13 +332,19 @@ def render_bundle(bundle, post_type="school_call"):
         A(f"  {b['label']} ({b['elevation_ft']} ft, zone {b['nws_zone']}):")
         A(f"    next 48h totals: {s.get('total_snow_in', 0)}in snow, "
           f"{s.get('total_precip_in', 0)}in liquid")
-                   
+        # Vallecito's temperatures are NOT printed here when the site's are
+        # in hand. Two sets of lake temperatures in one brief is how a post
+        # ends up quoting the one the website does not show.
+        no_temps = key == "vallecito" and lake_from_site
+        if no_temps:
+            A("    temperatures: NOT HERE. Use the VALLECITO (THE LAKE) high and "
+              "low above, and only those.")
         for blk in (s.get("blocks") or [])[:8]:
-            A(f"    {blk['from']} -> {blk['to']}: "
-              f"{blk['temp_f_min']}-{blk['temp_f_max']}F, "
+            temp = ("" if no_temps
+                    else f"{blk['temp_f_min']}-{blk['temp_f_max']}F, ")
+            A(f"    {blk['from']} -> {blk['to']}: {temp}"
               f"snow {blk['snow_in']}in, liquid {blk['precip_in']}in, "
               f"gusts {gust_range(blk['gust_mph_max'] or 0)}mph, pop {blk['pop_max']}%")
-                            
     A("")
 
     # --- model disagreement: this IS the uncertainty statement ---

@@ -546,6 +546,307 @@ FLORIDA_MISPRONUNCIATION = re.compile(
     r"\bflor[-\s]+i?h?[-\s]*d(?:a|uh)\b", re.IGNORECASE)
 
 
+# --- the lake's temperature is govallecito.com's ------------------------------
+#
+# THE RULE. The site's Valley Forecaster is THE Vallecito high and low; the
+# brief hands it over in the VALLECITO (THE LAKE) block and system.md tells the
+# writer to quote it exactly. This is the backstop. Any explicit temperature
+# the draft gives for Vallecito, the lake or "up here" must be within
+# LAKE_TEMP_TOLERANCE_F of the site's value for that day (or inside the site's
+# range, with the same slack). A decade phrase ("upper 40s") passes only when
+# its bucket contains the site's value. Durango, Bayfield and the Weminuche are
+# not touched: they are the bot's own Open-Meteo numbers.
+#
+# MIRRORED in tools/draft-lint.mjs rule 10, case for case, and both are pinned
+# to tools/fixtures/lake-temp-cases.json. Where they disagree, system.md
+# decides and the linter is the one that is wrong.
+#
+# HOW A NUMBER IS TIED TO THE LAKE, because this persona writes one zone per
+# paragraph and rarely repeats the zone name in each sentence:
+#   0. the last anchor BEFORE it in the same clause ("Durango tops out near
+#      55 while the lake ..." is Durango's 55), else
+#   1. an anchor AFTER the number in the same clause ("47 up here"), else
+#   2. the last anchor BEFORE it in the sentence, else
+#   3. the last anchor in an earlier sentence of the same paragraph.
+# A paragraph starts with no zone, so an unanchored number is never checked.
+# WHICH DAY: the last day word before it (sentence, then paragraph), default
+# the day the post is for. "tonight"/"overnight" may mean that day or the next.
+# A day outside the site's window, or a vague one ("next week"), is unchecked:
+# a false BLOCK on a sentence the site cannot speak to burns the morning.
+# WHICH SIDE: the nearest "high(s)"/"low(s)" in the clause, else either.
+
+LAKE_TEMP_TOLERANCE_F = 2
+
+_LAKE_ANCHOR = re.compile(
+    r"(?<!snotel at )(?<!snotel )"
+    r"\b(?:vallecito\b(?!\s+(?:creek|snotel)\b)|the lake\b|lakeside\b|"
+    r"up here\b|the florida\b(?!\s+road\b))", re.IGNORECASE)
+_OTHER_ANCHOR = re.compile(
+    r"\b(?:vallecito\s+(?:creek|snotel)|snotel|durango|animas|the valley|town|"
+    r"bayfield|up the pine|the pine|ignacio|south county|weminuche|"
+    r"high country|up high|the passes|coal bank|molas|red mountain|wolf creek|"
+    r"lizard head|cumbres|elmore|the summits|the peaks|pass level)\b",
+    re.IGNORECASE)
+
+# "low to mid 50s" and "mid-to-upper 40s" are one phrase whose bucket is the
+# union of the two modifiers; reading only the second one blocked honest copy.
+_TEMP_BUCKET = re.compile(
+    r"(?<![\w-])(?:(low|lower|mid|middle|upper|high)"
+    r"(?:[- ]?(?:to|or)[- ]?(low|lower|mid|middle|upper|high))?[- ])?"
+    r"(single digits|teens|([1-9])0'?s)\b", re.IGNORECASE)
+_TEMP_NOT_UNIT = (r"""(?!\d|[.,:]\d|['"%]|\s*(?:%|percent|in\b|inch|ft\b|"""
+                  r"""feet|cfs|mph|am\b|pm\b)|s\b)""")
+_TEMP_DEGREE = re.compile(
+    r"(?<![\w.,/:-])(-?\d{1,3})(?:\s*(?:-|to|and)\s*(-?\d{1,3}))?"
+    r"\s*(?:°\s*F?|degrees?\b|deg\b|F\b)", re.IGNORECASE)
+_TEMP_AFTER_KIND = re.compile(
+    r"\b(?:highs?|lows?|high temps?|low temps?|tops? out|topping out|"
+    r"bottoms? out|bottoming out)\b"
+    r"(?:\s+(?:of|in|the|near|around|about|at|right|only|just|up|to|into|"
+    r"reaching|somewhere|maybe|probably|close|between|roughly|a|for))*"
+    r"\s+(-?\d{1,3})(?:\s*(?:-|to|and)\s*(-?\d{1,3}))?" + _TEMP_NOT_UNIT,
+    re.IGNORECASE)
+# These two only count in a sentence that is about temperature at all.
+_TEMP_BETWEEN = re.compile(
+    r"\bbetween\s+(-?\d{1,3})\s+and\s+(-?\d{1,3})" + _TEMP_NOT_UNIT,
+    re.IGNORECASE)
+_TEMP_BEFORE_ANCHOR = re.compile(
+    r"(?<![\w.,/:-])(-?\d{1,3})\s+(?=(?:up here|at the lake|on the lake|"
+    r"by the lake|at vallecito|lakeside)\b)", re.IGNORECASE)
+_TEMP_CONTEXT = re.compile(
+    r"\b(?:highs?|lows?|temps?|temperatures?|degrees|warm\w*|cold\w*|chilly|"
+    r"freez\w*|tops? out|bottoms? out)\b|°", re.IGNORECASE)
+_WIND_BEFORE = re.compile(r"\b(?:gusts?|gusting|winds?|mph)\b", re.IGNORECASE)
+
+# Not "low"/"high" as half of a compound bucket ("low to mid 50s"): that is
+# the size of the number, not which end of the day it is.
+_KIND_WORD = re.compile(
+    r"(?<!up )\b(?:(highs?|tops? out|topping out)|"
+    r"(lows?|bottoms? out|bottoming out))\b"
+    r"(?!\s+(?:country|weminuche|terrain|elevations?|ground|clouds?|end|"
+    r"pressure|water)\b)"
+    r"(?![- ]?(?:to|or)[- ]?(?:low|lower|mid|middle|upper|high)\b)",
+    re.IGNORECASE)
+_DAY_WORD = re.compile(
+    r"\b(?:(sunday|monday|tuesday|wednesday|thursday|friday|saturday)|"
+    r"(tomorrow)|(tonight|overnight)|(today|this morning|this afternoon)|"
+    r"(next week|this weekend|the weekend|later this week|later in the week|"
+    r"late week))\b", re.IGNORECASE)
+_TEMP_CLAUSE_BREAK = re.compile(r",|;|\s(?:and|but)\s", re.IGNORECASE)
+_WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday",
+             "saturday", "sunday"]
+
+
+def _bucket_bounds(mod, mod2, body, digit):
+    body = body.lower()
+    if body == "single digits":
+        return 0, 9
+    base = 10 if body == "teens" else int(digit) * 10
+
+    def one(m):
+        m = (m or "").lower()
+        if m in ("low", "lower"):
+            return base, base + 3
+        if m in ("mid", "middle"):
+            return base + 3, base + 7
+        if m in ("upper", "high"):
+            return base + 7, base + 9
+        return base, base + 9
+    a = one(mod)
+    b = one(mod2) if mod2 else a
+    return min(a[0], b[0]), max(a[1], b[1])
+
+
+def _temp_tokens(sentence):
+    """Temperature mentions in one sentence: dicts with start, end, and
+    either `bucket` (lo, hi) or `nums` [int, ...]. Non-overlapping, bucket
+    phrases first."""
+    toks = []
+
+    def free(a, b):
+        return all(b <= t["start"] or a >= t["end"] for t in toks)
+
+    def nums_of(m, end):
+        out = []
+        for g in range(1, m.re.groups + 1):
+            if m.group(g) is not None:
+                out.append(int(m.group(g)))
+        if re.match(r"\s+below\b", sentence[end:], re.IGNORECASE):
+            out = [-abs(n) for n in out]
+        return out
+
+    for m in _TEMP_BUCKET.finditer(sentence):
+        if _WIND_BEFORE.search(sentence[max(0, m.start() - 25):m.start()]):
+            continue
+        if free(m.start(), m.end()):
+            toks.append({"start": m.start(), "end": m.end(),
+                         "bucket": _bucket_bounds(m.group(1), m.group(2),
+                                                   m.group(3), m.group(4))})
+    contextual = [(_TEMP_DEGREE, True), (_TEMP_AFTER_KIND, True),
+                  (_TEMP_BETWEEN, False), (_TEMP_BEFORE_ANCHOR, False)]
+    has_context = bool(_TEMP_CONTEXT.search(sentence))
+    for rx, always in contextual:
+        if not always and not has_context:
+            continue
+        for m in rx.finditer(sentence):
+            a = m.start(1)
+            b = (m.end(2) if m.re.groups >= 2 and m.group(2) is not None
+                 else m.end(1))
+            if rx is _TEMP_DEGREE:
+                b = m.end()
+            if not free(a, b):
+                continue
+            nums = nums_of(m, m.end())
+            if not nums or any(n < -40 or n > 110 for n in nums):
+                continue
+            toks.append({"start": a, "end": b, "nums": nums})
+    toks.sort(key=lambda t: t["start"])
+    return toks
+
+
+def _day_choice(m, days, post_for_date):
+    """The candidate day indexes a day word points at, or None (unchecked)."""
+    import datetime as _dt
+    if m.group(1):
+        want = m.group(1).lower()
+        for i, d in enumerate(days):
+            wd = _WEEKDAYS[_dt.date.fromisoformat(d["date"]).weekday()]
+            if wd == want:
+                return [i]
+        return None
+    if m.group(2):
+        return [1]
+    if m.group(3):
+        return [0, 1]
+    if m.group(4):
+        return [0]
+    return None
+
+
+def _clause_span(sentence, pos):
+    starts = [0] + [m.end() for m in _TEMP_CLAUSE_BREAK.finditer(sentence)
+                    if m.end() <= pos]
+    start = max(starts)
+    nxt = [m.start() for m in _TEMP_CLAUSE_BREAK.finditer(sentence)
+           if m.start() >= pos]
+    return start, (min(nxt) if nxt else len(sentence))
+
+
+def lake_temp_mismatch(days, text, post_for_date):
+    """The first lake temperature the site does not support, or None.
+
+    `days` is the site's days as bundle["lake_forecast"]["days"] carries them
+    (date, high/low {value, range}). Returns a dict: phrase, sentence, date,
+    kind, site (the site's value(s) it was checked against).
+    """
+    if not days:
+        return None
+    if post_for_date and days[0]["date"] != post_for_date:
+        # The window must start on the post's own day; parse() guarantees it.
+        return None
+    body = text or ""
+    if body.lstrip().startswith("---"):
+        parts = body.lstrip().split("---", 2)
+        if len(parts) == 3:
+            body = parts[2]
+    for para in re.split(r"\n\s*\n", body):
+        zone = None
+        day_ctx = [0]
+        for line in para.split("\n"):
+            for sentence in _SENTENCE_SPLIT.split(line.strip()):
+                if not sentence:
+                    continue
+                anchors = sorted(
+                    [(m.start(), "lake") for m in _LAKE_ANCHOR.finditer(sentence)]
+                    + [(m.start(), "other") for m in _OTHER_ANCHOR.finditer(sentence)])
+                toks = _temp_tokens(sentence)
+                masked = list(sentence)
+                for t in toks:
+                    for i in range(t["start"], t["end"]):
+                        masked[i] = " "
+                masked = "".join(masked)
+                day_words = list(_DAY_WORD.finditer(sentence))
+                for t in toks:
+                    c0, c1 = _clause_span(sentence, t["start"])
+                    after = [z for p, z in anchors if t["end"] <= p < c1]
+                    before = [z for p, z in anchors if p < t["start"]]
+                    # An anchor earlier in the SAME clause is nearer than one
+                    # after it: "Durango tops out near 55 while the lake ...".
+                    in_clause = [z for p, z in anchors if c0 <= p < t["start"]]
+                    tz = (in_clause[-1] if in_clause else
+                          after[0] if after else (before[-1] if before else zone))
+                    if tz != "lake":
+                        continue
+                    prior = [m for m in day_words if m.start() < t["start"]]
+                    idx = _day_choice(prior[-1], days, post_for_date) if prior else day_ctx
+                    if idx is None:
+                        continue
+                    idx = [i for i in idx if i < len(days)]
+                    if not idx:
+                        continue
+                    kinds = None
+                    before_k = [m for m in _KIND_WORD.finditer(masked[c0:t["start"]])]
+                    after_k = [m for m in _KIND_WORD.finditer(masked[t["end"]:c1])]
+                    km = before_k[-1] if before_k else (after_k[0] if after_k else None)
+                    if km is not None:
+                        kinds = ["high"] if km.group(1) else ["low"]
+                    else:
+                        kinds = ["high", "low"]
+                    cands = [(days[i], k) for i in idx for k in kinds]
+                    ok = _temp_supported(t, cands)
+                    if not ok:
+                        d0 = cands[0][0]
+                        return {
+                            "phrase": sentence[t["start"]:t["end"]].strip(),
+                            "sentence": sentence,
+                            "date": d0["date"],
+                            "kind": "/".join(kinds),
+                            "site": ", ".join(f"{d['date']} {k} {d[k]['value']}"
+                                              + (f" (range {d[k]['range'][0]}-"
+                                                 f"{d[k]['range'][1]})"
+                                                 if d[k].get("range") else "")
+                                              for d, k in cands),
+                        }
+                if anchors:
+                    zone = anchors[-1][1]
+                if day_words:
+                    last = _day_choice(day_words[-1], days, post_for_date)
+                    day_ctx = last
+    return None
+
+
+def _temp_supported(tok, cands):
+    if "bucket" in tok:
+        lo, hi = tok["bucket"]
+        return any(lo <= d[k]["value"] <= hi for d, k in cands)
+    tol = LAKE_TEMP_TOLERANCE_F
+    for n in tok["nums"]:
+        good = False
+        for d, k in cands:
+            side = d[k]
+            if abs(n - side["value"]) <= tol:
+                good = True
+            rng = side.get("range")
+            if rng and rng[0] - tol <= n <= rng[1] + tol:
+                good = True
+        if not good:
+            return False
+    return True
+
+
+SITE_FORECAST_MISSING = "lake forecast from govallecito.com unavailable"
+
+
+def holds_past_panel(reasons):
+    """Reasons that a magistrate approval does not clear.
+
+    The panel can judge writing; it cannot know what the website shows. With
+    the site's lake forecast missing, the Vallecito numbers are Open-Meteo's
+    and may contradict the site, so a person sees it first.
+    """
+    return any(r.startswith(SITE_FORECAST_MISSING) for r in reasons or [])
+
+
 def evaluate(bundle, draft_text, *, first_30_days=False, calibrated=False):
     """Returns (verdict, reasons). Most severe verdict wins."""
     reasons = []
@@ -588,6 +889,19 @@ def evaluate(bundle, draft_text, *, first_30_days=False, calibrated=False):
                  f"draft attributes a reading to the gauge or stake ({stray!r}) "
                  "that no hand-entered observation supports; there is nothing "
                  "in state/home_gauge.json for this date")
+
+    # The lake's high and low are govallecito.com's. See lake_temp_mismatch.
+    lake = bundle.get("lake_forecast")
+    if lake:
+        bad = lake_temp_mismatch(lake.get("days"), draft_text,
+                                 bundle.get("post_for_date") or lake["days"][0]["date"])
+        if bad:
+            escalate(BLOCK,
+                     f"draft gives a Vallecito temperature ({bad['phrase']!r}, "
+                     f"in {bad['sentence']!r}) that does not match "
+                     f"govallecito.com's lake forecast ({bad['site']}); quote "
+                     "the site's number exactly, or a range only where the "
+                     "site gives one")
 
     # Road status without a road-status source.
     if not bundle.get("roads"):
@@ -642,6 +956,13 @@ def evaluate(bundle, draft_text, *, first_30_days=False, calibrated=False):
     tells = _san.has_tells(draft_text)
     if tells:
         escalate(BLOCK, f"draft still contains {', '.join(tells)} after sanitising")
+
+    # --- the site's lake forecast is missing: REVIEW ----------------------
+    if "site_forecast" in (bundle.get("missing") or []):
+        err = ((bundle.get("sources") or {}).get("site_forecast") or {}).get("error")
+        escalate(REVIEW, f"{SITE_FORECAST_MISSING} ({err}); the Vallecito "
+                         "high and low came from Open-Meteo and may not match "
+                         "what the website shows")
 
     # --- life safety: REVIEW ---------------------------------------------
     if bundle.get("life_safety_alerts"):
@@ -804,6 +1125,12 @@ def correction_note(reasons):
         "'Gusts 15-25 this afternoon' is right. 'Gusts to 15mph' is not.\n\n"
         "On model names, if that is what was flagged: the only models in "
         "your data are the Euro, GFS, ICON and GEM. Name one of those.\n\n"
+        "On a Vallecito temperature, if that is what was flagged: the lake's "
+        "high and low are the numbers in the VALLECITO (THE LAKE) block, the "
+        "same ones govallecito.com prints. Quote them exactly, 'a high of 47', "
+        "never a decade phrase that does not contain the number and never a "
+        "figure from anywhere else. A range like 'between 42 and 46' only "
+        "where the block gives one.\n\n"
         "Return only the post."
     )
 

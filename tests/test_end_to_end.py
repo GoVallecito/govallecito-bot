@@ -31,7 +31,33 @@ def _scaled(band):
     return p
 
 
-def fake_fetchers(*, break_band=None, life_safety=False, snotel_ok=True):
+def fake_site_forecast(site_ok=True, high=47, low=22):
+    """The govallecito.com lake forecast, built around whatever date the bundle
+    asks for, so the stub never goes stale against the real clock."""
+    from wx.sources import site_forecast as SF
+    import datetime as _dt
+
+    def fetch(start_date, now=None, **_kw):
+        if not site_ok:
+            return SourceResult(False, source=SF.SOURCE, url=SF.URL,
+                                error="simulated outage")
+        now = now or _dt.datetime.now(_dt.timezone.utc)
+        start = _dt.date.fromisoformat(start_date)
+        payload = {
+            "asof": (now - _dt.timedelta(minutes=20)).isoformat(),
+            "mode": "watching",
+            "correctionGate": {"open": False, "reason": "test"},
+            "daily7": [{"date": (start + _dt.timedelta(days=i)).isoformat(),
+                        "high": {"value": high - i, "raw": high - i},
+                        "low": {"value": low - i, "raw": low - i},
+                        "precipPct": 10, "icon": "clear"} for i in range(7)],
+        }
+        return SF.fetch(start_date, now=now, get=lambda url: payload)
+    return fetch
+
+
+def fake_fetchers(*, break_band=None, life_safety=False, snotel_ok=True,
+                  site_ok=True, site_high=47, site_low=22):
     def alerts():
         data = []
         if life_safety:
@@ -108,6 +134,9 @@ def fake_fetchers(*, break_band=None, life_safety=False, snotel_ok=True):
                            "elevation_ft": 10857, "snow_in": 14.0, "precip_in": 1.1,
                            "gust_mph_max": 30, "temp_f_min": 16},
         }, source="Pass forecast (stub)"),
+        # Stubbed for the same reason: never let a test reach govallecito.com.
+        "site_forecast": fake_site_forecast(site_ok=site_ok, high=site_high,
+                                            low=site_low),
     }
 
 

@@ -408,3 +408,85 @@ test('both gates reach the same verdict on every case', () => {
     disagreements.join('\n'));
 });
 
+
+// --- rule 10: the lake's temperature is govallecito.com's ------------------
+//
+// tools/fixtures/lake-temp-cases.json is the shared corpus for this rule, run
+// here through rule 10 and through guardrails.lake_temp_mismatch() via
+// tools/lake-gate-probe.py. Same arrangement as the road corpus above, for the
+// same reason: this is the suite CI runs.
+
+test('lake-temp.md trips exactly lake-temp ("low 50s" against the site\'s 47)', () => {
+  const r = run('lake-temp.md');
+  assert.equal(r.code, 1);
+  assert.deepEqual(r.fails, ['lake-temp']);
+});
+
+test('lake-temp-ok.md passes ("upper 40s" and "47" against the site\'s 47)', () => {
+  const r = run('lake-temp-ok.md');
+  assert.equal(r.code, 0);
+  assert.deepEqual(r.fails, []);
+});
+
+test('without lakeForecast in the front matter rule 10 checks nothing', () => {
+  // clean.md says nothing about the lake's temperature either way; this one
+  // says something the site would reject, and with no site values it passes.
+  const tmp = join(FIX, 'lake-temp-nosite.md');
+  writeFileSync(tmp, readFileSync(join(FIX, 'lake-temp.md'), 'utf8')
+    .replace(/^lakeForecast: .*\n/m, ''));
+  try {
+    const r = run('lake-temp-nosite.md');
+    assert.deepEqual(r.fails, []);
+  } finally { rmSync(tmp); }
+});
+
+const LAKE = JSON.parse(readFileSync(join(FIX, 'lake-temp-cases.json'), 'utf8'));
+
+function lakeVerdict(name, text) {
+  const tmp = join(FIX, name);
+  writeFileSync(tmp, `---\ntitle: "t"\nforDate: "${LAKE.forDate}"\npostType: "school_call"\n` +
+    `lakeForecast: ${JSON.stringify({ asof: 'x', days: LAKE.days })}\n---\n\n${text}\n`);
+  try {
+    const r = spawnSync(process.execPath,
+      [LINT, tmp, `--date=${LAKE.forDate}`, '--history=none', '--json'], { encoding: 'utf8' });
+    const out = JSON.parse(r.stdout);
+    return out.fails.some(f => f[0] === 'lake-temp') ? 'mismatch' : 'match';
+  } finally { rmSync(tmp); }
+}
+
+test('the linter agrees with the lake-temp corpus', () => {
+  const wrong = [];
+  LAKE.cases.forEach((c, i) => {
+    const got = lakeVerdict(`lake-cases-${i}.md`, c.text);
+    if (got !== c.verdict)
+      wrong.push(`  wanted ${c.verdict} got ${got} ${JSON.stringify(c.text)}\n      ${c.note}`);
+  });
+  assert.equal(wrong.length, 0,
+    `draft-lint.mjs disagrees with tools/fixtures/lake-temp-cases.json:\n${wrong.join('\n')}`);
+});
+
+test('both gates reach the same lake-temp verdict on every case', () => {
+  const candidates = process.env.PYTHON ? [process.env.PYTHON] : ['python3', 'python', 'py'];
+  let probe = null, last = null;
+  for (const exe of candidates) {
+    const attempt = spawnSync(exe, [join(here, 'lake-gate-probe.py')], { encoding: 'utf8' });
+    last = { exe, ...attempt };
+    if (!attempt.error && (attempt.status === 0 || attempt.status === 2)) { probe = attempt; break; }
+  }
+  if (!probe)
+    assert.fail(`no usable python found for tools/lake-gate-probe.py. Tried ${candidates.join(', ')}; ` +
+      `last was ${last?.exe} (${last?.error?.code ?? `exit ${last?.status}`}).`);
+  assert.equal(probe.status, 0, `lake-gate-probe.py exited ${probe.status}: ${probe.stderr}`);
+  const gate = JSON.parse(probe.stdout).results;
+  assert.equal(gate.length, LAKE.cases.length, 'the probe saw a different corpus');
+  const disagreements = [];
+  LAKE.cases.forEach((c, i) => {
+    assert.equal(gate[i].text, c.text, 'corpus order changed under the probe');
+    const lint = lakeVerdict(`lake-cases-x-${i}.md`, c.text);
+    if (lint !== gate[i].verdict)
+      disagreements.push(`  guardrails ${gate[i].verdict} lint ${lint} ${JSON.stringify(c.text)}\n      ${c.note}`);
+  });
+  assert.equal(disagreements.length, 0,
+    'the two gates disagree. system.md decides and the linter is the one that is wrong:\n' +
+    disagreements.join('\n'));
+});

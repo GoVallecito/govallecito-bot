@@ -1,0 +1,226 @@
+{
+  "//": [
+    "The shared lake-temperature corpus. BOTH gates are checked against this file:",
+    "tests/test_lake_temp_gate.py runs guardrails.lake_temp_mismatch() over it, and",
+    "tools/draft-lint.test.mjs runs draft-lint rule 10 over it AND compares the two",
+    "via tools/lake-gate-probe.py, so `npm test` (the suite CI runs) catches drift.",
+    "Add a case here, never to one suite. 'match' means the gate lets it through;",
+    "'mismatch' means it blocks. Each note says what the case guards.",
+    "forDate 2026-11-29 is a Sunday. Site values are what the site prints",
+    "(rounded half up), as bundle['lake_forecast']['days'] carries them."
+  ],
+  "forDate": "2026-11-29",
+  "days": [
+    {
+      "date": "2026-11-29",
+      "high": {
+        "value": 47,
+        "range": null
+      },
+      "low": {
+        "value": 22,
+        "range": null
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "high": {
+        "value": 44,
+        "range": [
+          42,
+          46
+        ]
+      },
+      "low": {
+        "value": 19,
+        "range": null
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "high": {
+        "value": 40,
+        "range": null
+      },
+      "low": {
+        "value": 15,
+        "range": [
+          12,
+          17
+        ]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "text": "Vallecito and the Florida (7,650'+) top out in the upper 40s this afternoon.",
+      "verdict": "match",
+      "note": "bucket 47-49 holds the site's 47"
+    },
+    {
+      "text": "Vallecito and the Florida (7,650'+) top out in the low 50s this afternoon.",
+      "verdict": "mismatch",
+      "note": "bucket 50-53 does not hold 47"
+    },
+    {
+      "text": "Up here we get a high of 47 and a low of 22.",
+      "verdict": "match",
+      "note": "the site's numbers, exactly"
+    },
+    {
+      "text": "Up here we get a high of 52.",
+      "verdict": "mismatch",
+      "note": "5 off the site's 47"
+    },
+    {
+      "text": "Up here we get a high of 49.",
+      "verdict": "match",
+      "note": "inside the 2 degree tolerance"
+    },
+    {
+      "text": "Up here we get a high of 50.",
+      "verdict": "mismatch",
+      "note": "3 off, one past the tolerance"
+    },
+    {
+      "text": "Durango and the Animas Valley (6,500') get a high of 58.",
+      "verdict": "match",
+      "note": "Durango is the bot's own band, untouched"
+    },
+    {
+      "text": "Bayfield and up the Pine (6,900') top out in the low 50s.",
+      "verdict": "match",
+      "note": "Bayfield is the bot's own band, untouched"
+    },
+    {
+      "text": "The high Weminuche sits in the upper 20s.",
+      "verdict": "match",
+      "note": "the Weminuche is the bot's own band, untouched"
+    },
+    {
+      "text": "Vallecito and the Florida (7,650'+) stay dry. Highs near 52.",
+      "verdict": "mismatch",
+      "note": "the zone carries from the sentence before"
+    },
+    {
+      "text": "Vallecito stays dry, Durango hits 61 degrees.",
+      "verdict": "match",
+      "note": "the nearest zone before the number is Durango"
+    },
+    {
+      "text": "At the lake highs around 47, 52 in Durango.",
+      "verdict": "match",
+      "note": "an anchor after the number in its clause wins"
+    },
+    {
+      "text": "Tomorrow up here highs between 42 and 46.",
+      "verdict": "match",
+      "note": "tomorrow's range, quoted as the brief allows"
+    },
+    {
+      "text": "Tomorrow up here highs between 42 and 50.",
+      "verdict": "mismatch",
+      "note": "50 is past tomorrow's range plus tolerance"
+    },
+    {
+      "text": "Vallecito and the Florida (7,650'+). Monday tops out near 44, lows around 19.",
+      "verdict": "match",
+      "note": "a weekday picks the day"
+    },
+    {
+      "text": "Vallecito and the Florida (7,650'+). Monday tops out near 50.",
+      "verdict": "mismatch",
+      "note": "Monday's high is 44"
+    },
+    {
+      "text": "Vallecito hits 47 degrees today and drops to 30 degrees tonight.",
+      "verdict": "mismatch",
+      "note": "tonight's low is 22 or 19, never 30"
+    },
+    {
+      "text": "Vallecito hits 47 degrees today and drops to 20 degrees tonight.",
+      "verdict": "match",
+      "note": "tonight may be either night"
+    },
+    {
+      "text": "It'll be 47 up here this afternoon, a nice warm one.",
+      "verdict": "match",
+      "note": "a bare number tied to 'up here' in a temperature sentence"
+    },
+    {
+      "text": "It'll be 55 up here this afternoon, a nice warm one.",
+      "verdict": "mismatch",
+      "note": "8 off both the high and the low"
+    },
+    {
+      "text": "Highs up here in the mid-40s, gusts in the 20s.",
+      "verdict": "match",
+      "note": "the 20s after 'gusts' is wind, not temperature"
+    },
+    {
+      "text": "Vallecito gets 2-4 inches by 6pm, snow line near 7,200 ft.",
+      "verdict": "match",
+      "note": "inches, a clock time and an elevation are not temperatures"
+    },
+    {
+      "text": "The lake sits at 57% of full pool.",
+      "verdict": "match",
+      "note": "storage, not temperature"
+    },
+    {
+      "text": "Up here, next week looks colder with highs in the 20s.",
+      "verdict": "match",
+      "note": "next week is outside the site's window, so unchecked"
+    },
+    {
+      "text": "Vallecito tops out low to mid 40s today.",
+      "verdict": "match",
+      "note": "a compound bucket (40-47) holds 47"
+    },
+    {
+      "text": "Vallecito tops out mid-to-upper 50s today.",
+      "verdict": "mismatch",
+      "note": "a compound bucket (53-59) does not hold 47"
+    },
+    {
+      "text": "The SNOTEL at Vallecito (10,740') reads cold, temps in the upper 30s up there.",
+      "verdict": "match",
+      "note": "the SNOTEL is 3,000 ft above the lake, not the lake"
+    },
+    {
+      "text": "Vallecito on Tuesday, a low of 14.",
+      "verdict": "match",
+      "note": "Tuesday's low is inside its range 12-17"
+    },
+    {
+      "text": "Vallecito on Tuesday, a low of 9.",
+      "verdict": "mismatch",
+      "note": "9 is past Tuesday's range less tolerance"
+    },
+    {
+      "text": "Vallecito and the Florida start in the low 20s at the bus stop.",
+      "verdict": "match",
+      "note": "no high/low word, so either side counts; the low 22 is in 20-23"
+    },
+    {
+      "text": "Vallecito and the Florida start in the mid 30s at the bus stop.",
+      "verdict": "mismatch",
+      "note": "neither the high 47 nor the low 22 is in 33-37"
+    },
+    {
+      "text": "Durango tops out near 55 while the lake stays in the 40s.",
+      "verdict": "match",
+      "note": "an anchor earlier in the same clause (Durango) owns the 55, not the lake named after it (review 2026-11-29)"
+    },
+    {
+      "text": "Weminuche lows near 5 tonight with the lake around 20.",
+      "verdict": "match",
+      "note": "the Weminuche's 5 is not the lake's low, though the lake is named later in the clause (review 2026-11-29)"
+    },
+    {
+      "text": "Durango tops out near 55 while the lake only gets to a high of 52.",
+      "verdict": "mismatch",
+      "note": "the same-clause rule still checks the lake's own number (52 vs 47)"
+    }
+  ]
+}

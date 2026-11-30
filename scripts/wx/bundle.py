@@ -14,7 +14,7 @@ from . import constants as C
 from . import observations as OB
 from . import passes as PASSES
 from . import snowline as SL
-from .sources import caic, cdot, nws, openmeteo, snotel, water
+from .sources import caic, cdot, nws, openmeteo, site_forecast, snotel, water
 
 TZ = ZoneInfo(C.TIMEZONE)
 
@@ -37,6 +37,7 @@ def build(days=5, want_model_spread=True, calibration_offset_ft=0.0,
         "caic": caic.resolve_zone,
         "roads": cdot.fetch_conditions,
         "passes": PASSES.fetch,
+        "site_forecast": site_forecast.fetch,
     }
     if fetchers:
         f.update(fetchers)
@@ -110,6 +111,22 @@ def build(days=5, want_model_spread=True, calibration_offset_ft=0.0,
             entry["snow_line_series"] = SL.series_from_payload(
                 res.data, calibration_offset_ft=calibration_offset_ft)
         out["bands"][key] = entry
+
+    # THE lake high and low come from govallecito.com, so Facebook and the
+    # website never disagree about the one number both of them print. The
+    # Vallecito band keeps Open-Meteo for everything else (precip, snow line,
+    # gusts); only its high/low is replaced. MISSING is recorded like any other
+    # source, which puts it in the brief's "do not have" list, and
+    # guardrails.evaluate() holds the draft for a person: the fallback is the
+    # Open-Meteo band, which is exactly the number that may not match the site.
+    lake = record("site_forecast",
+                  f["site_forecast"](start_date=target.isoformat(), now=now))
+    out["lake_forecast"] = lake.data if lake.ok else None
+    van_entry = out["bands"].get("vallecito")
+    if van_entry is not None:
+        van_entry["temps_from"] = "govallecito.com" if lake.ok else "open-meteo"
+        if lake.ok:
+            van_entry["site_hi_lo"] = lake.data["days"]
 
     # Snow line is derived from the Vallecito band -- the middle of our spread
     # and the point the product is named for.

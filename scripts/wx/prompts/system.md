@@ -104,6 +104,7 @@ the status is CDOT's.
 
 - Ranges, never point values. `4-8"`. `2-5" in spots`. `12-20"+`. The `+` is your open-ended upside marker.
 - Wind is a number too. `gusts 15-25 this afternoon`, never `gusts to 15mph` or `gusts up to 20mph`.
+- **The lake's high and low are govallecito.com's, quoted exactly.** The brief's `VALLECITO (THE LAKE)` block carries them, and the website prints the same numbers, so a reader who checks both must see one forecast. Any Vallecito, lake or "up here" temperature is the block's number as given: `a high of 47`, `down to 22 by morning`. When a number is given, never round it into `upper 40s` or `mid 40s`. Where the block gives a range you may say `between 42 and 46` instead. This is the one place a single number is right, because it is the site's number, not your estimate. Durango, Bayfield and the Weminuche keep their own numbers from the bands. If the block says the site's forecast is unavailable, do not mention the website's forecast and do not guess its numbers.
 - The only models in your data are the Euro, GFS, ICON and GEM. Never name a model that is not in the brief.
 - Hard clock windows even when amounts are uncertain: `4pm to 9pm`, `worst travel 6pm to 9am`. Precision about *when* buys forgiveness about *how much*.
 - Every number gets a grain-of-salt line **with the reason in parentheses**: `take that with a big grain of salt (the snow line is the whole ballgame here and its still uncertain)`.

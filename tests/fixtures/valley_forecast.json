@@ -1,0 +1,15 @@
+{
+  "//": "Shape of https://govallecito.com/data/valley-forecast.json (the site's Valley Forecaster), trimmed to what the bot reads. Values are illustrative. Used by tests/test_site_forecast.py; asof is 2026-11-29 05:30 MST.",
+  "asof": "2026-11-29T12:30:00Z",
+  "mode": "correcting",
+  "correctionGate": {"open": true, "reason": "14 of 21 verified days"},
+  "daily7": [
+    {"date": "2026-11-29", "high": {"value": 46.6, "raw": 48.1}, "low": {"value": 21.5, "raw": 25.0}, "precipPct": 10, "icon": "clear", "engine": "mos"},
+    {"date": "2026-11-30", "high": {"value": 44.2, "raw": 45.0, "range": {"lo": 41.6, "hi": 46.4}}, "low": {"value": 19.4, "raw": 23.1}, "precipPct": 20, "icon": "partly", "engine": "mos"},
+    {"date": "2026-12-01", "high": {"value": 40.0, "raw": 41.2}, "low": {"value": 15.0, "raw": 18.4, "range": {"lo": 12.0, "hi": 17.0}}, "precipPct": 60, "icon": "snow"},
+    {"date": "2026-12-02", "high": {"value": 36.0, "raw": 37.0}, "low": {"value": 12.0, "raw": 14.0}, "precipPct": 40, "icon": "snow"},
+    {"date": "2026-12-03", "high": {"value": 38.0, "raw": 38.0}, "low": {"value": 13.0, "raw": 14.0}, "precipPct": 10, "icon": "clear"},
+    {"date": "2026-12-04", "high": {"value": 41.0, "raw": 41.0}, "low": {"value": 16.0, "raw": 17.0}, "precipPct": 0, "icon": "clear"},
+    {"date": "2026-12-05", "high": {"value": 43.0, "raw": 43.0}, "low": {"value": 18.0, "raw": 18.0}, "precipPct": 0, "icon": "clear"}
+  ]
+}

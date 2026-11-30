@@ -207,7 +207,10 @@ def test_the_rewrite_turns_the_real_2026_09_08_block_into_a_post():
         calls.append(messages)
         return fixed if len(calls) > 1 else blocked
 
-    b = B.build(fetchers=fake_fetchers())
+    # The lake forecast the site published that morning has to agree with the
+    # draft's "Vallecito and the Florida start mid 50s", or the lake-temp rule
+    # (correctly) blocks the rewrite as well.
+    b = B.build(fetchers=fake_fetchers(site_high=82, site_low=55))
     with tempfile.TemporaryDirectory() as d:
         os.environ["WX_STATE_DIR"] = d
         os.environ["WX_SITE_DIR"] = os.path.join(d, "site")
