@@ -1,8 +1,5 @@
-NOTE: running at 08:00, inside the 4:00-9:00 window but later than the 4:00 target. Posting anyway, flagged late.
-=== Vallecito forecast: school_call @ 2026-12-01 08:00 MST ===
-snow-line calibration: offset=0.0ft active=False
-ABORT -- preconditions not met, posting nothing:
-  - no forecast for durango
-  - no forecast for bayfield
-Wrote state/forecast-status.md
+2026-12-01 10:14 MST is outside every posting window (evening 19:00-22:00, school_call 4:00-9:00 local). Exiting.
+MISS: no school_call went out for 2026-12-01. Recent misses: ['2026-12-01']
+[notify] opened miss issue #193
+2026-12-01 10:14 MST is outside every posting window (evening 19:00-22:00, school_call 4:00-9:00 local). Exiting.
 exit=0

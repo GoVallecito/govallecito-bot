@@ -39,3 +39,10 @@ ABORT -- preconditions not met, posting nothing:
 Wrote state/forecast-status.md
 exit=0
 
+=== 2026-12-01T10:14:12-07:00 run 46700689409 ===
+2026-12-01 10:14 MST is outside every posting window (evening 19:00-22:00, school_call 4:00-9:00 local). Exiting.
+MISS: no school_call went out for 2026-12-01. Recent misses: ['2026-12-01']
+[notify] opened miss issue #193
+2026-12-01 10:14 MST is outside every posting window (evening 19:00-22:00, school_call 4:00-9:00 local). Exiting.
+exit=0
+
