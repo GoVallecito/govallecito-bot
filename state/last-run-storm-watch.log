@@ -1,18 +1,4 @@
-=== storm watch @ 2026-12-01 00:40 MST ===
-decision: fire=True -- new system peaking 2026-12-05 clears the threshold
+=== storm watch @ 2026-12-01 03:44 MST ===
+decision: fire=False -- already posted about the 2026-12-05 system and it has not materially escalated
   window 2026-12-03T00:00 -> 2026-12-05T23:00, 0.96in liquid / 6.1in snow, peak 2026-12-05T11:00
-Traceback (most recent call last):
-  File "/home/runner/work/govallecito-bot/govallecito-bot/scripts/wx/run_storm_watch.py", line 135, in <module>
-    sys.exit(run(llm=_llm))
-             ^^^^^^^^^^^^^
-  File "/home/runner/work/govallecito-bot/govallecito-bot/scripts/wx/run_storm_watch.py", line 72, in run
-    text = CO.compose(
-           ^^^^^^^^^^^
-  File "/home/runner/work/govallecito-bot/govallecito-bot/scripts/wx/compose.py", line 619, in compose
-    return llm(build_messages(bundle, post_type=post_type, **kw))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/govallecito-bot/govallecito-bot/scripts/wx/run_forecast.py", line 289, in call
-    raise LLMError(exc.code, body, model) from None
-wx.run_forecast.LLMError: HTTP 404 calling model claude-sonnet-4-5. Model not found. Check the WX_MODEL variable - the default is claude-sonnet-4-5.
-API said: {"type":"error","error":{"type":"not_found_error","message":"model: claude-sonnet-4-5 was not found. It was retired on 2026-11-30. See https://platform.claude.com/docs/en/about-claude/model-deprecations"},"request_id":"req_011ChadQH2vbVkqYEtv1fwXd"}
-exit=1
+exit=0
