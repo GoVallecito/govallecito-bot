@@ -1,6 +1,6 @@
 # Forecast run: aborted, data unavailable
 
-When: 2026-12-01T06:04:02-07:00 (Mountain)
+When: 2026-12-01T07:01:31-07:00 (Mountain)
 Slot: `school_call`
 heldDays: 0
 
@@ -18,6 +18,5 @@ no forecast for vallecito
 
 - Snow line: no precipitation forecast
 - Alerts: ['Winter Weather Advisory']
-- Missing sources: ['band:durango', 'band:bayfield', 'band:vallecito']
-- Pass forecast: built
+- Missing sources: ['band:durango', 'band:bayfield', 'band:vallecito', 'band:weminuche', 'model:ecmwf_ifs025', 'model:gfs_seamless', 'model:icon_seamless', 'model:gem_seamless']
 
