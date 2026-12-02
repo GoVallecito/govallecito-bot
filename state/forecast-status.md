@@ -1,6 +1,6 @@
 # Forecast run: aborted, data unavailable
 
-When: 2026-12-02T05:02:21-07:00 (Mountain)
+When: 2026-12-02T06:02:31-07:00 (Mountain)
 Slot: `school_call`
 heldDays: 0
 
@@ -14,7 +14,7 @@ no forecast for durango
 
 ## What the data looked like
 
-- Snow line: 8000
+- Snow line: 7950
 - Alerts: ['Winter Weather Advisory']
 - Missing sources: ['band:durango']
 - Pass forecast: built
