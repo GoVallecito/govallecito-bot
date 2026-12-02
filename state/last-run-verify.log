@@ -1,8 +1,8 @@
-=== verify run @ 2026-11-30 22:58 MST ===
-observations: {'date': '2026-11-30', 'sources_used': ['CoCoRaHS', 'SNOTEL'], 'missing': []}
-  2026-11-29-30: hit_rate=1.0 line_error=Noneft
+=== verify run @ 2026-12-02 06:11 MST ===
+observations: {'date': '2026-12-02', 'sources_used': ['CoCoRaHS', 'SNOTEL'], 'missing': []}
+  2026-11-30-31: hit_rate=1.0 line_error=Noneft
 calibration: active=False offset=0.0ft (0/20 events)
-track record: {'verified_events': 31, 'mean_hit_rate': 0.94, 'snow_line_mean_abs_error_ft': None, 'worst_miss': ('bayfield', 0.2)}
+track record: {'verified_events': 32, 'mean_hit_rate': 0.94, 'snow_line_mean_abs_error_ft': None, 'worst_miss': ('bayfield', 0.2)}
 Traceback (most recent call last):
   File "/home/runner/work/govallecito-bot/govallecito-bot/scripts/wx/run_verify.py", line 120, in <module>
     sys.exit(run(llm=_llm))
@@ -16,5 +16,5 @@ Traceback (most recent call last):
   File "/home/runner/work/govallecito-bot/govallecito-bot/scripts/wx/run_forecast.py", line 289, in call
     raise LLMError(exc.code, body, model) from None
 wx.run_forecast.LLMError: HTTP 404 calling model claude-sonnet-4-5. Model not found. Check the WX_MODEL variable - the default is claude-sonnet-4-5.
-API said: {"type":"error","error":{"type":"not_found_error","message":"model: claude-sonnet-4-5 was not found. It was retired on 2026-11-30. See https://platform.claude.com/docs/en/about-claude/model-deprecations"},"request_id":"req_011ChaVbr3uys8m1Ct3uPfjo"}
+API said: {"type":"error","error":{"type":"not_found_error","message":"model: claude-sonnet-4-5 was not found. It was retired on 2026-11-30. See https://platform.claude.com/docs/en/about-claude/model-deprecations"},"request_id":"req_011ChcxVVk2DT2VNossx9Vkx"}
 exit=1
