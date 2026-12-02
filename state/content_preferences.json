@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T23:03:23.365770+00:00",
+  "updated_at": "2026-12-02T07:29:09.883578+00:00",
   "hook_weights": {
     "morning": {},
     "afternoon": {}
@@ -20,18 +20,18 @@
       "Coffee's on \u2014 here's today's conditions.": 2,
       "Afternoon update, Vallecito.": 3,
       "Morning check-in from the lake.": 1,
-      "Golden hour's coming up at the dam.": 2,
+      "Golden hour's coming up at the dam.": 3,
       "Early light on the water.": 1,
-      "Clear skies tonight over the lake.": 2
+      "Clear skies tonight over the lake.": 3
     },
     "grounded_vs_plain": {
-      "grounded": 35,
+      "grounded": 37,
       "plain": 0
     }
   },
   "impressions": {
     "available_count": 0,
-    "checked_count": 35,
+    "checked_count": 37,
     "avg_impressions": null,
     "avg_engagement_rate": null
   }

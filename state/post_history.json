@@ -3352,8 +3352,15 @@
       "alert_category": null,
       "alert_id": null,
       "caption": "Saturday, November 28 \u2014 golden hour's coming up at the dam.\n\n\ud83d\udca7 Lake: 79% of full pool (elev. 7,656 ft, full pool is 7,665 ft)\n\ud83c\udf21\ufe0f 37\u00b0F now. Sunny.\n\ud83d\udd25 Fire restrictions: Campfires are allowed again, at the lake and on the\u2026\n\ud83c\udf0a Streamflow: 269 cfs combined inflow\n\nCatch the evening light at the lake tonight? Share what you saw in the comments.\n\nFull conditions \u2192 govallecito.com\n#VallecitoLake #KnowBeforeYouGo #SanJuanMountains #AfternoonUpdate",
-      "engagement_checked": false,
-      "engagement": null
+      "engagement_checked": true,
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "total": 0,
+        "impressions": null
+      },
+      "engagement_checked_at": "2026-12-02T07:29:09.158084+00:00"
     },
     {
       "post_id": "1138532512682553_122146238637360003",
@@ -3367,8 +3374,15 @@
       "alert_category": null,
       "alert_id": null,
       "caption": "Sunday, November 29 \u2014 clear skies tonight over the lake.\n\n\ud83d\udca7 Lake: 78% of full pool (elev. 7,656 ft, full pool is 7,665 ft)\n\ud83c\udf21\ufe0f 39\u00b0F now. Mostly sunny.\n\ud83d\udd25 Fire restrictions: Campfires are allowed again, at the lake and on the\u2026\n\ud83c\udf0a Streamflow: 240 cfs combined inflow\n\nClear, dark nights like this are good for stargazing at the lake \u2014 planning to stay out and look up?\n\nFull conditions \u2192 govallecito.com\n#VallecitoLake #KnowBeforeYouGo #SanJuanMountains #AfternoonUpdate",
-      "engagement_checked": false,
-      "engagement": null
+      "engagement_checked": true,
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "total": 0,
+        "impressions": null
+      },
+      "engagement_checked_at": "2026-12-02T07:29:09.880012+00:00"
     }
   ]
 }
