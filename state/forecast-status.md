@@ -1,21 +1,22 @@
-# Forecast run: aborted, data unavailable
+# Forecast run: model call failed (HTTP 404)
 
-When: 2026-12-02T06:02:31-07:00 (Mountain)
+When: 2026-12-02T07:00:59-07:00 (Mountain)
 Slot: `school_call`
 heldDays: 0
 
 ## Detail
 
 ```
-no forecast for durango
+HTTP 404 calling model claude-sonnet-4-5. Model not found. Check the WX_MODEL variable - the default is claude-sonnet-4-5.
+API said: {"type":"error","error":{"type":"not_found_error","message":"model: claude-sonnet-4-5 was not found. It was retired on 2026-11-30. See https://platform.claude.com/docs/en/about-claude/model-deprecations"},"request_id":"req_011Chd2AVtPBwjsBKW94F1va"}
 ```
 
-**What to do:** No post went out, deliberately. A forecast built on half its inputs is worse than silence at 5:45am. If this repeats, check state/selftest-latest.md for which source is down.
+**What to do:** Model not found. Check the WX_MODEL variable - the default is claude-sonnet-4-5.
 
 ## What the data looked like
 
-- Snow line: 7950
+- Snow line: 8350
 - Alerts: ['Winter Weather Advisory']
-- Missing sources: ['band:durango']
+- Missing sources: none
 - Pass forecast: built
 
