@@ -30,3 +30,12 @@ ABORT -- HTTP 404 calling model claude-sonnet-4-5. Model not found. Check the WX
 API said: {"type":"error","error":{"type":"not_found_error","message":"model: claude-sonnet-4-5 was not found. It was retired on 2026-11-30. See https://platform.claude.com/docs/en/about-claude/model-deprecations"},"request_id":"req_011Chd2AVtPBwjsBKW94F1va"}
 exit=0
 
+=== 2026-12-02T08:00:48-07:00 run 46909241551 ===
+NOTE: running at 08:00, inside the 4:00-9:00 window but later than the 4:00 target. Posting anyway, flagged late.
+=== Vallecito forecast: school_call @ 2026-12-02 08:00 MST ===
+snow-line calibration: offset=0.0ft active=False
+Wrote state/forecast-status.md
+ABORT -- HTTP 404 calling model claude-sonnet-4-5. Model not found. Check the WX_MODEL variable - the default is claude-sonnet-4-5.
+API said: {"type":"error","error":{"type":"not_found_error","message":"model: claude-sonnet-4-5 was not found. It was retired on 2026-11-30. See https://platform.claude.com/docs/en/about-claude/model-deprecations"},"request_id":"req_011Chd6j4R6PYEKsvfpJbmJ1"}
+exit=0
+
