@@ -177,15 +177,20 @@ def test_llm_records_max_tokens_and_the_stop_reason(monkeypatch):
 
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
-    llm = RF._llm_from_env(temperature=0.2, max_tokens=4000)
+    llm = RF._llm_from_env(temperature=0.2, max_tokens=5200)
     assert llm.last_stop_reason is None
     assert llm([{"role": "system", "content": "s"},
                 {"role": "user", "content": "u"}]) == "hi"
-    assert seen["body"]["max_tokens"] == 4000
+    assert seen["body"]["max_tokens"] == 5200
     assert llm.last_stop_reason == "max_tokens"
+    # Sonnet 5.5 answers 400 to any sampling parameter, and thinking stays off.
+    assert "temperature" not in seen["body"]
+    assert seen["body"]["model"] == RF.DEFAULT_MODEL == "claude-sonnet-5-5"
+    assert seen["body"]["thinking"] == {"type": "between_tools"}
+    assert seen["body"]["output_config"] == {"effort": "high"}
     # The writer keeps its old limit.
     RF._llm_from_env()([{"role": "system", "content": "s"}, {"role": "user", "content": "u"}])
-    assert seen["body"]["max_tokens"] == 2000
+    assert seen["body"]["max_tokens"] == 2600
 
 
 # --- 2. reviewers that no longer contradict each other -------------------------

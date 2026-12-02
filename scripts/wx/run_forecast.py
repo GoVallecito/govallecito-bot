@@ -35,6 +35,12 @@ from wx import verify as V          # noqa: E402
 from wx import review_panel as RP    # noqa: E402
 
 TZ = ZoneInfo(C.TIMEZONE)
+
+# The model used when the WX_MODEL repo variable is unset. claude-sonnet-4-5
+# was retired on 2026-11-30 (every call answered 404 from then on, so no
+# forecast, verify or storm-watch draft could be written). Its documented
+# replacement is claude-sonnet-5-5, which is also cheaper per token.
+DEFAULT_MODEL = "claude-sonnet-5-5"
 # Kept for the tests and for anything that still wants the nominal hour, but
 # the clock check no longer uses it. See C.SLOT_WINDOWS and the comment there.
 SLOT_HOURS = {C.SCHOOL_CALL_HOUR: "school_call", C.EVENING_HOUR: "evening"}
@@ -234,7 +240,8 @@ class LLMError(RuntimeError):
         403: ("Authenticated but not permitted. The key is probably scoped to a "
               "workspace without access to this model."),
         404: ("Model not found. Check the WX_MODEL variable - the default is "
-              "claude-sonnet-4-5."),
+              f"{DEFAULT_MODEL}. A retired model also answers 404: see "
+              "https://platform.claude.com/docs/en/about-claude/model-deprecations"),
         429: ("Rate limited or out of credit. The key is VALID; this is a "
               "quota or spend-limit issue, not an auth issue."),
         400: ("The request was rejected as malformed. Usually the model name."),
@@ -247,7 +254,27 @@ class LLMError(RuntimeError):
                          f"API said: {body}")
 
 
-def _llm_from_env(model=None, temperature=0.7, max_tokens=2000):
+def request_body(model, max_tokens, system, messages):
+    """The Messages API request, shaped for claude-sonnet-5-5 (2026-12-02).
+
+    - No ``temperature``: Sonnet 5 and later answer 400 to any sampling
+      parameter. The callers' ``temperature`` argument is kept so their
+      intent (writer 0.7, review panel 0.2) stays readable, but is not sent.
+    - Thinking off (``between_tools``, the lowest setting; ``disabled`` is a
+      400). Sonnet 4.5 never thought, and thinking is billed as output, so this
+      keeps each call about the size it was. With no tools it never thinks.
+    - Effort ``high``: the API default, set explicitly as the migration guide
+      asks. ``between_tools`` is only accepted at low, medium or high.
+    """
+    return {
+        "model": model, "max_tokens": max_tokens, "system": system,
+        "messages": messages,
+        "thinking": {"type": "between_tools"},
+        "output_config": {"effort": "high"},
+    }
+
+
+def _llm_from_env(model=None, temperature=0.7, max_tokens=2600):
     """Anthropic by default. Returns a callable(messages) -> str.
 
     Kept tiny and swappable on purpose -- everything upstream of this is
@@ -261,15 +288,12 @@ def _llm_from_env(model=None, temperature=0.7, max_tokens=2000):
     key = (os.environ.get("ANTHROPIC_API_KEY") or "").strip()
     if not key:
         raise RuntimeError("ANTHROPIC_API_KEY is not set")
-    model = (model or os.environ.get("WX_MODEL") or "claude-sonnet-4-5").strip()
+    model = (model or os.environ.get("WX_MODEL") or DEFAULT_MODEL).strip()
 
     def call(messages):
         system = next(m["content"] for m in messages if m["role"] == "system")
         user = [m for m in messages if m["role"] != "system"]
-        body = json.dumps({
-            "model": model, "max_tokens": max_tokens, "system": system,
-            "messages": user, "temperature": temperature,
-        }).encode()
+        body = json.dumps(request_body(model, max_tokens, system, user)).encode()
         req = urllib.request.Request(
             "https://api.anthropic.com/v1/messages", data=body,
             headers={"content-type": "application/json", "x-api-key": key,
@@ -362,10 +386,11 @@ def run(slot=None, llm=None, first_30_days=None, site_dir=None, dry_bundle=None,
             # Low temperature: reviewers and the magistrate should be the same
             # judge every morning. WX_REVIEW_MODEL lets the panel run on a
             # stronger model than the writer.
-            # 4000, not the writer's 2000: the magistrate lists up to eight
+            # 5200, not the writer's 2600 (both raised ~30% for Sonnet 5.5's
+            # tokenizer, which counts the same text as more tokens): the magistrate lists up to eight
             # required changes, each quoting a sentence and its replacement.
             review_llm = _llm_from_env(model=os.environ.get("WX_REVIEW_MODEL"),
-                                       temperature=0.2, max_tokens=4000)
+                                       temperature=0.2, max_tokens=5200)
         except RuntimeError:
             review_llm = llm
     try:
