@@ -27482,6 +27482,40 @@
         "snow_line_observed_ft": null,
         "snow_line_error_ft": null
       }
+    },
+    {
+      "id": "2026-12-03-32",
+      "issued_at": "2026-12-03T05:00:23.520455-07:00",
+      "valid_date": "2026-12-03",
+      "post_id": null,
+      "predicted": {
+        "durango": {
+          "snow_low_in": 0.0,
+          "snow_high_in": 0.5,
+          "model_total_in": 0.0
+        },
+        "bayfield": {
+          "snow_low_in": 0.0,
+          "snow_high_in": 0.1,
+          "model_total_in": 0.06
+        },
+        "vallecito": {
+          "snow_low_in": 0.8,
+          "snow_high_in": 1.9,
+          "model_total_in": 1.27
+        },
+        "weminuche": {
+          "snow_low_in": 1.3,
+          "snow_high_in": 3.3,
+          "model_total_in": 2.18
+        }
+      },
+      "snow_line_predicted_ft": 7400,
+      "model_disagreement": "wide",
+      "note": null,
+      "verified": false,
+      "observed": null,
+      "score": null
     }
   ]
 }
