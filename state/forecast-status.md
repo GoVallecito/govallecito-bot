@@ -1,20 +1,19 @@
-# Forecast run: published to website (approved by review panel)
+# Forecast run: held for review
 
-When: 2026-12-03T05:02:55-07:00 (Mountain)
+When: 2026-12-04T04:19:42-07:00 (Mountain)
 Slot: `school_call`
-heldDays: 0
+heldDays: 1
 
 ## Detail
 
 ```
-approved by the magistrate in round 3
+review panel: not approved after 3 round(s): The draft is factually sound: the stamp date is right, Vallecito temps are quoted exactly, the model totals and pass ranges match the brief, and road statements are properly conditional with CDOT linked. The CAIC avalanche gate flag is acceptable because the draft only links CAIC and does not interpret it. The two edits are small: give the advisory a timeframe without inventing times, and make the Durango Saturday-morning temperature match the brief's low-to-mid 30s.
+mentions avalanche conditions -- link CAIC, never interpret
 ```
-
-**What to do:** Email stays off until WX_FIRST_30_DAYS is set to false. Facebook gets this post only if its slot is in WX_FB_AUTO_SLOTS, or via the facebook-post workflow. The panel transcript is in state/panel/.
 
 ## What the data looked like
 
-- Snow line: 7400
+- Snow line: 6850
 - Alerts: ['Winter Weather Advisory']
 - Missing sources: none
 - Pass forecast: built
@@ -22,19 +21,27 @@ approved by the magistrate in round 3
 ## Draft
 
 ```
-12/03/26 5:45am: Morning, its Thursday. The truck was parked under the cedar and the windshield was bone dry.
+12/04/26 4:17am: Morning, its Friday. Cedar out the kitchen window is dead still and the stars are mostly gone behind a thin deck of cloud.
 
-For the bus run this is a quiet one. Durango and the Animas Valley (6,500') and Bayfield and up the Pine (6,900') should be dry through the morning, so the 160 and the 501 should be fine for the bus run. Up the Florida at 7,650' the Winter Weather Advisory for Vallecito and up (COZ019 only, not Durango or Bayfield) is still on until 11am from NWS Grand Junction. My numbers don't show much falling up the Florida this morning, but the advisory is NWS Grand Junction's call and runs until 11am, so go by that. I can't see the pavement from here, so check CDOT before you head out: https://www.cotrip.org/
+For the bus run on the 501 and the 240, the forecast has no measurable precip this morning, so I'd expect them to be fine. The districts decide by 6:30, and that's their call, not mine. Check CDOT at cotrip.org for the road status, I only have the forecast.
 
-The lake's high today is 41 with a low of 30. Durango gets up to around 51 or 52 this afternoon, and Bayfield 48 or so with gusts 15-25. The high Weminuche (10,500') stays in the 20s to low 30s and quiet.
+The trouble is tonight into Saturday. Grand Junction has a Winter Weather Advisory out for Vallecito and up (COZ019 only, not Durango or Bayfield); check the NWS product for the exact start and end times, since I'm not going to guess at them. A front is due through western Colorado Friday afternoon into the evening, with gusty winds and the chance of a squall. The colder air arrives behind it, which is what makes the amounts hard.
 
-The pass snow numbers below are for the Friday system, not today: Coal Bank could pick up 2-4" up high, Molas and Red Mountain a couple inches at most, Wolf Creek a couple inches at most. That's the forecast, not the road status. Closures and chain law are CDOT's.
+Snow line is the whole story and it's falling, roughly 7,850' down to 5,600' as it goes, with about 6,850' as the middle of that. That's a heuristic, so hedge it.
 
-Now the part I'd keep an eye on. A colder system comes in Friday into Saturday and the snow line is the whole ballgame. My rough, uncalibrated number puts it around 7,400', drifting from 7,400' toward 7,100' during Friday's precipitation. That puts Durango and Bayfield on rain, and the lake at 7,650' sitting right on the edge, could go either way. The models don't agree: the Euro and GFS give Vallecito about 1.27" of snow, while ICON and GEM show no snow at all and more liquid, GEM the wettest. Take any snow number with a big grain of salt (the line sits almost on top of the lake). Friday's high at the lake is 35 and low 29, then Saturday's high is 31 with a low of 13.
+Durango and the Valley (6,500'): rain or snow, could go either way, and with the warm ground I wouldn't expect much to stick. Low 40s this afternoon, then low 30s by Saturday morning.
 
-SNOTEL up at 10,740' reads 3.4" of water in the pack with 18" of depth, and the basin is looking healthy, so a decent start to the season.
+Bayfield and up the Pine (6,900'): right on the line. Precip holds off until after dark, then a bit of wet snow overnight Friday into Saturday, under an inch.
 
-Districts make the school call, not me. Check with them first.
+Vallecito and the Florida (7,650'): snow. A high of 36 today and a low of 30 tonight, then a high of 31 and a low of 12 Saturday. Roughly 2-3" in spots, most of it after dark. Gusts 25-35 overnight. I wouldn't bank on that number, the models are wide apart and the snow line is moving the whole time.
 
-What's your plan for Friday afternoon if the snow line drops to the lake?
+Models: the Euro has about 3.5" up here, GFS around 2.8", GEM only 0.86", and ICON basically nothing at 0.11". That's a wide spread. I'm not averaging those, and I wouldn't bank on any single number up here.
+
+The high Weminuche (10,500'): 5-6" overnight Friday, gusts 25-35, and it gets cold fast, single digits by Saturday night.
+
+Passes, forecast only: Coal Bank looks like 6-11", Molas 3-6", Red Mountain 3-5", Wolf Creek 4-9". Most of it falls overnight into Saturday morning, so that's the stretch to watch. For avalanche, go to CAIC at avalanche.state.co.us and read it there.
+
+Current closures and chain law: https://www.cotrip.org/
+
+What time are you heading out tonight, before the front or after?
 ```
