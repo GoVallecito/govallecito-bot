@@ -1,19 +1,18 @@
 # Forecast run: held for review
 
-When: 2026-12-04T04:19:42-07:00 (Mountain)
+When: 2026-12-05T04:14:22-07:00 (Mountain)
 Slot: `school_call`
-heldDays: 1
+heldDays: 2
 
 ## Detail
 
 ```
-review panel: not approved after 3 round(s): The draft is factually sound: the stamp date is right, Vallecito temps are quoted exactly, the model totals and pass ranges match the brief, and road statements are properly conditional with CDOT linked. The CAIC avalanche gate flag is acceptable because the draft only links CAIC and does not interpret it. The two edits are small: give the advisory a timeframe without inventing times, and make the Durango Saturday-morning temperature match the brief's low-to-mid 30s.
-mentions avalanche conditions -- link CAIC, never interpret
+review panel: not approved after 3 round(s): The draft's temperatures, gusts, lake high and low, model amounts and SNOTEL figures all match the brief, and it states no road condition as present fact. Three things block publication. The alert sentence says the advisory runs to Sunday morning, which contradicts the brief's stated expiry. The model paragraph leans on the NWS discussion. 'Quiet' next to the roads is too close to a status claim. The three listed edits fix all of these using only facts already in the brief.
 ```
 
 ## What the data looked like
 
-- Snow line: 6850
+- Snow line: no precipitation forecast
 - Alerts: ['Winter Weather Advisory']
 - Missing sources: none
 - Pass forecast: built
@@ -21,27 +20,23 @@ mentions avalanche conditions -- link CAIC, never interpret
 ## Draft
 
 ```
-12/04/26 4:17am: Morning, its Friday. Cedar out the kitchen window is dead still and the stars are mostly gone behind a thin deck of cloud.
+12/05/26 4:11am: Morning, its Saturday. Stars were out to the west when I stepped onto the porch.
 
-For the bus run on the 501 and the 240, the forecast has no measurable precip this morning, so I'd expect them to be fine. The districts decide by 6:30, and that's their call, not mine. Check CDOT at cotrip.org for the road status, I only have the forecast.
+No bus today, so this one's for whoever is headed to town, the boat ramp, hunting camp or the trail. A Winter Weather Advisory is out for Vallecito and up (COZ019 only, not Durango or Bayfield). The alert text I have runs to Sunday morning but lists an 11:45am Saturday expiry, so check the NWS product for the exact end time. Nothing should fall in the valleys today, so no snow line to give you.
 
-The trouble is tonight into Saturday. Grand Junction has a Winter Weather Advisory out for Vallecito and up (COZ019 only, not Durango or Bayfield); check the NWS product for the exact start and end times, since I'm not going to guess at them. A front is due through western Colorado Friday afternoon into the evening, with gusty winds and the chance of a squall. The colder air arrives behind it, which is what makes the amounts hard.
+Durango and the Animas Valley (6,500'): low to mid 30s through the morning, 32 to 37 by midday, then gusts 20-30 this afternoon and evening. No snow expected.
 
-Snow line is the whole story and it's falling, roughly 7,850' down to 5,600' as it goes, with about 6,850' as the middle of that. That's a heuristic, so hedge it.
+Bayfield and up the Pine (6,900'): low 30s this morning, 31 to 37 by midday, gusts 15-25 this afternoon. Dry. I'd expect the 160 and the 501 to be quiet in the valleys with no precip forecast, but CDOT has the actual status, I just have the forecast.
 
-Durango and the Valley (6,500'): rain or snow, could go either way, and with the warm ground I wouldn't expect much to stick. Low 40s this afternoon, then low 30s by Saturday morning.
+Vallecito and the Florida (7,650'+): the lake forecast on govallecito.com has a high of 31 today and a low of 15 tonight, then a high of 31 and a low of 14 Sunday. Gusts 15-25 this afternoon. The models disagree on whether we see anything more up here. The GFS has zero. The ICON is at 0.5" of snow, the GEM 0.8" and the Euro just over an inch, so I wouldn't lean on any of those amounts (the GFS has nothing at all, and the NWS discussion has the heavier snow already along the front overnight).
 
-Bayfield and up the Pine (6,900'): right on the line. Precip holds off until after dark, then a bit of wet snow overnight Friday into Saturday, under an inch.
+The high Weminuche (10,500'): around 14-20 for most of the day and gusts 15-25. A trace of snow is possible midday.
 
-Vallecito and the Florida (7,650'): snow. A high of 36 today and a low of 30 tonight, then a high of 31 and a low of 12 Saturday. Roughly 2-3" in spots, most of it after dark. Gusts 25-35 overnight. I wouldn't bank on that number, the models are wide apart and the snow line is moving the whole time.
+The passes: Coal Bank should stay dry. Molas, Red Mountain and Wolf Creek could pick up a couple inches at most up high. Chain law and closures are CDOT's call, check https://www.cotrip.org/ before you head up.
 
-Models: the Euro has about 3.5" up here, GFS around 2.8", GEM only 0.86", and ICON basically nothing at 0.11". That's a wide spread. I'm not averaging those, and I wouldn't bank on any single number up here.
+The home SNOTEL at Vallecito (10,740') is at 4.4" of water in a 23" snowpack, 129% of median. The basin is healthy too, with Red Mountain Pass and Stump Lakes the standouts. Upper San Juan is the one station running behind.
 
-The high Weminuche (10,500'): 5-6" overnight Friday, gusts 25-35, and it gets cold fast, single digits by Saturday night.
+Sunday looks calmer, with gusts mostly 0-10 in the valleys.
 
-Passes, forecast only: Coal Bank looks like 6-11", Molas 3-6", Red Mountain 3-5", Wolf Creek 4-9". Most of it falls overnight into Saturday morning, so that's the stretch to watch. For avalanche, go to CAIC at avalanche.state.co.us and read it there.
-
-Current closures and chain law: https://www.cotrip.org/
-
-What time are you heading out tonight, before the front or after?
+Heading up the lake or out to camp today, what's the plan?
 ```
