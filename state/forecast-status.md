@@ -1,23 +1,20 @@
-# Forecast run: blocked
+# Forecast run: held for review
 
-When: 2026-12-06T05:03:49-07:00 (Mountain)
+When: 2026-12-07T05:03:20-07:00 (Mountain)
 Slot: `school_call`
-heldDays: 3
+heldDays: 4
 
-> **STANDING FAILURE: 3 consecutive days held, nothing published.** This is a pipeline problem, not a run of bad drafts. Check the panel transcripts in `state/panel/` for the same objection repeating, and `site/weather/_pending/` for what is stacking up.
+> **STANDING FAILURE: 4 consecutive days held, nothing published.** This is a pipeline problem, not a run of bad drafts. Check the panel transcripts in `state/panel/` for the same objection repeating, and `site/weather/_pending/` for what is stacking up.
 
 ## Detail
 
 ```
-review panel: not approved after 3 round(s): The draft's facts hold up against the brief. The temperatures, gusts, model snow totals, pass forecasts and CDOT link are all supported, and the gate flagged nothing. What needs fixing is the redundant model sentence, the 2,950' snow line, which reads like a real valley snow line when the brief calls it an uncalibrated heuristic, the awkward opener, the missing greeting and the stacked sign-off. Every fix uses only words and facts already in the draft or the brief.
-
-draft asserts chain law status ('Closures and chain law are on CDOT: https://www.cotrip.org/') with no live CDOT data behind it -- forecast the roads and the passes, link CDOT for status
-a rewrite was attempted and was blocked too
+review panel: not approved after 3 round(s): The one standing factual problem is describing GEM's 0.08in of snow as a 'trace', which misstates the brief, so it gets a one-clause fix. Everything else checks out against the brief: the lake's 32/17, 33/15 and 35 match, the road wording is conditional with a CDOT link, the pass forecast is stated as forecast only, and the NWS discussion is paraphrased rather than quoted. The remaining reviewer complaints are voice or repetition, which are advisory under the relaxed policy.
 ```
 
 ## What the data looked like
 
-- Snow line: 2950
+- Snow line: no precipitation forecast
 - Alerts: none
 - Missing sources: ['snotel']
 - Pass forecast: built
@@ -25,25 +22,21 @@ a rewrite was attempted and was blocked too
 ## Draft
 
 ```
-12/06/26 5:45am: The dog's already at the door and the yard looks still out the kitchen window.
+12/07/26 5:45am: Morning, its Monday. The sky out the kitchen window was clear and the dog was already pacing by the door.
 
-No school run today, so this one's for whoever's headed to town, out for a hike, or checking on hunting camp. Quiet stretch. Not much going on.
+School run first. Nothing in the forecast puts any route in question. No precip for the 501 or the 240, and the models are all essentially dry (GFS and ICON at 0.00in liquid, the Euro and GEM at 0.01in, with GEM showing a trace of snow, 0.08in). No snow line today since nothing is falling. I'd expect the Florida Road and the 501 to be fine for the bus run with nothing falling, but I can't see the pavement from here, so give CDOT a look at https://www.cotrip.org/ for what the roads are actually doing. The districts decide by 6:30, so watch for their call, but the weather isn't handing them a reason.
 
-Starting in Durango and the Animas Valley (6,500'): dry all day, gusts 20-30 before dawn then easing to 0-10. Temps start in the low 20s and climb into the mid 30s this afternoon. The only precip risk is a sliver of a chance Monday morning, and it would be snow if anything fell. I'm not counting on it.
+Durango and the Animas Valley (6,500'): low to mid 20s before sunup, warming to the mid 30s this afternoon. Dry, light wind, gusts 0-10.
 
-Bayfield and up the Pine (6,900'): same story. Dry, cold start around 21, topping out in the mid 30s by afternoon. Gusts 0-10 most of the day.
+Bayfield and up the Pine (6,900'): a degree or two colder than town, 22-25 early, topping out in the mid 30s. Gusts 0-10 again.
 
-Vallecito and the Florida (7,650'): a high of 31 and a low of 14 tonight. Dry through Sunday. The only snow in the 48-hour window is a dusting Monday morning, and the models disagree on it. The Euro gives it about 0.39" up here, the GFS 0.11", ICON 0.17", and the GEM basically nothing at 0.03". The models disagree, but every one of them is small, so I wouldn't hang anything on those totals. Monday's high is 31 with a low of 17, Tuesday 34 and 15.
+Vallecito and the Florida (7,650'+): a high of 32 on the lake today and down to 17 by morning. Gusts stay 0-10 through the day and nothing falling.
 
-The high Weminuche (10,000'+): teens in the afternoon, single digits to low teens overnight. Light snow possible in the early hours Monday, a tenth of an inch or so.
+The high Weminuche (10,500'): single digits to teens, 7-18 through the day, gusts 5-15 and a little breezier overnight. Dry up there too.
 
-Snow line is a throwaway number today. The heuristic has it near 2,950', but with so little precip it barely matters. Anything that does fall in the 48-hour window falls as snow at every elevation we care about.
+The passes: Coal Bank, Molas and Red Mountain are forecast dry up high, and Wolf Creek too. That's the forecast, not the road report, so CDOT has the closures and what the pavement is doing.
 
-On the passes, nothing here should be a story. Coal Bank might see a couple inches at most up high, and Molas, Red Mountain and Wolf Creek are forecast dry. That's the forecast, not the road status. For closures and chain law, CDOT has the status: https://www.cotrip.org/
+Tomorrow looks about the same, a high of 33 and a low of 15 at the lake, still dry. Wednesday gets a little milder with a high of 35. The Grand Junction forecasters are watching a trough later in the week that could clip the northern mountains, and they're saying plainly that the models disagree on its track, so I'm not putting any numbers on that. Something stronger may come at us by the weekend but its far too early to say anything useful. Take that with a big grain of salt (nobody has the track figured out yet).
 
-Valley fog is possible in the usual spots early, so if you're driving before the sun's up I'd expect some reduced visibility in low spots.
-
-The Los Pinos above the lake is running 143 cfs and the reservoir is at 81% of full pool.
-
-I'll have more later. Anybody headed up the Florida Road to check on camp today, or waiting on the next storm?
+Anyone else already running the stove all day, or still holding out?
 ```
