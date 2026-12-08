@@ -1,42 +1,48 @@
-# Forecast run: held for review
+# Forecast run: blocked
 
-When: 2026-12-07T05:03:20-07:00 (Mountain)
+When: 2026-12-08T04:48:47-07:00 (Mountain)
 Slot: `school_call`
-heldDays: 4
+heldDays: 5
 
-> **STANDING FAILURE: 4 consecutive days held, nothing published.** This is a pipeline problem, not a run of bad drafts. Check the panel transcripts in `state/panel/` for the same objection repeating, and `site/weather/_pending/` for what is stacking up.
+> **STANDING FAILURE: 5 consecutive days held, nothing published.** This is a pipeline problem, not a run of bad drafts. Check the panel transcripts in `state/panel/` for the same objection repeating, and `site/weather/_pending/` for what is stacking up.
 
 ## Detail
 
 ```
-review panel: not approved after 3 round(s): The one standing factual problem is describing GEM's 0.08in of snow as a 'trace', which misstates the brief, so it gets a one-clause fix. Everything else checks out against the brief: the lake's 32/17, 33/15 and 35 match, the road wording is conditional with a CDOT link, the pass forecast is stated as forecast only, and the NWS discussion is paraphrased rather than quoted. The remaining reviewer complaints are voice or repetition, which are advisory under the relaxed policy.
+review panel: not approved after 3 round(s): The fact checker is right that 'through tomorrow night' stretches the brief's 48-hour window, and that 'a track that hasn't settled' contradicts the NWS discussion's 'relatively good agreement on the track'. Both are block-worthy and fixed above. The two-detail opener and the cold-spot aside are small trims made with no new facts. The gate flagged nothing, and the road language is correctly forward-looking and points to CDOT.
+draft gives a Vallecito temperature ('37', in "Vallecito and the Florida (7,650'): the lake forecast on govallecito.com has a high of 32 and a low of 14 today, then a high of 37 and a low of 18 Wednesday.") that does not match govallecito.com's lake forecast (2026-12-08 high 32); quote the site's number exactly, or a range only where the site gives one
+a rewrite was attempted and was blocked too
 ```
 
 ## What the data looked like
 
 - Snow line: no precipitation forecast
 - Alerts: none
-- Missing sources: ['snotel']
+- Missing sources: none
 - Pass forecast: built
 
 ## Draft
 
 ```
-12/07/26 5:45am: Morning, its Monday. The sky out the kitchen window was clear and the dog was already pacing by the door.
+12/08/26 4:46am: Morning, its Tuesday. Stars were still sharp over the ridge when I stepped out and the dog wanted nothing to do with the cold.
 
-School run first. Nothing in the forecast puts any route in question. No precip for the 501 or the 240, and the models are all essentially dry (GFS and ICON at 0.00in liquid, the Euro and GEM at 0.01in, with GEM showing a trace of snow, 0.08in). No snow line today since nothing is falling. I'd expect the Florida Road and the 501 to be fine for the bus run with nothing falling, but I can't see the pavement from here, so give CDOT a look at https://www.cotrip.org/ for what the roads are actually doing. The districts decide by 6:30, so watch for their call, but the weather isn't handing them a reason.
+Short version for the bus run: nothing falling this morning, so no snow line to worry about. Euro, GFS, ICON and GEM are all dry through tomorrow night and not one of them has a drop at Vallecito. The thing to watch is the cold, not the sky.
 
-Durango and the Animas Valley (6,500'): low to mid 20s before sunup, warming to the mid 30s this afternoon. Dry, light wind, gusts 0-10.
+Durango and the Animas Valley (6,500'): lows right around 20, climbing to a high near 40 this afternoon. Gusts 5-15 at most.
 
-Bayfield and up the Pine (6,900'): a degree or two colder than town, 22-25 early, topping out in the mid 30s. Gusts 0-10 again.
+Bayfield and up the Pine (6,900'): a few degrees colder than town, upper teens to start and a high in the mid 30s. Gusts 5-15 early, 0-10 after sunup.
 
-Vallecito and the Florida (7,650'+): a high of 32 on the lake today and down to 17 by morning. Gusts stay 0-10 through the day and nothing falling.
+Vallecito and the Florida (7,650'): the lake forecast on govallecito.com has a high of 32 and a low of 14 today. Wednesday's high is 37 with a low of 18, and Thursday is 39 and 20. Gusts 0-10 up there. The 501 and the Florida Road (that's the 240, fluh-REE-duh) should be fine for the morning run as far as weather goes. I can't see the pavement from here, so if it's a cold spot or a shaded corner you already know where those are. Check cotrip.org for the actual status before you pull out.
 
-The high Weminuche (10,500'): single digits to teens, 7-18 through the day, gusts 5-15 and a little breezier overnight. Dry up there too.
+The high Weminuche (10,500'): teens to low 20s today, gusts 10-25 by tonight into Wednesday. Dry.
 
-The passes: Coal Bank, Molas and Red Mountain are forecast dry up high, and Wolf Creek too. That's the forecast, not the road report, so CDOT has the closures and what the pavement is doing.
+Passes: Coal Bank, Molas and Red Mountain should stay dry with gusts 45-55 up high, and Wolf Creek should stay dry with gusts 40-50. Wind is the story up there, not snow. That's the forecast, not the road status. CDOT has the status.
 
-Tomorrow looks about the same, a high of 33 and a low of 15 at the lake, still dry. Wednesday gets a little milder with a high of 35. The Grand Junction forecasters are watching a trough later in the week that could clip the northern mountains, and they're saying plainly that the models disagree on its track, so I'm not putting any numbers on that. Something stronger may come at us by the weekend but its far too early to say anything useful. Take that with a big grain of salt (nobody has the track figured out yet).
+The districts decide by 6:30 and I'm not announcing anything. From the weather side I don't see a reason for trouble this morning, just a cold start.
 
-Anyone else already running the stove all day, or still holding out?
+Snowpack is in good shape. The Vallecito SNOTEL up at 10,740' has 4.3" of SWE and sits at 126% of median, and the basin is running ahead of median too. Red Mountain Pass is the standout and Cascade #2 is the one lagging. For slope conditions, the CAIC zone page is the place to look, I'll leave that to them.
+
+Grand Junction's discussion says flurries are mostly a Park Range thing Wednesday, and the next real change comes late in the week with a trough that's short on moisture but long on cold. Take that with a big grain of salt (it's five days out and the cold air depends on a track that hasn't settled), but Saturday could be the coldest of the season so far.
+
+What's your plan for Saturday if that cold shot shows up?
 ```
