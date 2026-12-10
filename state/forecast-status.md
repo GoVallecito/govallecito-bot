@@ -1,6 +1,6 @@
 # Forecast run: published to website (approved by review panel)
 
-When: 2026-12-09T05:02:09-07:00 (Mountain)
+When: 2026-12-10T05:03:06-07:00 (Mountain)
 Slot: `school_call`
 heldDays: 0
 
@@ -22,21 +22,23 @@ approved by the magistrate in round 2
 ## Draft
 
 ```
-12/09/26 5:45am: Morning, its Wednesday. The sky out the kitchen window was clear with stars still hanging over the ridge.
+12/10/26 5:45am: Morning, its Thursday. A few stars were still out over the ridge when I let the dog out, and the air had that dry bite to it.
 
-Easy one for the school call. Nothing is falling, the Euro, GFS, ICON and GEM are all dry through Thursday night, and there's no snow line to give because there's no precipitation to put one on. No NWS alerts for Vallecito or Durango/Bayfield either. The 501 and the 240 should be fine for the bus run as far as weather goes. The district makes the call and that's theirs, I just describe what the sky is doing. I have no road camera, so current status is on CDOT: https://www.cotrip.org/
+Short one for the bus run. No precipitation in the forecast today for any zone, so there's no snow line to give you. Euro, GFS, ICON and GEM all keep the lake dry for the next 48 hours, with no disagreement among them. The 501 and the 240 should be fine for the 6:30 call. Cold start, so I'd expect some frost early, but nothing in the forecast puts a route in question; CDOT has the actual status at https://www.cotrip.org/. The districts make the call by 6:30, not me.
 
-Durango and the Animas Valley (6,500'): low 20s early, climbing through the 30s this morning to the mid 40s this afternoon. Gusts 15-25 after lunch, so the breeze picks up with the warm up.
+Durango and the Animas Valley (6,500'): mid 20s at daybreak, climbing into the mid 40s this afternoon. Calm early, gusts 5-15 later.
 
-Bayfield and up the Pine (6,900'): upper teens to low 20s to start, then up into the 40s by midday. Gusts 10-20 this afternoon.
+Bayfield and up the Pine (6,900'): a few degrees cooler than town, low 20s at sunup and low 40s by afternoon. Gusts stay 0-10.
 
-Vallecito and the Florida (7,650'): govallecito.com has a high of 38 and a low of 18 for today, and I'm sticking with their numbers. Thursday a high of 41, low 21. Friday a high of 40, low 19. Gusts 10-20 this morning, easing to 5-15. Cold start up here with a low of 18, so dress for it and give yourself a few extra minutes.
+Vallecito and the Florida (7,650'): a high of 44 today with a low of 18 tonight. Winds light.
 
-The high Weminuche (10,500'): teens to upper 20s, gusts 10-20. SNOTEL at Vallecito shows 4.3" of water in the pack, and the basin is sitting at 125% of median. Good early base.
+The high Weminuche (10,500'): upper teens to near 30, gusts 5-15. Quiet up there for now.
 
-The passes: Coal Bank, Molas and Red Mountain should stay dry today, with gusts 35-45 up high. Wolf Creek should stay dry too, with gusts 45-55 up high. That's the forecast, not the road status. For closures and chain law, CDOT is the place to look: https://www.cotrip.org/
+Passes: Coal Bank and Molas should stay dry through the morning. Red Mountain could see gusts 40-50, so expect some wind up there even with no snow. Wolf Creek should stay dry too. That's the forecast, not the road status. Current closures and chain law are at https://www.cotrip.org/
 
-Looking ahead, the Grand Junction discussion has a stronger cold front arriving Friday with a much colder weekend behind it. No amounts from me that far out, but worth knowing the mild stretch isn't staying.
+Friday looks like a change is on the way, with a colder push behind it into Saturday. My own numbers keep us dry through Friday night and I'm not putting a snow total on it. Wind picks up Friday afternoon, gusts 15-25 up at the lake, and Saturday turns a lot colder. The lake goes to a high of 34 Saturday with a low of 9 Saturday morning.
 
-What's the frost looking like on your end this morning?
+Home SNOTEL up at 10,740' is sitting at 4.4" of SWE and 20" of depth, as of yesterday, 133% of median.
+
+How are you handling Friday afternoon, getting errands done early or riding it out?
 ```
