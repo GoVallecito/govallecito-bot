@@ -1,16 +1,14 @@
-# Forecast run: published to website (approved by review panel)
+# Forecast run: held for review
 
-When: 2026-12-10T05:03:06-07:00 (Mountain)
+When: 2026-12-11T05:02:37-07:00 (Mountain)
 Slot: `school_call`
-heldDays: 0
+heldDays: 1
 
 ## Detail
 
 ```
-approved by the magistrate in round 2
+review panel: not approved after 3 round(s): Most of the post matches the brief, but the frost observation has no source, the 'wind comes in tonight' timing overstates Friday-night gusts of 5-15, and the 6:30 decision time is not in the brief. The advice to lean on the weekend ranges instead of the printed lake lows also conflicts with the exact-quote rule. All four fixes are small substitutions that add nothing the brief lacks, and the automated gate raised no flags.
 ```
-
-**What to do:** Email stays off until WX_FIRST_30_DAYS is set to false. Facebook gets this post only if its slot is in WX_FB_AUTO_SLOTS, or via the facebook-post workflow. The panel transcript is in state/panel/.
 
 ## What the data looked like
 
@@ -22,23 +20,23 @@ approved by the magistrate in round 2
 ## Draft
 
 ```
-12/10/26 5:45am: Morning, its Thursday. A few stars were still out over the ridge when I let the dog out, and the air had that dry bite to it.
+12/11/26 5:45am: Morning, its Friday. The woodpile had a dusting of frost on the top rounds when I went out for the dog.
 
-Short one for the bus run. No precipitation in the forecast today for any zone, so there's no snow line to give you. Euro, GFS, ICON and GEM all keep the lake dry for the next 48 hours, with no disagreement among them. The 501 and the 240 should be fine for the 6:30 call. Cold start, so I'd expect some frost early, but nothing in the forecast puts a route in question; CDOT has the actual status at https://www.cotrip.org/. The districts make the call by 6:30, not me.
+Short version for the bus run: no precip in any band this morning, so no snow line to give. The sky looks quiet from the forecast side. CDOT has the actual road status. Districts make the call by 6:30, I just describe the sky.
 
-Durango and the Animas Valley (6,500'): mid 20s at daybreak, climbing into the mid 40s this afternoon. Calm early, gusts 5-15 later.
+Durango and the Animas Valley (6,500'): low to mid 20s at the start, climbing into the low 40s by midday and topping out around 47 this afternoon. Gusts 10-20 after lunch.
 
-Bayfield and up the Pine (6,900'): a few degrees cooler than town, low 20s at sunup and low 40s by afternoon. Gusts stay 0-10.
+Bayfield and up the Pine (6,900'): same story, 23-26 early, up to around 44 this afternoon. Gusts 5-15.
 
-Vallecito and the Florida (7,650'): a high of 44 today with a low of 18 tonight. Winds light.
+Vallecito and the Florida (7,650'): govallecito.com has a high of 44 today (range 43-49) and down to 19 tonight (range 9-23). Dry all 48 hours on the Euro, GFS, ICON and GEM, zero spread between them. Gusts 10-20 this afternoon.
 
-The high Weminuche (10,500'): upper teens to near 30, gusts 5-15. Quiet up there for now.
+The high Weminuche (10,500'): upper teens to mid 20s, gusts 20-30, and the passes (Coal Bank, Molas, Red Mountain, Wolf Creek) should stay dry through the day. Red Mountain could see gusts 40-50. That's the forecast, not the road status. CDOT has current closures and chain law: https://www.cotrip.org/
 
-Passes: Coal Bank and Molas should stay dry through the morning. Red Mountain could see gusts 40-50, so expect some wind up there even with no snow. Wolf Creek should stay dry too. That's the forecast, not the road status. Current closures and chain law are at https://www.cotrip.org/
+The real change is tonight into tomorrow. The wind and cold come in tonight into Saturday, and the models keep the lake dry. Lake high drops to 33 (range 32-37) Saturday with a low of 9 (range -1-13), then 30 and 6 on the Sunday. The cold one at the lake is Sunday morning, a low of 6, so protect anything that can freeze.
 
-Friday looks like a change is on the way, with a colder push behind it into Saturday. My own numbers keep us dry through Friday night and I'm not putting a snow total on it. Wind picks up Friday afternoon, gusts 15-25 up at the lake, and Saturday turns a lot colder. The lake goes to a high of 34 Saturday with a low of 9 Saturday morning.
+Gusts pick up Saturday, 15-25 up the Pine in the morning, 20-30 by afternoon. Not a snow story for us, more a wind and cold one. The lake's own ranges for the weekend lows are wide, -1 to 13 Saturday and -2 to 11 Sunday, so lean on those rather than the single number.
 
-Home SNOTEL up at 10,740' is sitting at 4.4" of SWE and 20" of depth, as of yesterday, 133% of median.
+Snowpack's looking good if you're keeping score, the basin's at 124% of median.
 
-How are you handling Friday afternoon, getting errands done early or riding it out?
+I'll have more later. Anybody already planning a Saturday on the lake with that wind coming?
 ```
