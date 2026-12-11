@@ -3,12 +3,6 @@
     "last_known_count": 0
   },
   "miss_reports": {
-    "2026-11-24": [
-      "afternoon"
-    ],
-    "2026-11-25": [
-      "afternoon"
-    ],
     "2026-11-27": [
       "afternoon"
     ],
@@ -25,6 +19,9 @@
       "afternoon"
     ],
     "2026-12-06": [
+      "afternoon"
+    ],
+    "2026-12-10": [
       "afternoon"
     ]
   }
