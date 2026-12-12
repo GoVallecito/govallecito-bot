@@ -1,10 +1,4 @@
-=== storm watch @ 2026-12-12 01:42 MST ===
-[http] 429, Retry-After 8s
-[http] 429, Retry-After 8s
-[http] 429, Retry-After 8s
-[http] 429, Retry-After 2.0s
-[http] 429, Retry-After 8s
-[http] 429, Retry-After 8s
-[http] 429, Retry-After 8s
-decision: fire=False -- no forecast data in the day 2-5 window
+=== storm watch @ 2026-12-12 04:48 MST ===
+decision: fire=False -- below threshold (0.0in liquid / 0.0in snow in the window)
+  window 2026-12-14T00:00 -> 2026-12-16T23:00, 0.0in liquid / 0.0in snow, peak 2026-12-14T00:00
 exit=0
