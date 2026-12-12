@@ -3484,8 +3484,15 @@
       "alert_category": null,
       "alert_id": null,
       "caption": "Wednesday, December 9 \u2014 trail conditions holding up this week.\n\n\ud83d\udca7 Lake: 77% of full pool (elev. 7,655 ft, full pool is 7,665 ft)\n\ud83c\udf21\ufe0f 36\u00b0F now. Sunny.\n\ud83d\udd25 Fire restrictions: Campfires are allowed again, at the lake and on the\u2026\n\ud83c\udf0a Streamflow: 224 cfs combined inflow\n\nBeen on a trail near the lake recently? Tell us which one and how it's holding up.\n\nFull conditions \u2192 govallecito.com\n#VallecitoLake #KnowBeforeYouGo #SanJuanMountains #AfternoonUpdate",
-      "engagement_checked": false,
-      "engagement": null
+      "engagement_checked": true,
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "total": 0,
+        "impressions": null
+      },
+      "engagement_checked_at": "2026-12-12T02:59:30.453496+00:00"
     },
     {
       "post_id": "1138532512682553_122148641715360003",

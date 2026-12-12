@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T02:59:28.195606+00:00",
+  "updated_at": "2026-12-12T02:59:30.456186+00:00",
   "hook_weights": {
     "morning": {},
     "afternoon": {}
@@ -10,7 +10,7 @@
       "Cast lines are already out this morning.": 2,
       "Afternoon bite report from the lake.": 4,
       "Trailheads are filling in early.": 2,
-      "Trail conditions holding up this week.": 3,
+      "Trail conditions holding up this week.": 4,
       "Good morning, Vallecito.": 2,
       "Afternoon at the lake.": 2,
       "Rise and shine, lake people.": 2,
@@ -25,13 +25,13 @@
       "Clear skies tonight over the lake.": 4
     },
     "grounded_vs_plain": {
-      "grounded": 41,
+      "grounded": 42,
       "plain": 0
     }
   },
   "impressions": {
     "available_count": 0,
-    "checked_count": 41,
+    "checked_count": 42,
     "avg_impressions": null,
     "avg_engagement_rate": null
   }
