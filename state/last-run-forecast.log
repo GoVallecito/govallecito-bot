@@ -1,3 +1,22 @@
-evening is not in WX_SLOTS (['school_call']); skipping.
-evening is not in WX_SLOTS (['school_call']); skipping.
+=== Vallecito forecast: school_call @ 2026-12-12 04:30 MST ===
+snow-line calibration: offset=0.0ft active=False
+guardrails: BLOCK
+  - draft states a bare percentage ('121%'); this voice never gives one, it names which models disagree instead
+  - first-30-days policy: review everything
+BLOCK is about the wording, not the data. Rewriting once.
+guardrails after rewrite: REVIEW
+  - mentions avalanche conditions -- link CAIC, never interpret
+  - first-30-days policy: review everything
+rewrite cleared the gate
+review panel: fact checker + editor -> magistrate
+panel round 1/3: facts=issues editor=issues (critical/major=6) gate=review -> magistrate REVISE
+panel round 2/3: facts=issues editor=issues (critical/major=3) gate=review -> magistrate APPROVE
+panel transcript -> state/panel/2026-12-12-school_call.md
+MAGISTRATE APPROVED (approved by the magistrate in round 2); publishing to the website
+Archived draft -> state/drafts/2026-12-12-school_call.md
+site post -> site/weather/2026-12-12-dry-and-cold-saturday.md
+site feed -> site/weather/feed.json
+facebook: school_call is not in WX_FB_AUTO_SLOTS (empty); not posting. Use the facebook-post workflow to mirror it by hand.
+Wrote state/forecast-status.md
+logged forecast 2026-12-12-35 for tomorrow's verification
 exit=0
