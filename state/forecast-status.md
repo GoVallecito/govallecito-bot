@@ -1,17 +1,15 @@
-# Forecast run: published to website (approved by review panel)
+# Forecast run: held for review
 
-When: 2026-12-12T04:32:39-07:00 (Mountain)
+When: 2026-12-13T05:02:47-07:00 (Mountain)
 Slot: `school_call`
-heldDays: 0
+heldDays: 1
 
 ## Detail
 
 ```
-approved by the magistrate in round 2
+review panel: not approved after 3 round(s): Every figure in the draft matches the brief, and the road language is forecast-only and points to CDOT. The two blockers are 'through Monday night', which exceeds the brief's 48-hour model window, and the muddled 'tonight / next two mornings' sentence, which misstates the timing of the lake lows. The avalanche gate flag is acceptable: the draft only links CAIC and explicitly says it is theirs to read, with no interpretation.
 mentions avalanche conditions -- link CAIC, never interpret
 ```
-
-**What to do:** Email stays off until WX_FIRST_30_DAYS is set to false. Facebook gets this post only if its slot is in WX_FB_AUTO_SLOTS, or via the facebook-post workflow. The panel transcript is in state/panel/.
 
 ## What the data looked like
 
@@ -23,23 +21,21 @@ mentions avalanche conditions -- link CAIC, never interpret
 ## Draft
 
 ```
-12/12/26 4:30am: Morning, its Saturday. The dog stopped at the door this morning and looked at me like I had lost my mind, and honestly he had a point, it was a cold stand-around-in-the-doorway morning.
+12/13/26 5:45am: Morning, its Sunday and the cold is the whole story today. The sky out the kitchen window was clear and the dog did not want to stay out long.
 
-Dry weekend, but a cold one. The colder air behind this system is the whole story, with nothing falling out of it for us. The Euro, GFS, ICON and GEM all keep us dry for the next 48 hours, no spread to talk about, so no snow line today because there's no precip to put one on.
+No school run to worry about, so this is for the drive to town, the woodpile, hunting camp, whoever's out. All four models (Euro, GFS, ICON and GEM) have us bone dry through Monday night, so no snow line to give you. Nothing is falling.
 
-Vallecito and the Florida (7,650'): a high of 33 today (range 32-37), down to 8 tonight (range -2 to 12). Gusts 15-25 through the afternoon, easing to 5-15 by evening. Sunday is colder yet, high of 30 and a low of 5 (range -5 to 8). If you're heading up the Florida Road or the 501 for a lake walk, a hat and real gloves earn their keep, and the wind will do more to you than the thermometer.
+Durango and the Animas Valley (6,500'): low teens at dawn, then 25-34 this afternoon. Gusts 15-25 this morning, easing to 5-15 by afternoon.
 
-Bayfield and up the Pine (6,900'): mid 20s early, climbing to around 34 this afternoon with gusts 20-30 midday. Tonight drops into the teens, down near 11 by early Sunday.
+Bayfield and up the Pine (6,900'): a touch colder than town, 11-26 from dawn through late morning, then 25-30 this afternoon. Gusts 10-20 this morning.
 
-Durango and the Animas Valley (6,500'): 29 to 36 this afternoon, gusts 15-25. Falls to 17 by tonight and about 12 by Sunday morning. Good day for town errands, just dress for the wind.
+Vallecito and the Florida (7,650'): a high of 30 today, down to 5 by morning. Monday's a high of 33 and a low of 7, Tuesday a high of 37 and a low of 12. Gusts 15-25 early this morning, then 10-20. The lake's low is 5 tonight, colder than the 7 and 12 on the next two mornings, so plug in anything that needs plugging.
 
-The high Weminuche (10,500'): about 10 to 18 today with gusts 20-30, and below zero overnight Sunday. If you're headed up for hunting camp or a ski, plan for serious cold and breeze.
+The high Weminuche (10,500'): around zero or a few degrees below at first light and only 9-15 by afternoon, with gusts 20-30 this morning. Bring the real layers if you're headed up.
 
-Passes: Coal Bank and Molas should stay dry, Red Mountain might pick up a couple inches at most up high, and Wolf Creek should stay dry. That's the forecast, not the road status. CDOT has the actual conditions and chain law: https://www.cotrip.org/
+The passes: Coal Bank, Molas, Red Mountain and Wolf Creek should stay dry through the day. Coal Bank could see gusts 40-50. The roads themselves are CDOT's to call, so check current closures and chain law at https://www.cotrip.org/ before you head out.
 
-Looking ahead, the NWS in Grand Junction has ridging building Monday, so temps should climb back toward normal early next week. I won't put snow numbers on anything past a couple days out. The Vallecito lake forecast shows a high of 33 Monday and a low of 8.
+For avalanche info, the CAIC forecast for our zone is at https://avalanche.state.co.us/ and it's theirs to read, not mine.
 
-Snowpack's looking healthy for mid December, with Red Mountain Pass and Wolf Creek sitting ahead of median. For avalanche info, go to CAIC and read their forecast before heading into the backcountry, that one's theirs to interpret, not mine.
-
-What's the plan for this cold snap, woodpile duty or hiding inside?
+I'll have more later. What's the coldest thermometer you've seen this morning?
 ```
