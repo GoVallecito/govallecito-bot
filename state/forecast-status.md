@@ -1,15 +1,16 @@
-# Forecast run: held for review
+# Forecast run: published to website (approved by review panel)
 
-When: 2026-12-13T05:02:47-07:00 (Mountain)
+When: 2026-12-14T05:02:52-07:00 (Mountain)
 Slot: `school_call`
-heldDays: 1
+heldDays: 0
 
 ## Detail
 
 ```
-review panel: not approved after 3 round(s): Every figure in the draft matches the brief, and the road language is forecast-only and points to CDOT. The two blockers are 'through Monday night', which exceeds the brief's 48-hour model window, and the muddled 'tonight / next two mornings' sentence, which misstates the timing of the lake lows. The avalanche gate flag is acceptable: the draft only links CAIC and explicitly says it is theirs to read, with no interpretation.
-mentions avalanche conditions -- link CAIC, never interpret
+approved by the magistrate in round 3
 ```
+
+**What to do:** Email stays off until WX_FIRST_30_DAYS is set to false. Facebook gets this post only if its slot is in WX_FB_AUTO_SLOTS, or via the facebook-post workflow. The panel transcript is in state/panel/.
 
 ## What the data looked like
 
@@ -21,21 +22,23 @@ mentions avalanche conditions -- link CAIC, never interpret
 ## Draft
 
 ```
-12/13/26 5:45am: Morning, its Sunday and the cold is the whole story today. The sky out the kitchen window was clear and the dog did not want to stay out long.
+12/14/26 5:45am: Morning, its Monday. Dry start for the bus run, and I'll lay it out by zone.
 
-No school run to worry about, so this is for the drive to town, the woodpile, hunting camp, whoever's out. All four models (Euro, GFS, ICON and GEM) have us bone dry through Monday night, so no snow line to give you. Nothing is falling.
+Durango and the Animas Valley (6,500'): Cold to start, mid teens at the front edge of the morning, then climbing to the low 30s by late morning and the high 30s this afternoon. Gusts 15-25 from about 6am through the afternoon. No precip in any model, so no snow line to talk about today.
 
-Durango and the Animas Valley (6,500'): low teens at dawn, then 25-34 this afternoon. Gusts 15-25 this morning, easing to 5-15 by afternoon.
+Bayfield and up the Pine (6,900'): Same story, a touch colder. Low teens early, reaching the mid 20s by late morning, low 30s this afternoon. Gusts 5-15. Dry.
 
-Bayfield and up the Pine (6,900'): a touch colder than town, 11-26 from dawn through late morning, then 25-30 this afternoon. Gusts 10-20 this morning.
+Vallecito and the Florida (7,650'): govallecito.com has a high of 32 today and a low of 6 this morning, and I'm quoting their numbers exactly so the site and this post match. Gusts 10-20 this morning easing to 5-15 this afternoon. The Euro, GFS, ICON and GEM are all dry here, zero spread, so nothing to argue about.
 
-Vallecito and the Florida (7,650'): a high of 30 today, down to 5 by morning. Monday's a high of 33 and a low of 7, Tuesday a high of 37 and a low of 12. Gusts 15-25 early this morning, then 10-20. The lake's low is 5 tonight, colder than the 7 and 12 on the next two mornings, so plug in anything that needs plugging.
+The high Weminuche (10,500'): Single digits to start, gusts 20-30 through mid morning, then mid teens by afternoon. Dry, windy up high.
 
-The high Weminuche (10,500'): around zero or a few degrees below at first light and only 9-15 by afternoon, with gusts 20-30 this morning. Bring the real layers if you're headed up.
+The passes: Nothing falling at any of them. Coal Bank should see gusts 40-50 and Wolf Creek 35-45, so wind is the thing to watch up there, not snow. That's the forecast, not the road status. Current closures and chain law are at https://www.cotrip.org/ and that's the one to trust.
 
-The passes: Coal Bank, Molas, Red Mountain and Wolf Creek should stay dry through the day. Coal Bank could see gusts 40-50. The roads themselves are CDOT's to call, so check current closures and chain law at https://www.cotrip.org/ before you head out.
+So what's actually in question for the school run? Nothing from precipitation. The 501 and the 240 should be fine for the bus run as far as the forecast goes, and the cold is the only real factor. Cold mornings are cold mornings, dress the kids for it. The school call is your district's, not mine.
 
-For avalanche info, the CAIC forecast for our zone is at https://avalanche.state.co.us/ and it's theirs to read, not mine.
+For the 160 and 550 drivers, gusts of 35-50 up high are the thing to watch, not snow, so check CDOT before you head over. Tuesday looks similar, lake high of 37 and low of 11, still dry.
 
-I'll have more later. What's the coldest thermometer you've seen this morning?
+The dog wanted nothing to do with the back porch this morning, he took one sniff of the cold and turned right around.
+
+How are the kids bundled for the bus stop this morning, hats or hoods?
 ```
