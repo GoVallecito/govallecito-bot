@@ -3,3 +3,28 @@
 2026-12-19 01:38 MST is outside every posting window (evening 19:00-22:00, school_call 4:00-9:00 local). Exiting.
 exit=0
 
+=== 2026-12-19T04:53:30-07:00 run 50483864392 ===
+=== Vallecito forecast: school_call @ 2026-12-19 04:51 MST ===
+snow-line calibration: offset=0.0ft active=False
+guardrails: BLOCK
+  - draft states a bare percentage ('90%'); this voice never gives one, it names which models disagree instead
+  - first-30-days policy: review everything
+BLOCK is about the wording, not the data. Rewriting once.
+guardrails after rewrite: REVIEW
+  - first-30-days policy: review everything
+rewrite cleared the gate
+review panel: fact checker + editor -> magistrate
+panel round 1/3: facts=issues editor=issues (critical/major=7) gate=pass -> magistrate REVISE
+panel round 2/3: facts=issues editor=issues (critical/major=4) gate=block -> magistrate REVISE
+panel round 3/3: facts=issues editor=issues (critical/major=2) gate=pass -> magistrate REVISE
+panel round 3: 1 required change(s) could not be applied and still stand: 'Starts in the low to mid 20s and climbs to around 49 this af'
+panel round 3: final-round auto-patch applied 5 replacement(s), skipped 0, outstanding 1; gate=pass, unresolved fact issues=2
+panel transcript -> state/panel/2026-12-19-school_call.md
+Archived draft -> state/drafts/2026-12-19-school_call.md
+HELD FOR REVIEW -- draft saved to output/draft.txt
+staged for review -> site/weather/_pending/2026-12-19-morning-forecast-for-vallecito-bayfield-and-durango.md
+  promote with: python scripts/wx/promote_draft.py 2026-12-19
+Review issue opened: https://github.com/GoVallecito/govallecito-bot/issues/218
+Wrote state/forecast-status.md
+exit=0
+
