@@ -3,3 +3,28 @@
 2026-12-20 00:06 MST is outside every posting window (evening 19:00-22:00, school_call 4:00-9:00 local). Exiting.
 exit=0
 
+=== 2026-12-20T04:59:32-07:00 run 50621890571 ===
+=== Vallecito forecast: school_call @ 2026-12-20 04:56 MST ===
+snow-line calibration: offset=0.0ft active=False
+guardrails: BLOCK
+  - draft states a bare percentage ('83%'); this voice never gives one, it names which models disagree instead
+  - first-30-days policy: review everything
+BLOCK is about the wording, not the data. Rewriting once.
+guardrails after rewrite: BLOCK
+  - draft gives a Vallecito temperature ('32', in "Monday's high at the lake is 46, then a high of 32 Tuesday with a low of 5.") that does not match govallecito.com's lake forecast (2026-12-21 high 46 (range 43-49)); quote the site's number exactly, or a range only where the site gives one
+  - draft states a bare percentage ('78%'); this voice never gives one, it names which models disagree instead
+  - first-30-days policy: review everything
+review panel: fact checker + editor -> magistrate
+panel round 1/3: facts=issues editor=issues (critical/major=9) gate=block -> magistrate REVISE
+panel round 2/3: facts=issues editor=issues (critical/major=17) gate=pass -> magistrate REVISE
+panel round 3/3: facts=issues editor=issues (critical/major=5) gate=pass -> magistrate REVISE
+panel round 3: final-round auto-patch applied 10 replacement(s), skipped 1, outstanding 0; gate=block, unresolved fact issues=5
+panel transcript -> state/panel/2026-12-20-school_call.md
+Archived draft -> state/drafts/2026-12-20-school_call.md
+BLOCKED -- nothing published -- draft saved to output/draft.txt
+staged for review -> site/weather/_pending/2026-12-20-winter-weather-advisory-for-vallecito-bayfield-and-durango.md
+  promote with: python scripts/wx/promote_draft.py 2026-12-20
+Review issue opened: https://github.com/GoVallecito/govallecito-bot/issues/220
+Wrote state/forecast-status.md
+exit=0
+
