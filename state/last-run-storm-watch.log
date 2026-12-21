@@ -1,4 +1,4 @@
-=== storm watch @ 2026-12-20 13:33 MST ===
-decision: fire=False -- below threshold (0.18in liquid / 1.0in snow in the window)
-  window 2026-12-22T00:00 -> 2026-12-24T23:00, 0.18in liquid / 1.0in snow, peak 2026-12-22T00:00
+=== storm watch @ 2026-12-20 18:10 MST ===
+decision: fire=False -- below threshold (0.17in liquid / 1.1in snow in the window)
+  window 2026-12-22T00:00 -> 2026-12-24T23:00, 0.17in liquid / 1.1in snow, peak 2026-12-22T00:00
 exit=0
