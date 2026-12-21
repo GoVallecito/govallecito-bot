@@ -1,21 +1,20 @@
-# Forecast run: blocked
+# Forecast run: held for review
 
-When: 2026-12-20T04:59:32-07:00 (Mountain)
+When: 2026-12-21T05:04:50-07:00 (Mountain)
 Slot: `school_call`
-heldDays: 2
+heldDays: 3
+
+> **STANDING FAILURE: 3 consecutive days held, nothing published.** This is a pipeline problem, not a run of bad drafts. Check the panel transcripts in `state/panel/` for the same objection repeating, and `site/weather/_pending/` for what is stacking up.
 
 ## Detail
 
 ```
-review panel: not approved after 3 round(s): The one real fact problem is the passes sentence: the brief gives the 550 passes a couple inches at most with gusts 40-50 and only Wolf Creek as dry, so 'all four should stay dry today' overreaches. The Weminuche 10-20 gust window is early this morning (00:00-05:00), so 'overnight' needs fixing. Voice and repetition fixes are advisory, but the closer and the double personal detail are cheap to fix with the editor's wording. The Vallecito 51, 19, 46, 29-36 and -2 to 8 figures, the model totals, the advisory scope and the 5,900 ft snow line all match the brief, and the gate flagged nothing.
-draft gives a Vallecito temperature ('32', in "Monday's high at the lake is 46, then a high of 32 Tuesday with a low of 5.") that does not match govallecito.com's lake forecast (2026-12-21 high 46 (range 43-49)); quote the site's number exactly, or a range only where the site gives one
-draft states a bare percentage ('78%'); this voice never gives one, it names which models disagree instead
-a rewrite was attempted and was blocked too
+review panel: not approved after 3 round(s): The forecast content matches the brief: temperatures quoted as given, band totals, pass numbers, the models named without averaging, CDOT and CAIC pointers, and no road-status claims. Two issues need fixing. The frosted-windows detail is an unsupported observation, and the advisory end time is asserted flat while the brief's alert fields conflict (and the issuing office goes unnamed). The snow line figure was also missing. These are small sentence substitutions with no invented data, and the gate raised no flags.
 ```
 
 ## What the data looked like
 
-- Snow line: 5900
+- Snow line: 3700
 - Alerts: ['Winter Weather Advisory']
 - Missing sources: none
 - Pass forecast: built
@@ -23,23 +22,21 @@ a rewrite was attempted and was blocked too
 ## Draft
 
 ```
-12/20/26 4:56am: Morning, its Sunday. Out the kitchen window the ridge is clear and the truck windshield has a light frost on it, nothing worse.
+12/21/26 5:45am: Morning, its Monday. The truck windows were frosted over when I went out to start it, and nothing is forecast to fall this morning, so it's a quiet start wherever you're headed.
 
-No school run today, so this one's for whoever is headed to town, the boat ramp or the woodpile. Quiet day. I'd expect the 501 and the 240 to be fine this morning, but CDOT has the status.
+Today is the warm, windy one. Vallecito gets a high of 46 (between 43 and 49) and a low of 21, with gusts 25-35 this afternoon and evening. Durango and the Animas Valley run 42-50 this afternoon, Bayfield and up the Pine 40-48. Winds pick up from around noon and run 25-35 into the evening, 30-40 in Durango after dark. Dry through the day, with just a small chance of something in the evening and the real snow holding off until after midnight.
 
-Durango and the Animas Valley (6,500'): Dry all day. Cold start in the 20s, then it warms to the upper 40s to around 50 by afternoon. Gusts 0-10.
+The change comes overnight. A cold front drops through tonight and Tuesday is a different day: Vallecito high of 32, low of 7, then Wednesday a high of 24 with a low of -5. Plan for that if you're hauling anything or heading to the lake.
 
-Bayfield and up the Pine (6,900'): Same story, dry, starting in the 20s and climbing to the mid to upper 40s this afternoon. Gusts 0-10.
+Snow line is the part to watch. The snow line is a rough, uncalibrated estimate, but it sits well below every band I cover when the precip arrives early Tuesday, so I'd expect snow, not rain, everywhere. Durango and the Animas Valley (6,500') looks like no measurable snow, just a few hundredths of liquid at most. Bayfield and up the Pine (6,900') looks like 0.7-0.8in, nearly all of it in the small hours of Tuesday. Vallecito and the Florida (7,650') looks like anywhere from under an inch to a few inches depending on the model, most of it falling between midnight and 5am Tuesday. The high Weminuche (10,500') is where the most snow lands, about 1.6-1.7in, with gusts 40-50 tonight and 30-40 early Tuesday.
 
-Vallecito and the Florida (7,650'): A high of 51 today (the site's range is 48-54), after a low of 19 this morning. That's well above normal for the time of year. Nothing is falling today.
+The models are all over the place on this one. GFS is nearly dry at Vallecito, ICON is the wet outlier, and the Euro and GEM sit in between, so take any total with a big grain of salt (the front is fast and the moisture is patchy, and a small shift in timing changes who gets what).
 
-The high Weminuche (10,000'+): Dry, 20s to mid 30s, gusts 5-15. Gusts run a bit stronger overnight, 10-20, before settling back.
+The Winter Weather Advisory is for the Vallecito zone only (COZ019, Vallecito and up), not Durango or Bayfield, and it runs until 5pm Tuesday. Blowing snow and poor visibility look likely behind the front, so anyone planning to be up high Tuesday should check the NWS product for the full wording.
 
-The passes: Coal Bank, Molas, Red Mountain and Wolf Creek should stay dry today. The pass wind forecast is gusts 40-50 up high on the 550 passes and 45-55 on Wolf Creek, with the wind building into Monday, so Monday is the day to pay attention. CDOT has the actual road status: https://www.cotrip.org/
+Passes, forecast only: Coal Bank and Molas 2-4", Red Mountain 3-6", Wolf Creek 4-7", with gusts 35-45 on the 550 passes and 45-55 on Wolf Creek. That's the forecast, not the road status. Current closures and chain law are at https://www.cotrip.org/
 
-Now the part that matters. There is a Winter Weather Advisory for Vallecito and up (COZ019 only, not Durango or Bayfield) from NWS Grand Junction, running until 5pm Tuesday the 22nd. At the lake the snow holds off until Monday evening, with gusts 30-40 in the afternoon ahead of it and 25-35 once it starts. The Euro has 0.19" of snow at Vallecito, the GFS 0.15", the ICON nothing at all, and the GEM 0.55". That's a wide spread and I'd take any single number with a big grain of salt (the moisture is thin and the models can't agree on how much of it makes it here). Wind is the bigger story than snow Monday afternoon, with gusts 30-40 at the lake and 35-45 around Bayfield. Monday's high at the lake is 46, then Tuesday drops to between 29 and 36 with a low between -2 and 8. That's the cold shot. The snow line looks to sit around 5,900' Monday night, and I'd hold that loosely. Durango's totals look like next to nothing.
+If you're headed up high, check the CAIC zone forecast before you go.
 
-The Animas at Durango is at 448 cfs, the lake is a little under four-fifths full, and the basin snowpack is sitting at 87% of median. Not bad for this time of year.
-
-What's your plan for a 51 degree day in December, wood or water?
+What's on your list before the front hits, getting wood in or getting the boat winterized?
 ```
