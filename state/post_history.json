@@ -3572,8 +3572,15 @@
       "alert_category": null,
       "alert_id": null,
       "caption": "Friday, December 18 \u2014 afternoon at the lake.\n\n\ud83d\udca7 Lake: 75% of full pool (elev. 7,654 ft, full pool is 7,665 ft)\n\ud83c\udf21\ufe0f 41\u00b0F now. Sunny.\n\ud83d\udd25 Fire restrictions: Campfires are allowed again, at the lake and on the\u2026\n\ud83c\udf0a Streamflow: 0 cfs combined inflow\n\nWhat did the water look like at your spot on the lake today? Tell us in the comments.\n\nFull conditions \u2192 govallecito.com\n#VallecitoLake #KnowBeforeYouGo #SanJuanMountains #AfternoonUpdate",
-      "engagement_checked": false,
-      "engagement": null
+      "engagement_checked": true,
+      "engagement": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "total": 0,
+        "impressions": null
+      },
+      "engagement_checked_at": "2026-12-21T19:38:31.345617+00:00"
     },
     {
       "post_id": "1138532512682553_122150387679360003",
