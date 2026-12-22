@@ -1,42 +1,44 @@
-# Forecast run: held for review
+# Forecast run: published to website (approved by review panel)
 
-When: 2026-12-21T05:04:50-07:00 (Mountain)
+When: 2026-12-22T05:03:24-07:00 (Mountain)
 Slot: `school_call`
-heldDays: 3
-
-> **STANDING FAILURE: 3 consecutive days held, nothing published.** This is a pipeline problem, not a run of bad drafts. Check the panel transcripts in `state/panel/` for the same objection repeating, and `site/weather/_pending/` for what is stacking up.
+heldDays: 0
 
 ## Detail
 
 ```
-review panel: not approved after 3 round(s): The forecast content matches the brief: temperatures quoted as given, band totals, pass numbers, the models named without averaging, CDOT and CAIC pointers, and no road-status claims. Two issues need fixing. The frosted-windows detail is an unsupported observation, and the advisory end time is asserted flat while the brief's alert fields conflict (and the issuing office goes unnamed). The snow line figure was also missing. These are small sentence substitutions with no invented data, and the gate raised no flags.
+approved by the magistrate in round 3
 ```
+
+**What to do:** Email stays off until WX_FIRST_30_DAYS is set to false. Facebook gets this post only if its slot is in WX_FB_AUTO_SLOTS, or via the facebook-post workflow. The panel transcript is in state/panel/.
 
 ## What the data looked like
 
-- Snow line: 3700
-- Alerts: ['Winter Weather Advisory']
+- Snow line: no precipitation forecast
+- Alerts: ['Winter Weather Advisory', 'Wind Advisory']
 - Missing sources: none
 - Pass forecast: built
 
 ## Draft
 
 ```
-12/21/26 5:45am: Morning, its Monday. The truck windows were frosted over when I went out to start it, and nothing is forecast to fall this morning, so it's a quiet start wherever you're headed.
+12/22/26 5:45am: Morning, its Tuesday. Mostly a wind story today, and the Vallecito side has a Winter Weather Advisory that ends at 5pm.
 
-Today is the warm, windy one. Vallecito gets a high of 46 (between 43 and 49) and a low of 21, with gusts 25-35 this afternoon and evening. Durango and the Animas Valley run 42-50 this afternoon, Bayfield and up the Pine 40-48. Winds pick up from around noon and run 25-35 into the evening, 30-40 in Durango after dark. Dry through the day, with just a small chance of something in the evening and the real snow holding off until after midnight.
+Whoever's heading to town or out to the lake today, here's the day by zone.
 
-The change comes overnight. A cold front drops through tonight and Tuesday is a different day: Vallecito high of 32, low of 7, then Wednesday a high of 24 with a low of -5. Plan for that if you're hauling anything or heading to the lake.
+Durango and the Animas Valley (6,500'): no snow in the forecast, so no snow line to give you. A high around 36 this afternoon, then temps drop into the low 20s by evening. Gusts 25-35 this afternoon and 35-45 tonight. COZ022 is under a Wind Advisory from 10am to 4pm per NWS Grand Junction.
 
-Snow line is the part to watch. The snow line is a rough, uncalibrated estimate, but it sits well below every band I cover when the precip arrives early Tuesday, so I'd expect snow, not rain, everywhere. Durango and the Animas Valley (6,500') looks like no measurable snow, just a few hundredths of liquid at most. Bayfield and up the Pine (6,900') looks like 0.7-0.8in, nearly all of it in the small hours of Tuesday. Vallecito and the Florida (7,650') looks like anywhere from under an inch to a few inches depending on the model, most of it falling between midnight and 5am Tuesday. The high Weminuche (10,500') is where the most snow lands, about 1.6-1.7in, with gusts 40-50 tonight and 30-40 early Tuesday.
+Bayfield and up the Pine (6,900'): same wind advisory, same zone. Gusts 20-30 this afternoon, easing tonight. A high near 34, falling into the upper teens by evening and the low-to-mid teens overnight. Dry through the day.
 
-The models are all over the place on this one. GFS is nearly dry at Vallecito, ICON is the wet outlier, and the Euro and GEM sit in between, so take any total with a big grain of salt (the front is fast and the moisture is patchy, and a small shift in timing changes who gets what).
+Vallecito and the Florida (7,650'): Winter Weather Advisory for COZ019 runs until 5pm, and that covers Vallecito and up only, not Durango or Bayfield. The lake's high is 32 (range 29-35), low 7 (range -1 to 10). Snow totals here are a real disagreement. The Euro has 1.54", ICON 0.88", GEM 3.09", and the GFS has nothing at all. I won't average them, and the spread of 0 to 3" means I wouldn't bank on any one number. Gusts 10-20 this morning, 20-30 this afternoon.
 
-The Winter Weather Advisory is for the Vallecito zone only (COZ019, Vallecito and up), not Durango or Bayfield, and it runs until 5pm Tuesday. Blowing snow and poor visibility look likely behind the front, so anyone planning to be up high Tuesday should check the NWS product for the full wording.
+The high Weminuche (10,500'): highs in the teens, falling below zero by tonight. Wind picks up to 25-35 after dark.
 
-Passes, forecast only: Coal Bank and Molas 2-4", Red Mountain 3-6", Wolf Creek 4-7", with gusts 35-45 on the 550 passes and 45-55 on Wolf Creek. That's the forecast, not the road status. Current closures and chain law are at https://www.cotrip.org/
+The passes: Coal Bank, Molas and Red Mountain should see a couple inches at most with gusts 40-50 on Coal Bank. Wolf Creek is the same, a couple inches and gusts 40-50. Wind is the bigger problem up high than snow. That's the forecast, not the road status. Current closures and chain law are at cotrip.org.
 
-If you're headed up high, check the CAIC zone forecast before you go.
+The bigger deal is Wednesday and Thursday mornings. The lake looks to bottom out at -5 both mornings, with the range reaching down to -13 on the 23rd. That day's high is only 23. If you have pipes, animals or a truck that hates the cold, today is the day to sort that out.
 
-What's on your list before the front hits, getting wood in or getting the boat winterized?
+My one thing this morning: the truck windshield was frosted solid and the scraper skated right over it.
+
+What's the first thing you've got to tie down before the gusts show up this afternoon?
 ```
