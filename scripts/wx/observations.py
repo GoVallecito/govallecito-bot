@@ -3,8 +3,7 @@ Assembles what ACTUALLY happened, so yesterday's forecast can be scored.
 
 Three sources, in descending order of trust:
 
-  1. THE HOME GAUGE. A hand-entered reading from the stake at the house on CR
-     500. It is one point, but it is the only observation taken at the exact
+  1. THE HOME GAUGE. A hand-entered reading from the Vallecito stake. It is one point, but it is the only observation taken at the exact
      elevation the product is named for, by someone who knows whether the wind
      scoured the stake. It wins ties.
   2. SNOTEL. Automated, hourly, reliable -- but at 10,740 ft, which is 3,000 ft
@@ -211,11 +210,11 @@ def collect(date=None, fetchers=None):
     # --- the home gauge wins for the vallecito band ---
     gauge = read_home_gauge(date)
     if gauge:
-        out["_meta"]["sources_used"].append("home gauge (CR 500)")
+        out["_meta"]["sources_used"].append("home gauge")
         entry = out.setdefault("vallecito", {"sources": []})
         if gauge.get("new_snow_in") is not None:
             entry["snow_in"] = gauge["new_snow_in"]
-            entry["sources"].append("home gauge, CR 500 (7,650 ft) -- authoritative")
+            entry["sources"].append("home gauge -- authoritative")
         if gauge.get("precip_in") is not None:
             entry["precip_in"] = gauge["precip_in"]
         if gauge.get("snow_line_observed_ft") is not None:

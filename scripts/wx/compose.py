@@ -380,32 +380,26 @@ def render_bundle(bundle, post_type="school_call"):
             A(f"  SWE {swe}in, {home['pct_of_median']}% of median, "
               f"depth {depth}in, temp {home['temp_f']}F "
               f"(as of {home['as_of']})")
-    # The one personal number the post is allowed to use, and usually there
+    # The only gauge number the post is allowed to use, and usually there
     # is not one. 2026-09-17 said the snow stake at the house was "still
     # sitting at 5 inches" on an all-rain day with the snow line at 14,000 ft.
-    # Nothing was behind it. The persona asks for exactly one detail from your
-    # own morning and tells you to rotate which one, so when the stake came up
-    # the model filled the hole. Saying the hole is there is the fix: an
+    # Nothing was behind it. Saying the hole is there is the fix: an
     # absence that is stated does not get filled in.
     gauge = bundle.get("home_gauge")
     if gauge:
-        A("YOUR OWN GAUGE AND STAKE (hand-entered for this morning). These are")
-        A("the ONLY numbers you may attribute to your gauge or your stake:")
+        A("VALLECITO GAUGE AND STAKE (hand-entered for this morning). These are")
+        A("the ONLY numbers you may attribute to the gauge or the stake:")
         for k, v in gauge.items():
             if k == "for_date" or v is None:
                 continue
             A(f"  {k}: {v}")
         A("")
     else:
-        A("YOUR OWN GAUGE AND STAKE: NO READING TODAY.")
-        A("  -> Nobody entered one, so you did not measure anything this")
-        A("     morning. Your one personal detail must contain NO measurement")
-        A("     today: the sky out the kitchen window, the drive, the dog, the")
-        A("     woodpile, the truck, the yard. Never an inch figure for the")
-        A("     stake and never a total for the gauge. Saying the gauge is dry")
-        A("     or empty is fine; putting a number on it is not. Do not write")
-        A("     'the gauge caught / showed / read ...' at all today, and if a")
-        A("     reviewer's suggested wording does, that wording is wrong.")
+        A("VALLECITO GAUGE AND STAKE: NO READING TODAY.")
+        A("  -> Nobody entered one, so do not mention the gauge or the stake")
+        A("     today, and do not invent a personal detail in its place. Do not")
+        A("     write 'the gauge caught / showed / read ...' at all today, and")
+        A("     if a reviewer's suggested wording does, that wording is wrong.")
         A("")
 
     basin = bundle.get("basin")

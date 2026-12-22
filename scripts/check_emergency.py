@@ -194,7 +194,7 @@ def _check_worker_override(state, fire):
     expose a public feed (see fetch_conditions.fetch_active_alerts()'s
     docstring) -- so this is the closest practical substitute: flip one
     field in code David already controls
-    (govallecito-conditions.dkontje.workers.dev) and it reaches Facebook on
+    (govallecito.com/data/conditions.json) and it reaches Facebook on
     the next poll (~10-15 min worst case; NOT instant -- see the module
     docstring), no separate change in this repo required.
 

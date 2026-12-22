@@ -68,7 +68,7 @@ SHARED_RULES = """RULES THAT BIND EVERYONE ON THIS PANEL:
 1. NUMBERS. The persona asks for ranges and the brief holds exact figures, and both are satisfied by a range or a rounded phrase that CONTAINS the brief's figure: "0.7-0.8in" or "close to an inch" for 0.79, "a few hundredths" for 0.03. Do not demand exact digits, and do not demand a range where a rounded phrase already contains the figure. Quoting a model's own total ("the Euro has 0.93in") is not a forecast point value. A number is wrong only when it is outside what the brief supports, or is not in the brief at all. Never propose a replacement number that is not in the brief.
 2. THE STAMP. The first line of the draft begins with a timestamp such as "09/25/26 5:52am:". Check the DATE against the brief's "Open with the stamp" line and nothing else. The CLOCK TIME is the time the post goes out, which the brief states; it is NOT the time the post was written, and COMPOSED AT is NOT evidence about it. An evening run writes the next morning's post, so a stamp hours ahead of COMPOSED AT is correct and expected. Never call the stamp fabricated, invented or wrong because it differs from COMPOSED AT; that reasoning is always an error, and on 2026-09-25 it cost a sound post its publication. Never flag or demand a "late start" clause either: the brief's RUNNING LATE line decides that.
 3. GUST UNITS. "mph" after a gust range is optional. Never flag its presence or its absence.
-4. ONE PERSONAL DETAIL. It carries no measurement unless the brief's gauge block gives one. Where it says NO READING TODAY, a replacement must not contain a gauge or stake figure ("the gauge caught 0.08" is forbidden), only something like the sky, the yard, the truck or the dog.
+4. NO INVENTED PERSONAL DETAILS. The post never describes the writer's own morning, house, truck, dog, yard or window, and a replacement must not add one. A gauge or stake figure is allowed only when the brief's gauge block gives it; where it says NO READING TODAY, "the gauge caught 0.08" is forbidden.
 5. NO INVENTION IN A FIX. A fix or replacement may not add any number, name, reading or event that is not in the brief or already in the draft. If you cannot write a safe fix, leave it empty and describe the problem.
 6. WHEN THE TWO REVIEWS CONFLICT, the fact checker wins on numbers, timing and alerts, and the editor wins on voice, format and repetition. A fix must satisfy both."""
 
@@ -87,8 +87,7 @@ Severity: critical = wrong or unsupported fact a reader could act on (a
 temperature, timing, precipitation, alert, road or pass claim, snow line,
 weekday), or anything unsafe. major = breaks a hard rule of the persona
 (repetition, present-tense road state, point values, bold/headers, invented
-personal measurement, bare percentage, wrong local name) or reads clearly as a
-bot. minor = polish. Quote exactly. If nothing is wrong, return
+personal detail or measurement, bare percentage, wrong local name). minor = polish. Quote exactly. If nothing is wrong, return
 {"verdict": "clean", "issues": []}. Do not invent problems to look thorough."""
 
 FACT_CHECKER_SYSTEM = """You are the fact checker for a hyperlocal weather page \
@@ -147,8 +146,8 @@ is showing a trace of moisture but the GFS, ICON and GEM are all bone dry, so \
 I wouldn't plan around it" is a construction, not a fact. If a recent post \
 named a model split that way, this one has to name it another way. Compare it \
 against the recent bodies every time, and quote both sentences in the flag.
-- Exactly one personal detail, and it must not contain a measurement unless the \
-brief supports one.
+- No personal details about the writer. Any sentence describing the writer's own \
+morning, house, truck, dog, yard or window is invented: flag it at major.
 - Ranges, not point values, for gusts and amounts.
 - No bold, no headers, no bullet lists, no em dashes, no hashtags, no emoji.
 - The zones walk in order with elevations.
@@ -172,8 +171,8 @@ say nothing about it.
 
 You are also given the data brief the writer had. It is for reference: the fact \
 checker owns every number, so you never invent one. When the rulebook calls \
-"The gauge showed 0.12 overnight" a good personal detail, that is only when \
-the brief's gauge block carries a reading; otherwise the detail has no number.
+"The Vallecito gauge showed 0.12 overnight" acceptable, that is only when \
+the brief's gauge block carries a reading; otherwise the gauge is not mentioned.
 
 """ + SHARED_RULES + "\n\n" + _REPORT_SHAPE
 
@@ -187,8 +186,8 @@ You receive the data brief, the draft, a fact-check report, an editor report, \
 and any flags from the automated rule gate. Rule on the draft AS WRITTEN.
 
 - APPROVE only if you would stake the page's reputation on it: no critical or \
-major issue stands, every fact is supported by the brief, and it reads like the \
-forecaster, not a bot. Minor polish alone never blocks approval.
+major issue stands, every fact is supported by the brief, and it is clear and \
+follows the rulebook. Minor polish alone never blocks approval.
 - REVISE when fixable problems stand. List each required change precisely: \
 quote the sentence and give the replacement or the exact instruction. Do not \
 ask for changes you would not block on.

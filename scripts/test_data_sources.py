@@ -37,7 +37,7 @@ def _divider(title):
 
 
 def test_worker_snapshot():
-    _divider("govallecito.com's own Worker (govallecito-conditions.dkontje.workers.dev) -- RAW response")
+    _divider("govallecito.com's own Worker (govallecito.com) -- RAW response")
     print(f"GET {fc.WORKER_CONDITIONS_URL}\n")
     try:
         resp = requests.get(fc.WORKER_CONDITIONS_URL, headers={"User-Agent": fc.USER_AGENT}, timeout=15)

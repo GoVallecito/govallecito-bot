@@ -52,8 +52,20 @@ def _print_body(body):
         print(body.encode(enc, "replace").decode(enc, "replace"))
 
 
+def _trusted_author(item):
+    """Was this issue opened by our own workflows or by someone with repo access?
+
+    Anyone can open an issue on a public repo. Without this check, an outsider's
+    issue carrying the expected title would count as "already notified" and the
+    real alert would never be filed.
+    """
+    login = ((item.get("user") or {}).get("login") or "").lower()
+    return (login == "github-actions[bot]"
+            or item.get("author_association") in ("OWNER", "MEMBER", "COLLABORATOR"))
+
+
 def _open_issue_titled(repo, token, title):
-    """An already-open issue with exactly this title, or None.
+    """An already-open issue of ours with exactly this title, or None.
 
     Two things can now aim a second POST at one morning: the retry loop below,
     firing seconds after a request that reached GitHub but whose response was
@@ -78,7 +90,7 @@ def _open_issue_titled(repo, token, title):
     for item in items or []:
         if item.get("pull_request"):
             continue            # the issues endpoint returns PRs too
-        if item.get("title") == title:
+        if item.get("title") == title and _trusted_author(item):
             return item
     return None
 

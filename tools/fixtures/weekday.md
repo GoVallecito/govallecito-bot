@@ -5,7 +5,7 @@ postType: "school_call"
 snowLineFt: 11200
 ---
 
-09/15/26 5:12am: Morning, its Wednesday. The woodpile has a skin of frost on it.
+09/15/26 5:12am: Morning, its Wednesday.
 
 Districts decide by 6:30 and the bus run looks quiet. Durango and the Animas Valley (6,500') start in the low 40s and stay dry through the morning.
 

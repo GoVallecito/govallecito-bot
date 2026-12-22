@@ -4,7 +4,7 @@ conditions backend, with the original independent government-API calls kept
 as an automatic fallback if that backend is ever unreachable.
 
 WHY THE WORKER IS THE PRIMARY SOURCE (added 2026-07-24): David's own
-Cloudflare Worker (govallecito-conditions.dkontje.workers.dev) already
+Cloudflare Worker (govallecito.com/data/) already
 blends and cross-validates weather (NWS), lake level (USBR RISE), streamflow
 (Pine River + Vallecito Creek gauges + dam outflow), fire restriction status
 (county + Forest Service, cross-referenced), and real wildfire incident data
@@ -56,7 +56,7 @@ REQUEST_TIMEOUT = 15
 # This is David's own Cloudflare Worker -- the same one govallecito.com's own
 # pages fetch from (confirmed via that site's network requests, 2026-07-24).
 # Unauthenticated, public JSON, no API key needed.
-WORKER_CONDITIONS_URL = "https://govallecito-conditions.dkontje.workers.dev/data/conditions.json"
+WORKER_CONDITIONS_URL = "https://govallecito.com/data/conditions.json"
 WILDFIRE_RADIUS_MI = 50  # matches the radius the Worker itself already filters wildfire incidents to
 
 # Separate endpoint from conditions.json above -- confirmed live 2026-07-26 by

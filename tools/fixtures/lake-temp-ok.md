@@ -6,7 +6,7 @@ snowLineFt: 11200
 lakeForecast: {"asof": "2026-09-15T11:00:00Z", "days": [{"date": "2026-09-15", "high": {"value": 47, "range": null}, "low": {"value": 22, "range": null}}, {"date": "2026-09-16", "high": {"value": 44, "range": [42, 46]}, "low": {"value": 19, "range": null}}, {"date": "2026-09-17", "high": {"value": 40, "range": null}, "low": {"value": 15, "range": null}}]}
 ---
 
-09/15/26 5:12am: Morning, its Tuesday. The woodpile has a skin of frost on it.
+09/15/26 5:12am: Morning, its Tuesday.
 
 Districts decide by 6:30 and the bus run looks quiet. Durango and the Animas Valley (6,500') start in the low 40s and stay dry through the morning.
 

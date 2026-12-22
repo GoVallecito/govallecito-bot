@@ -30,7 +30,7 @@ test('clean.md passes with no fails and no warns', () => {
   assert.equal(r.code, 0);
   assert.deepEqual(r.fails, []);
   assert.deepEqual(r.warns, []);
-  assert.equal(r.out.stats.personal, 1);
+  assert.equal(r.out.stats.personal, 0);
 });
 
 const cases = {
@@ -46,8 +46,7 @@ const cases = {
   // A conditional addressed to the reader picks out an audience; it does not
   // make the claim after it contingent.
   'road-status-reader-addressed.md': 'road-status',
-  'personal-zero.md': 'personal-count',
-  'personal-two.md': 'personal-count',
+  'invented-detail.md': 'invented-detail',
   'bare-percent.md': 'bare-percent',     // shipped 2026-09-08: "Pop's at 4%"
   'weekday.md': 'weekday',
   'date-stamp.md': 'date-stamp',

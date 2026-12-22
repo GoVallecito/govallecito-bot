@@ -199,7 +199,7 @@ export function render(date, rows, canary) {
   if (spender) L.push(`**Run that decided the day:** ${spender.local}, ${spender.trigger}: ${spender.outcome}.`);
   const disp = rows.filter(r => r.trigger?.startsWith('dispatch'));
   if (disp.length) L.push(`**Dispatch delays (exact):** ${disp.map(r => `${r.trigger.slice(9)} ${r.delay}`).join(', ')}.`);
-  else if (date >= '2026-09-30') L.push('**Dispatch delays:** no dispatched run. Check the Worker: `curl https://wx-morning-trigger.dkontje.workers.dev`.');
+  else if (date >= '2026-09-30') L.push('**Dispatch delays:** no dispatched run. Check the Worker: `curl https://wx-morning-trigger.<your-subdomain>.workers.dev`.');
   if (canary?.length) L.push('', '**Scheduler latency canaries** (exact; these are what the schedule path is really doing):', ...canary);
   L.push('', '_Schedule-row delays are lower bounds: with a slot every 15 minutes, an hours-late run still looks minutes late._');
   return L.join('\n');

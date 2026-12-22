@@ -474,7 +474,7 @@ def test_the_prompt_still_carries_the_load_bearing_rules():
     from wx import compose as CO
     p = CO.load_system_prompt().lower()
     for needle in ["fluh-ree-duh", "never claim a degree", "percent of median",
-                   "exactly one", "el nino", "lake-effect", "6:30",
+                   "never invent a personal detail", "el nino", "lake-effect", "6:30",
                    "urgency raises precision"]:
         assert needle in p, f"the prompt lost: {needle}"
 
@@ -526,8 +526,7 @@ def test_the_brief_says_out_loud_when_there_is_no_gauge_reading():
     """An absence that is stated does not get filled in.
 
     The 09-17 draft invented a 5 inch stake reading because the brief said
-    nothing at all about the gauge and the persona asks for exactly one
-    personal detail. Silence about the file was the bug.
+    nothing at all about the gauge. Silence about the file was the bug.
     """
     from wx import compose as CO
     bundle = {
@@ -538,8 +537,8 @@ def test_the_brief_says_out_loud_when_there_is_no_gauge_reading():
         "home_gauge": None,
     }
     brief = CO.render_bundle(bundle, post_type="school_call")
-    assert "YOUR OWN GAUGE AND STAKE: NO READING TODAY." in brief
-    assert "must contain NO measurement" in brief
+    assert "VALLECITO GAUGE AND STAKE: NO READING TODAY." in brief
+    assert "do not invent a personal detail" in brief
 
 
 def test_a_real_reading_reaches_the_brief_as_the_only_allowed_numbers():

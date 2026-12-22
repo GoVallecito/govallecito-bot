@@ -134,7 +134,7 @@ The check above watches for the **POST**, which is the thing that matters.
 would do, and dispatches nothing.
 
 ```
-curl https://wx-morning-trigger.dkontje.workers.dev
+curl https://wx-morning-trigger.<your-subdomain>.workers.dev
 ```
 
 It returns the UTC time, the Denver

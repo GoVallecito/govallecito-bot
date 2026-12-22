@@ -248,7 +248,7 @@ def test_the_editor_is_shown_the_brief():
                  rounds=1, **QUIET)
     editor_user = [c[1] for c in s.calls if c[0] == "editor"][0][-1]["content"]
     assert "DATA BRIEF THE WRITER HAD" in editor_user
-    assert "YOUR OWN GAUGE AND STAKE" in editor_user
+    assert "VALLECITO GAUGE AND STAKE" in editor_user
 
 
 def test_the_editors_evidence_is_not_checked_against_the_brief(monkeypatch):
@@ -300,7 +300,7 @@ def test_no_role_may_read_composed_at_as_evidence_about_the_stamp(who):
 
 def test_the_persona_no_longer_offers_a_bare_gauge_number_as_the_model_detail():
     persona = CO.load_system_prompt()
-    assert "Only when the brief's gauge block carries a reading" in persona
+    assert "The one exception is the brief's gauge block" in persona
     assert "NO READING TODAY" in persona
     # The old unconditional line is gone.
     assert '"The gauge showed 0.12 overnight" works. "It' not in persona
