@@ -173,7 +173,8 @@ escalate every draft to REVIEW — `scripts/wx/guardrails.py:398`, read in
   the previous round's fix. The corpus is what holds that rate down, and each
   case carries a note saying what it guards.
 - **Other non-negotiables** (persona + gate, BLOCK unless noted): never claim a
-  meteorology credential; never state a number, event or trend the brief does not
+  meteorology credential; never invent a personal detail (house, truck, dog, yard);
+  never state a number, event or trend the brief does not
   contain; never a bare percentage (only "% of median" / "of full pool"); never
   announce a school closure or speak for the NWS; no politics; no lake-effect
   snow at Vallecito; no em/en dashes; "Florida" is fluh-REE-duh; no gauge or

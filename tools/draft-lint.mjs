@@ -22,7 +22,7 @@ const WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','S
 const MONTHS = ['January','February','March','April','May','June','July','August',
                 'September','October','November','December'];
 
-// The persona opens every post with this: `11/04/26 5:52am: Morning, its Wednesday.`
+// The persona opens every post with this: `11/04/26 5:52am: Morning, it's Wednesday.`
 const STAMP = /^(\d{2})\/(\d{2})\/(\d{2})\s+\d{1,2}:\d{2}\s*[ap]m:\s*/i;
 
 // Local proper nouns that turn a clause into a road/pass report.
@@ -155,16 +155,11 @@ const claimBody = s => READER_ADDRESSED.test(s) ? s.replace(LEADING_CONDITIONAL,
 const PCT = /(\d{1,3})\s*%/g;
 const PCT_OK_AFTER = /^\s*(of|below|above)\b/i;
 
-// "Exactly one concrete detail from your own morning: the gauge, the snow stake,
-// the drive, the dog, the woodpile, the truck, the yard, what the sky looked like
-// out the kitchen window." (system.md). The persona is written in the first
-// person throughout ("First person, constant"), so a pronoun is NOT a personal
-// detail and cannot be used to count them. These anchors are the persona's own
-// list. "the drive" is left out on purpose: "the morning drive looks
-// straightforward" is forecast copy in nearly every post.
-const PERSONAL = /\b(?:(?:rain |my |our |the )gauge|snow stake|(?:the |my )stake|woodpile|(?:the |my )truck|(?:the |my |our )dog|(?:the |my |our )yard|kitchen window|out the window|(?:at|from) the house|(?:the |my )porch|(?:the |my )deck)\b/i;
-// "the gauge" is also a stream gauge. Those sentences carry a flow unit.
-const STREAM_GAUGE = /\b(?:cfs|usgs|stream|river gauge|gage)\b/i;
+// "Never invent a personal detail" (system.md). Nobody was outside this morning,
+// so a sentence about the writer's own truck, dog or yard has nothing behind it.
+// Gauge and stake readings are not here: guardrails.py checks those against the
+// brief. "the drive" and "the yard work window" are forecast copy and are allowed.
+const PERSONAL = /\b(?:woodpile|(?:the |my |our )truck|(?:the |my |our )dog|(?:the |my |our )yard(?! work)|kitchen window|out (?:the|my) window|(?:at|from) (?:the|my) house|(?:the |my |our )(?:porch|deck))\b/i;
 
 const UNKNOWABLE = [
   /\bas we saw\b/i, /\blast night'?s\b/i, /\breports? of\b/i, /\beveryone'?s been\b/i,
@@ -434,13 +429,11 @@ function lint(raw, dateStr, historyDir) {
     }
   }
 
-  // 3. Exactly one personal detail, counted per sentence.
-  const personal = S.filter(s => PERSONAL.test(s) &&
-    !(/gauge/i.test(s.match(PERSONAL)[0]) && STREAM_GAUGE.test(s)));
-  if (personal.length === 0) fails.push(['personal-count', 'Zero personal details. Reads as a bot.']);
-  else if (personal.length > 1)
-    fails.push(['personal-count',
-      `${personal.length} personal details (need exactly 1):\n` +
+  // 3. No invented personal details.
+  const personal = S.filter(s => PERSONAL.test(s));
+  if (personal.length)
+    fails.push(['invented-detail',
+      `${personal.length} invented personal detail(s):\n` +
       personal.map(s => `    - ${q(s)}`).join('\n')]);
 
   // 4. Bare percentages.

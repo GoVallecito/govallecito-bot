@@ -37,7 +37,7 @@ if [ "$DATE" = "$NOW_DATE" ] && [ "$(TZ=America/Denver date +%-H)" -lt "$WINDOW_
 fi
 
 # --- GitHub helpers ----------------------------------------------------------
-comments_have_mark() { gh api "repos/$REPO/issues/$1/comments" --paginate --jq '.[].body' | grep -qF "$MARK"; }
+comments_have_mark() { gh api "repos/$REPO/issues/$1/comments" --paginate --jq '.[] | select(.user.login == "github-actions[bot]" or .author_association == "OWNER" or .author_association == "MEMBER" or .author_association == "COLLABORATOR") | .body' | grep -qF "$MARK"; }
 
 ensure_label() { [ -n "$DRY" ] || gh label create "$1" --color "$2" --description "$3" --force >/dev/null || true; }
 
@@ -56,7 +56,12 @@ open_issue() {   # title, body file, label -> prints number
   gh issue create --title "$1" --body-file "$2" --label "$3" | sed 's#.*/##'
 }
 
-gh issue list -R "$REPO" --state all --limit 200 --json number,title,body > "$tmp/issues.json"
+# Only issues our workflows or the repo owner opened. Anyone can open an issue on
+# a public repo, and one with the right title would otherwise be taken for ours.
+gh issue list -R "$REPO" --state all --limit 200 --json number,title,body,author \
+  | jq --arg o "${REPO%%/*}" '[.[] | select((.author.login // "" | ascii_downcase) as $a
+      | $a == "app/github-actions" or $a == "github-actions[bot]" or $a == ($o | ascii_downcase))]' \
+  > "$tmp/issues.json"
 
 # --- the parts every report shares -----------------------------------------
 # How LATE each run started against what triggered it, not how many ran.

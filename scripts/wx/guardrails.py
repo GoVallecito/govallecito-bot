@@ -438,14 +438,12 @@ def _claim_in_sentence(sentence):
     return None
 
 
-# A reading attributed to the gauge or the snow stake at the house.
+# A reading attributed to the Vallecito gauge or snow stake.
 #
 # 2026-09-17: "the snow stake here is still sitting at 5 inches" on an all-rain
 # day with the snow line at 14,000 ft. state/home_gauge.json is {} and always
 # has been, so nobody had ever entered a reading and the bundle carried no
-# gauge value at all. The persona asks for exactly one personal detail and
-# tells the model to rotate which one; when the stake's turn came up the model
-# supplied a number for it, because a plausible number is what a language model
+# gauge value at all. The model supplied a number for it, because a plausible number is what a language model
 # produces where a number is expected.
 #
 # The prompt now states the absence in as many words, which is the fix. This is
@@ -1116,11 +1114,9 @@ def correction_note(reasons):
         "status. 'Coal Bank should stay dry through the morning' and \"I'd "
         "expect wet pavement by the afternoon commute\" are right. "
         "'The passes are dry' and 'Dry roads for the bus run' are not.\n\n"
-        "On your own gauge or snow stake specifically, if that is what was "
-        "flagged: there is no reading from either one today and you did not "
-        "measure anything. Keep your one personal detail, but make it "
-        "something you saw rather than something you measured. No inch figure "
-        "for the stake, no total for the gauge.\n\n"
+        "On the gauge or snow stake specifically, if that is what was "
+        "flagged: there is no reading from either one today. Take the mention "
+        "out, and do not put a personal detail in its place.\n\n"
         "On wind, if that is what was flagged: every gust figure is a range. "
         "'Gusts 15-25 this afternoon' is right. 'Gusts to 15mph' is not.\n\n"
         "On model names, if that is what was flagged: the only models in "

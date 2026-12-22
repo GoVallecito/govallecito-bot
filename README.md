@@ -74,7 +74,7 @@ and does nothing unless it's morning (7-11am) or afternoon (2-6pm) local time an
 
 Weather, lake level, streamflow, and fire-restriction/wildfire status all
 come primarily from **govallecito.com's own live-conditions Worker**
-(`govallecito-conditions.dkontje.workers.dev/data/conditions.json`) -- the
+(`govallecito.com/data/conditions.json`) -- the
 same backend the website's own pages already read from. This was a
 deliberate change (2026-07-24): using the site's own numbers is the most
 direct way to guarantee the bot and the website always agree, instead of
