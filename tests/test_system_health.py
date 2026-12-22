@@ -19,6 +19,7 @@ def run(monkeypatch, tmp_path, *, smtp=(True, "sent"), fb=(True, "ok"), report=T
     monkeypatch.setattr(system_health, "send_canary", lambda nonce: smtp)
     monkeypatch.setattr(system_health, "facebook_check", lambda: fb)
     monkeypatch.setenv("LPC_TRIGGER_KEY", "k")
+    monkeypatch.setattr(system_health, "WORKER_BASE", "https://alerts.example.test")
     monkeypatch.setenv("GITHUB_RUN_ID", "99")
     sent = {}
 
@@ -85,3 +86,9 @@ def test_missing_secrets_are_named(monkeypatch):
         monkeypatch.delenv(k, raising=False)
     ok, detail = system_health.send_canary("n")
     assert not ok and "SMTP_USER" in detail
+
+
+def test_missing_worker_address_is_reported(monkeypatch):
+    monkeypatch.setenv("LPC_TRIGGER_KEY", "k")
+    monkeypatch.setattr(system_health, "WORKER_BASE", "")
+    assert system_health.post_report({}) == (None, "LPC_WORKER_BASE secret not set")
