@@ -67,7 +67,10 @@ WILDFIRE_RADIUS_MI = 50  # matches the radius the Worker itself already filters 
 # one, were checked the same way this same session and returned 404 -- that
 # doc was wrong (or the endpoints existed once and were removed since); don't
 # build against them without re-confirming first.
-WORKER_FISHING_REPORT_URL = "https://govallecito-conditions.dkontje.workers.dev/data/fishing-report.json"
+# The address comes from the CONDITIONS_WORKER_BASE secret. Unset, the fishing
+# spotlight is skipped: the copy on govallecito.com can be months old.
+_CONDITIONS_BASE = (os.environ.get("CONDITIONS_WORKER_BASE") or "").strip().rstrip("/")
+WORKER_FISHING_REPORT_URL = f"{_CONDITIONS_BASE}/data/fishing-report.json" if _CONDITIONS_BASE else None
 
 # USGS's iv service uses large-magnitude negative sentinels (classically
 # -999999) to mean "no data," rather than omitting the value -- parsed as a
@@ -146,6 +149,9 @@ def fetch_fishing_report():
     live source for a Vallecito-specific fishing report anywhere. A fetch
     failure here just means today's rotation quietly tries the next
     candidate instead, not an error."""
+    if not WORKER_FISHING_REPORT_URL:
+        print("[fetch_fishing_report] CONDITIONS_WORKER_BASE not set; skipping.")
+        return None
     try:
         data = _get_json(WORKER_FISHING_REPORT_URL, headers={"User-Agent": USER_AGENT})
     except Exception as exc:

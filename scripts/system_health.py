@@ -34,7 +34,8 @@ import urllib.request
 from email.message import EmailMessage
 
 PUBLIC_HEALTH = os.environ.get("HEALTH_URL", "https://govallecito.com/data/health.json")
-WORKER_BASE = os.environ.get("LPC_WORKER_BASE", "https://govallecito-lpcalerts.dkontje.workers.dev")
+# Address of the alerts Worker, from the LPC_WORKER_BASE secret.
+WORKER_BASE = (os.environ.get("LPC_WORKER_BASE") or "").strip().rstrip("/")
 CANARY_TO = os.environ.get("CANARY_TO", "alerts@govallecito.com")
 UA = "govallecito-bot system-health"
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -83,6 +84,8 @@ def post_report(bot):
     key = os.environ.get("LPC_TRIGGER_KEY", "")
     if not key:
         return None, "LPC_TRIGGER_KEY secret not set"
+    if not WORKER_BASE:
+        return None, "LPC_WORKER_BASE secret not set"
     url = f"{WORKER_BASE}/__health-report?key={urllib.request.quote(key)}"
     last = ""
     for attempt in range(3):
