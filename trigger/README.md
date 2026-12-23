@@ -31,6 +31,19 @@ stops working, `system-health.yml`'s own healthchecks.io heartbeat goes overdue 
 alarms. Nothing new to configure: it uses the existing `GITHUB_TOKEN`. Deploy with
 `wrangler deploy` from this folder.
 
+## Third job: the afternoon conditions card (2026-12-23)
+
+The same hourly firing (`7 * * * *`) also starts `daily-post.yml` at Denver local 14,
+15, 16 and 17, unless `state/post_history.json` already shows today's afternoon card.
+GitHub's own hourly cron for that workflow landed inside the 14:00-17:59 window on only
+12 of the 22 days Dec 1-22, and every other day opened a `[miss] no afternoon
+conditions post` issue. The dispatch sends `dry_run: "inherit"`, which `daily-post.yml`
+maps to the repo's `DRY_RUN` variable, so it can never post while the owner has dry
+run switched on. A failure here is logged and never stops the health dispatch.
+
+Nothing new to configure: same `GITHUB_TOKEN` (Actions read and write on this repo).
+It goes live only after `wrangler deploy` from this folder.
+
 ## Owner checklist -- these four need your credentials
 
 Do them in this order. Nothing works until all four are done.
