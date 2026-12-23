@@ -8,3 +8,24 @@ exit=0
 2026-12-23 03:56 MST is outside every posting window (evening 19:00-22:00, school_call 4:00-9:00 local). Exiting.
 exit=0
 
+=== 2026-12-23T05:03:21-07:00 run 51326856172 ===
+NOTE: running at 05:00, inside the 4:00-9:00 window but later than the 4:00 target. Posting anyway, flagged late.
+=== Vallecito forecast: school_call @ 2026-12-23 05:00 MST ===
+snow-line calibration: offset=0.0ft active=False
+guardrails: REVIEW
+  - first-30-days policy: review everything
+review panel: fact checker + editor -> magistrate
+panel round 1/3: facts=issues editor=issues (critical/major=6) gate=pass -> magistrate REVISE
+panel round 2/3: facts=issues editor=issues (critical/major=5) gate=block -> magistrate REVISE
+panel round 3/3: facts=issues editor=issues (critical/major=5) gate=pass -> magistrate REVISE
+panel round 3: dropped 1 replacement(s): "For the 501 and the 240, I'd expect the weather to leave you" (the substitution would leave broken English at the seam)
+panel round 3: final-round auto-patch applied 12 replacement(s), skipped 2, outstanding 0; gate=block, unresolved fact issues=2
+panel transcript -> state/panel/2026-12-23-school_call.md
+Archived draft -> state/drafts/2026-12-23-school_call.md
+HELD FOR REVIEW -- draft saved to output/draft.txt
+staged for review -> site/weather/_pending/2026-12-23-morning-forecast-for-vallecito-bayfield-and-durango.md
+  promote with: python scripts/wx/promote_draft.py 2026-12-23
+Review issue opened: https://github.com/GoVallecito/govallecito-bot/issues/229
+Wrote state/forecast-status.md
+exit=0
+

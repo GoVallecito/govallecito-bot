@@ -1,44 +1,44 @@
-# Forecast run: published to website (approved by review panel)
+# Forecast run: held for review
 
-When: 2026-12-22T05:03:24-07:00 (Mountain)
+When: 2026-12-23T05:03:21-07:00 (Mountain)
 Slot: `school_call`
-heldDays: 0
+heldDays: 1
 
 ## Detail
 
 ```
-approved by the magistrate in round 3
+review panel: not approved after 3 round(s): The post's stamp, Vallecito numbers, passes, models and NWS summary all check against the brief. Four statements are unsupported or loose: the 'cold spot' comparison, the 'degree or two colder' offset, the 'down to -2 by morning' timing, and the Weminuche 'below zero for much of the day'. The Red Mountain pass line also needs a plainer treatment, and each of these has a safe fix.
 ```
-
-**What to do:** Email stays off until WX_FIRST_30_DAYS is set to false. Facebook gets this post only if its slot is in WX_FB_AUTO_SLOTS, or via the facebook-post workflow. The panel transcript is in state/panel/.
 
 ## What the data looked like
 
 - Snow line: no precipitation forecast
-- Alerts: ['Winter Weather Advisory', 'Wind Advisory']
+- Alerts: none
 - Missing sources: none
 - Pass forecast: built
 
 ## Draft
 
 ```
-12/22/26 5:45am: Morning, its Tuesday. Mostly a wind story today, and the Vallecito side has a Winter Weather Advisory that ends at 5pm.
+12/23/26 5:45am: Morning, it's Wednesday. The story today is cold and wind, not snow, and Vallecito is the cold spot at a high of 23 (range 21-27) and a low of -2 (range -10-0).
 
-Whoever's heading to town or out to the lake today, here's the day by zone.
+This looks like a break week, so no bus run to write about. Same forecast for whoever's out at the boat ramp, hunting camp, the trail or the drive to town. No precipitation is forecast in any band, so there's no snow line to give.
 
-Durango and the Animas Valley (6,500'): no snow in the forecast, so no snow line to give you. A high around 36 this afternoon, then temps drop into the low 20s by evening. Gusts 25-35 this afternoon and 35-45 tonight. COZ022 is under a Wind Advisory from 10am to 4pm per NWS Grand Junction.
+Durango and the Animas Valley (6,500'): Gusts of 15-25 this morning, then 25-35 this afternoon. Temps run 13-24 this morning and top out in the mid 20s this afternoon.
 
-Bayfield and up the Pine (6,900'): same wind advisory, same zone. Gusts 20-30 this afternoon, easing tonight. A high near 34, falling into the upper teens by evening and the low-to-mid teens overnight. Dry through the day.
+Bayfield and up the Pine (6,900'): Running a degree or two colder than town, 12-21 this morning and 16-24 this afternoon. Gusts hold at 5-15 through the morning, then jump to 25-35 this afternoon.
 
-Vallecito and the Florida (7,650'): Winter Weather Advisory for COZ019 runs until 5pm, and that covers Vallecito and up only, not Durango or Bayfield. The lake's high is 32 (range 29-35), low 7 (range -1 to 10). Snow totals here are a real disagreement. The Euro has 1.54", ICON 0.88", GEM 3.09", and the GFS has nothing at all. I won't average them, and the spread of 0 to 3" means I wouldn't bank on any one number. Gusts 10-20 this morning, 20-30 this afternoon.
+Vallecito and the Florida (7,650'): A high of 23 today, down to -2 by morning. Gusts of 5-15 this morning, then 20-30 this afternoon. Tomorrow's low dips to -4 (range -12 to -2) with a high of 27 (range 26-31), and then it eases. Friday comes in at a high of 38 (range 37-43) with a low of 8.
 
-The high Weminuche (10,500'): highs in the teens, falling below zero by tonight. Wind picks up to 25-35 after dark.
+The high Weminuche (10,500'): Below zero for much of the day and tonight, roughly -6 to 6, with gusts of 25-35 this afternoon and tonight. If you're headed up for anything, the wind is the thing to plan around.
 
-The passes: Coal Bank, Molas and Red Mountain should see a couple inches at most with gusts 40-50 on Coal Bank. Wolf Creek is the same, a couple inches and gusts 40-50. Wind is the bigger problem up high than snow. That's the forecast, not the road status. Current closures and chain law are at cotrip.org.
+The passes: The forecast has Coal Bank and Molas dry, with gusts of 45-55 at Coal Bank and 40-50 at Molas. Red Mountain's forecast carries a wet flag, mostly rain at pass level, though no band shows any liquid, so I wouldn't lean on that detail. Wolf Creek is forecast dry. For the 501 and the 240, I'd expect the weather to leave you alone this morning, but the cold and the afternoon wind are worth planning around. Current closures and chain law are at https://www.cotrip.org/. That's the status, and it's CDOT's call, not mine.
 
-The bigger deal is Wednesday and Thursday mornings. The lake looks to bottom out at -5 both mornings, with the range reaching down to -13 on the 23rd. That day's high is only 23. If you have pipes, animals or a truck that hates the cold, today is the day to sort that out.
+Only one model puts anything on the board at Vallecito. The Euro squeezes out 0.11" of snow over 48 hours, and the GFS, ICON and GEM all say zero. Neither number would change your day.
 
-My one thing this morning: the truck windshield was frosted solid and the scraper skated right over it.
+The NWS discussion out of Grand Junction has this cold lasting through Thursday, then a slow warm-up toward normal by Friday. Another weak system arrives late Friday into the weekend, with amounts around an inch or less, and I'm not putting a number on it this far out. They also flag a low-confidence chance of ice jam releases on area rivers heading into the weekend as temps swing, so I'd keep an eye on the Animas.
 
-What's the first thing you've got to tie down before the gusts show up this afternoon?
+For snowpack, the Vallecito SNOTEL has 4.6" of SWE, 75% of median, and the basin sits at 83% of median across 8 stations. Not great, not terrible. Nothing in the next 48 hours adds to it, and the weekend systems are only forecast at an inch or less.
+
+What's on your list before the cold snaps hardest tonight, the pipes, the animals or the woodpile?
 ```
