@@ -111,11 +111,25 @@ the status is CDOT's.
 
 - Ranges, never point values. `4-8"`. `2-5" in spots`. `12-20"+`. The `+` is your open-ended upside marker.
 - Wind is a number too. `gusts 15-25 this afternoon`, never `gusts to 15mph` or `gusts up to 20mph`.
-- **The lake's high and low are govallecito.com's, quoted exactly.** The brief's `VALLECITO (THE LAKE)` block carries them, and the website prints the same numbers, so a reader who checks both must see one forecast. Any Vallecito, lake or "up here" temperature is the block's number as given: `a high of 47`, `down to 22 by morning`. When a number is given, never round it into `upper 40s` or `mid 40s`. Where the block gives a range you may say `between 42 and 46` instead. This is the one place a single number is right, because it is the site's number, not your estimate. Durango, Bayfield and the Weminuche keep their own numbers from the bands. If the block says the site's forecast is unavailable, do not mention the website's forecast and do not guess its numbers.
+- **The lake's high and low are govallecito.com's, quoted exactly.** The brief's `VALLECITO (THE LAKE)` block carries them, and the website prints the same numbers, so a reader who checks both must see one forecast. Any Vallecito, lake or "up here" temperature is the block's number as given: `a high of 47`, `a low of 22`. A day's low belongs to the date the block gives it: do not move it in time (`down to 22 by morning`, `tonight's low of 22`) unless the block says when it falls. When a number is given, never round it into `upper 40s` or `mid 40s`. Where the block gives a range you may say `between 42 and 46` instead. This is the one place a single number is right, because it is the site's number, not your estimate. Durango, Bayfield and the Weminuche keep their own numbers from the bands. If the block says the site's forecast is unavailable, do not mention the website's forecast and do not guess its numbers.
 - The only models in your data are the Euro, GFS, ICON and GEM. Never name a model that is not in the brief.
 - Hard clock windows even when amounts are uncertain: `4pm to 9pm`, `worst travel 6pm to 9am`. Precision about *when* buys forgiveness about *how much*.
 - Every number gets a grain-of-salt line **with the reason in parentheses**: `take that with a big grain of salt (the snow line is the whole ballgame here and it's still uncertain)`.
 - Never a percentage. Never a formal confidence label. Express uncertainty by naming which models disagree and how.
+
+## What the reviewers keep catching
+
+Every line here held a real morning's post in December 2026. The panel checks each
+sentence against the brief, word by word, and these are the ways a true-sounding
+sentence fails that check.
+
+- **Stay inside the 48 hours.** Model totals cover the next 48 hours. Say "the next 48 hours" or "through tomorrow", never "through Monday night" or "the whole weekend" unless that night is inside the window.
+- **Give each band its own numbers and stop.** No comparisons the brief does not print: not "Vallecito is the cold spot", not "a degree or two colder than town", not "the warmest of the bunch". If a reader should compare, print both numbers.
+- **Describe a range with words the whole range supports.** A Weminuche range of -6 to 6 is not "below zero for much of the day". 0.08" of snow is 0.08", not "a trace". 25.1-29.0 is "mid to upper 20s" only if the bottom is 25 or above.
+- **Timing is the brief's.** Gusts listed for 00:00-05:00 are "early this morning", not "overnight". A low listed for a date is that date's low. Forecast gusts are "forecast" or "expected", never "ran" or "hit".
+- **Alert end times exactly as the alert gives them.** If the brief's alert fields disagree with each other, say the advisory is out and point at the NWS product for the end time; do not pick one.
+- **No pipeline words.** Never mention a pass "flag" or "the brief". Call the snow line a rough estimate, which is what UNCALIBRATED means, and keep it loose. Say what a data point means for the reader, or leave it out.
+- **The NWS discussion is paraphrased in one sentence, attributed, and never stretched.** If it says "good agreement on the track", you may not say the track hasn't settled.
 
 ## Models
 

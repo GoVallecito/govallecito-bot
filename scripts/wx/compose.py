@@ -224,6 +224,11 @@ def render_bundle(bundle, post_type="school_call"):
     A("  post, and the stamp above is the one to use.)")
     A(f"SEASON: {bundle.get('season')}")
     A(f"DAY TYPE: {bundle.get('day_type')} (approximate calendar, hedge it)")
+    if bundle.get("day_type") == "school day" and post_type == "school_call":
+        # The writer's task says this; the fact checker sees only the brief, and
+        # held 2026-12-11 for "the 6:30 decision time is not in the brief".
+        A("  SCHOOL DECISION: the districts decide by 6:30. That is a standing")
+        A("     fact you may state. Never announce a closure or a delay.")
     if bundle.get("day_type") != "school day" and post_type == "school_call":
         A("  -> There is no school run to write about. Do NOT open with a bus,")
         A("     a district decision, or the drive in. Write the same forecast")

@@ -838,7 +838,47 @@ def _magistrate_fixes(ruling, text, recent_bodies=None):
     return issues, unapplied
 
 
-def _blocking_fact_issues(facts, text):
+# An entry in the ruling's "dismissed" list overrules a reviewer issue, per the
+# MAGISTRATE_SYSTEM contract. But the magistrate also files issues it UPHELD there
+# now and then ("partly valid ... I am blocking it and giving a fix", 2026-12-23),
+# so an entry counts as a dismissal only when it says so and does not say it stands.
+_DISMISS_WORD = re.compile(r"\bdismiss", re.IGNORECASE)
+_UPHOLD_WORDS = re.compile(
+    r"\b(?:i am|i'm|am) blocking\b|\bpartly valid\b|\bis valid\b|\bupheld\b|"
+    r"\bstands\b|\bstill stands\b|\bgiving a fix\b", re.IGNORECASE)
+_DISMISS_MIN_RUN = 6         # words an entry must share verbatim with the quote
+
+
+def _dismissed_quotes(ruling):
+    """The dismissed-list entries that really are dismissals."""
+    out = []
+    for d in (ruling or {}).get("dismissed") or []:
+        d = str(d)
+        if _DISMISS_WORD.search(d) and not _UPHOLD_WORDS.search(d):
+            out.append(d)
+    return out
+
+
+def _is_dismissed(issue, ruling):
+    """Did the magistrate overrule this issue by name?
+
+    THE BUG THIS FIXES: on 2026-12-23 the magistrate wrote "Fact checker's major
+    on 'I'd expect the weather to leave you alone this morning' for the 501/240:
+    dismissed. It is phrased as a conditional forecast, which the road rule
+    allows." The final-round auto-patch then held the post anyway, listing that
+    same sentence under "fact-checker objections still standing". In every other
+    round a magistrate APPROVE already overrules the fact checker; the last round
+    should not be stricter than the ruling it is applying.
+    """
+    q = (issue or {}).get("quote") or ""
+    qn = len(_words(q))
+    if not qn:
+        return False
+    need = min(_DISMISS_MIN_RUN, qn)
+    return any(len(_longest_shared_run(q, d)) >= need for d in _dismissed_quotes(ruling))
+
+
+def _blocking_fact_issues(facts, text, ruling=None):
     """Critical/major fact-checker issues whose sentence is still in the text.
 
     The fact checker is the only guard against stating a number or an event the
@@ -856,7 +896,37 @@ def _blocking_fact_issues(facts, text):
         if i.get("severity") in ("critical", "major"):
             by_quote[_norm(i.get("quote"))] = i
     return [i for i in by_quote.values()
-            if (i.get("quote") or "").strip() and (i.get("quote") or "").strip() in text]
+            if (i.get("quote") or "").strip() and (i.get("quote") or "").strip() in text
+            and not _is_dismissed(i, ruling)]
+
+
+def _final_round_reports(facts, editor, mag_fixes, unapplied):
+    """What the final-round auto-patch may splice in, and in what order.
+
+    THE BUG THIS FIXES: the patch used to apply every replacement any reviewer
+    wrote, minor and advisory ones included, fact checker first and the ruling
+    last. Across 2026-12-03..23 that held 12 of 21 mornings. Each advisory
+    rewrite is new text nobody fact-checked, and the re-check kept finding new
+    problems in them ("That's a little behind where the basin wants to be this
+    time of year", "the truck windshield was frosted solid"); the editor's road
+    rewrites tripped the gate; and a reviewer's whole-sentence fix landing first
+    knocked out the magistrate's own narrower change to the same sentence, which
+    was then "skipped, no longer present" (2026-12-23, the Weminuche line).
+
+    Now: the magistrate's required changes go FIRST, so the ruling is what lands.
+    Then the fact checker's critical and major fixes, for sentences the ruling
+    did not already change. Editor fixes, and minor fact-checker fixes, are
+    advisory by policy and never block, so they are applied only to a sentence
+    the magistrate required changed but wrote an instruction for instead of a
+    sentence (its `unapplied` list): there they are the only way to meet the ruling.
+    """
+    need = {u["quote"] for u in (unapplied or [])}
+    fc = [i for i in facts.get("issues", [])
+          if i.get("severity") in ("critical", "major") or i.get("quote") in need]
+    ed = [i for i in editor.get("issues", []) if i.get("quote") in need]
+    return (("magistrate", {"issues": mag_fixes, "overrides": True}),
+            ("fact checker", {"issues": fc}),
+            ("editor", {"issues": ed}))
 
 
 def _gate_flags(bundle, text, calibrated):
@@ -1046,8 +1116,7 @@ def run_panel(bundle, text, *, slot, writer_llm, review_llm=None, calibrated=Fal
             mag_fixes, unapplied = _magistrate_fixes(ruling, text,
                                                      recent_bodies)
             patched, applied, skipped, unsafe = _apply_fixes(
-                text, (("fact checker", facts), ("editor", editor),
-                       ("magistrate", {"issues": mag_fixes, "overrides": True})),
+                text, _final_round_reports(facts, editor, mag_fixes, unapplied),
                 recent_bodies=recent_bodies)
             if unsafe:
                 log(f"panel round {n}: dropped {len(unsafe)} replacement(s): "
@@ -1065,7 +1134,7 @@ def run_panel(bundle, text, *, slot, writer_llm, review_llm=None, calibrated=Fal
                     + "; ".join(repr(o["quote"][:60]) for o in outstanding))
             if patched != text:
                 g2_verdict, g2_reasons = _gate_flags(bundle, patched, calibrated)
-                blocking = _blocking_fact_issues(facts, patched)
+                blocking = _blocking_fact_issues(facts, patched, ruling)
                 # Every substitution is text a reviewer wrote, spliced in with
                 # no model call, and _blocking_fact_issues can only speak about
                 # sentences the fact checker already saw. So a claim introduced
@@ -1088,7 +1157,7 @@ def run_panel(bundle, text, *, slot, writer_llm, review_llm=None, calibrated=Fal
                             recheck_problem = ("the fact re-check of the patched "
                                                "text could not be read")
                         else:
-                            blocking = blocking + _blocking_fact_issues(recheck, patched)
+                            blocking = blocking + _blocking_fact_issues(recheck, patched, ruling)
                 auto["recheck_problem"] = recheck_problem
                 auto["gate"] = [g2_verdict, g2_reasons]
                 auto["blocking_facts"] = [i.get("quote") for i in blocking]
