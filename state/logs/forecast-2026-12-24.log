@@ -44,3 +44,8 @@ school_call for 2026-12-24 already went out at 2026-12-24T05:02:58-07:00; nothin
 school_call for 2026-12-24 already went out at 2026-12-24T05:02:58-07:00; nothing to do.
 exit=0
 
+=== 2026-12-24T10:06:10-07:00 run 51630934038 ===
+2026-12-24 10:06 MST is outside every posting window (evening 19:00-22:00, school_call 4:00-9:00 local). Exiting.
+2026-12-24 10:06 MST is outside every posting window (evening 19:00-22:00, school_call 4:00-9:00 local). Exiting.
+exit=0
+
