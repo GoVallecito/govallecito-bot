@@ -1158,7 +1158,10 @@ def correction_note(reasons):
 # ranges like "15 15" stay out of it. "had had" and "that that" are real
 # English, rare in this voice, and not worth a false block.
 _LEGITIMATE_DOUBLES = {"had", "that"}
-_DOUBLED_WORD = re.compile(r"\b([A-Za-z]{3,})\b([.,;:!?]*\s+)\1\b", re.IGNORECASE)
+# Not a possessive: "reaching down to -13 Wednesday. Wednesday's high is only
+# 23." is ordinary English, and blocked round 1 of 2026-12-22 as malformed.
+_DOUBLED_WORD = re.compile(r"\b([A-Za-z]{3,})\b([.,;:!?]*\s+)\1\b(?!['\u2019])",
+                           re.IGNORECASE)
 
 # A sentence that ended and then kept going: "by afternoon., with just a..."
 # Also ",." and " ," and ",,". Two dots exactly, so an ASCII "..." is left

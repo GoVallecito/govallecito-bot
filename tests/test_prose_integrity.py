@@ -228,3 +228,11 @@ def test_last_scored_reads_the_log_and_keeps_a_stale_score_out(tmp_path, monkeyp
     assert got["bands"][0]["called_in"] == [0.0, 0.5]
 
     assert V.last_scored(limit_days=0) is None
+
+
+def test_a_possessive_after_the_same_word_is_not_damage():
+    """2026-12-22 round 1: blocked as 'Wednesday. Wednesday' over ordinary prose."""
+    text = ("The lake's range reaches down to -13 Wednesday. Wednesday's high is "
+            "only 23.")
+    assert G.prose_damage(text) == []
+    assert G.prose_damage("The front arrives Saturday. Saturday, the wind drops.")

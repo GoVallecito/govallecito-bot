@@ -230,7 +230,10 @@ def test_an_unsupported_claim_from_a_fix_holds_the_post():
     bad = {"verdict": "issues", "issues": [
         {"severity": "critical", "quote": claim, "problem": "no prior-run data",
          "evidence": "NOT IN BRIEF", "fix": ""}]}
-    s = Script(_revise(), facts=[CLEAN, bad], editor=editor)
+    # The ruling wants the closer changed but wrote an instruction, so the
+    # editor's sentence is the only way to meet it (_final_round_reports).
+    s = Script(_revise(f'"{CLOSER}" -> write a fresh closer'), facts=[CLEAN, bad],
+               editor=editor)
     out = _panel(s)
     assert out["approved"] is False
     assert claim in out["rounds"][-1]["autopatch"]["blocking_facts"]
