@@ -55,6 +55,74 @@ const WORKFLOW = "forecast.yml";
 export const HEALTH_CRON = "7 * * * *";
 export const HEALTH_WORKFLOW = "system-health.yml";
 
+/* THIRD JOB (2026-12-23): start the afternoon conditions card (daily-post.yml).
+ * daily-post.yml asks GitHub for "0 * * * *" and only posts inside the Denver
+ * 14:00-17:59 window (scripts/main.py SLOT_WINDOWS). GitHub delivered 1-6 of those 24
+ * runs a day in December, at random minutes, and on 10 of the 22 days Dec 1-22 none
+ * landed inside the window: Dec 1, 2, 3, 6, 10, 12, 13, 14, 15 and 21 each opened a
+ * "[miss] no afternoon conditions post" issue. Same cure as the other two jobs: ride
+ * the hourly firing above and dispatch on Cloudflare's clock at local 14, 15, 16, 17.
+ *
+ * - Inputs: force_slot "" (the normal window + post_history.json check in main.py, so a
+ *   slot that already went out today no-ops), force_grounded_day "false", and dry_run
+ *   "inherit", which daily-post.yml maps to the repo's own DRY_RUN variable. NOT
+ *   "false": that would post live even while the owner has DRY_RUN switched on.
+ * - post_history.json is checked first, so once today's card is up nothing more is
+ *   dispatched. A read failure dispatches anyway: posting late beats not posting, and
+ *   the ledger in main.py stops a second post.
+ * - Its own try/catch, so a failure here can never stop the health dispatch. */
+export const CARD_WORKFLOW = "daily-post.yml";
+export const CARD_HOURS = [14, 15, 16, 17];      // SLOT_WINDOWS["afternoon"] = (14, 18)
+export const CARD_INPUTS = { force_slot: "", force_grounded_day: "false", dry_run: "inherit" };
+const HISTORY = `https://raw.githubusercontent.com/${REPO}/main/state/post_history.json`;
+
+/** Should this hourly firing start the afternoon card? */
+export function cardDue(now) {
+  const { date, hour } = denverParts(now);
+  return { due: CARD_HOURS.includes(hour), date, hour };
+}
+
+/** Has the afternoon daily card for Denver date `localDate` already posted? */
+export function hasCardFor(historyJson, localDate) {
+  const posts = (historyJson && historyJson.posts) || [];
+  return posts.some(p => {
+    if (!p || p.slot !== "afternoon" || (p.post_type || "daily") !== "daily") return false;
+    const t = Date.parse(p.posted_at);
+    return Number.isFinite(t) && denverParts(new Date(t)).date === localDate;
+  });
+}
+
+async function cardPostedToday(localDate) {
+  const res = await fetch(`${HISTORY}?t=${Date.now()}`, {
+    cache: "no-store",
+    headers: { "User-Agent": "wx-morning-trigger" },
+  });
+  if (!res.ok) throw new Error(`history fetch ${res.status}`);
+  return hasCardFor(await res.json(), localDate);
+}
+
+/** The afternoon card step of the hourly firing. Never throws. */
+export async function maybeDispatchCard(env, now) {
+  const { due, date, hour } = cardDue(now);
+  if (!due) return "not due";
+  try {
+    if (await cardPostedToday(date)) {
+      console.log(`afternoon card for ${date} already posted; nothing to do`);
+      return "already posted";
+    }
+  } catch (e) {
+    console.log(`history check failed (${e.message}); dispatching anyway`);
+  }
+  try {
+    await dispatch(env.GITHUB_TOKEN, CARD_WORKFLOW, CARD_INPUTS);
+    console.log(`dispatched ${CARD_WORKFLOW} for ${date} at local ${hour}:00`);
+    return "dispatched";
+  } catch (e) {
+    console.log(`CARD DISPATCH FAILED: ${e.message}`);
+    return "failed";
+  }
+}
+
 /** Which job a firing belongs to. Cloudflare passes the cron expression that fired. */
 export function jobFor(cron) {
   return cron === HEALTH_CRON ? "health" : "morning";
@@ -139,6 +207,9 @@ export default {
       // Not the morning logic at all: no feed check, no window, never touches the
       // morning healthcheck ping. If this stops working, system-health's own
       // healthchecks.io heartbeat goes overdue and alarms -- that is its backstop.
+      // The afternoon card rides the same hourly firing (see CARD_WORKFLOW above).
+      // It runs first and never throws, so it cannot stop the health dispatch.
+      await maybeDispatchCard(env, new Date(event.scheduledTime ?? Date.now()));
       try {
         await dispatch(env.GITHUB_TOKEN, HEALTH_WORKFLOW, {});
         console.log(`dispatched ${HEALTH_WORKFLOW}`);
@@ -200,6 +271,7 @@ export default {
       utc: now.toISOString(), denver: d, todaysPost: feed,
       tokenConfigured: Boolean(env.GITHUB_TOKEN),
       healthDispatch: `${HEALTH_WORKFLOW} on cron "${HEALTH_CRON}"`,
+      cardDispatch: { workflow: CARD_WORKFLOW, localHours: CARD_HOURS, dueNow: cardDue(now).due },
       healthcheckConfigured: Boolean(env.HEALTHCHECK_URL),
     }, { headers: { "cache-control": "no-store" } });
   },

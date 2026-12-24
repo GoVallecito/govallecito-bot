@@ -1,4 +1,5 @@
-import W, { decide, hasPostFor, denverParts, jobFor, HEALTH_CRON, HEALTH_WORKFLOW } from "./morning-trigger.js";
+import W, { decide, hasPostFor, denverParts, jobFor, HEALTH_CRON, HEALTH_WORKFLOW,
+  cardDue, hasCardFor, CARD_WORKFLOW, CARD_INPUTS } from "./morning-trigger.js";
 import { readFileSync } from "node:fs";
 let fail = 0;
 const t = (l, g, w) => { const ok = g === w; if (!ok) fail++; console.log(`${ok ? "ok  " : "FAIL"} ${l}: got ${JSON.stringify(g)}${ok ? "" : ` want ${JSON.stringify(w)}`}`); };
@@ -65,6 +66,75 @@ t("HEALTH_CRON matches wrangler.toml", readFileSync(new URL("./wrangler.toml", i
 console.log("-- module shape --");
 t("exports scheduled()", typeof W.scheduled, "function");
 t("exports fetch()", typeof W.fetch, "function");
+
+console.log("-- afternoon conditions card (daily-post.yml) --");
+t("MST 21Z is local 14, card due", cardDue(at("2026-12-23T21:07:00Z")).due, true);
+t("MST 00Z is local 17, card due", cardDue(at("2026-12-24T00:07:00Z")).due, true);
+t("MST 01Z is local 18, window closed", cardDue(at("2026-12-24T01:07:00Z")).due, false);
+t("MST 20Z is local 13, too early", cardDue(at("2026-12-23T20:07:00Z")).due, false);
+t("MDT 20Z is local 14, card due", cardDue(at("2026-07-15T20:07:00Z")).due, true);
+t("MDT 23Z is local 17, card due", cardDue(at("2026-07-15T23:07:00Z")).due, true);
+for (const [label, day] of [["MDT", "2026-07-15"], ["MST", "2026-12-23"]]) {
+  let n = 0;
+  for (let h = 0; h < 48; h++) if (cardDue(new Date(Date.parse(`${day}T00:07:00Z`) + h * 3600e3)).due) n++;
+  t(`${label}: four card attempts per local day`, n / 2, 4);
+}
+t("dry_run is inherited, never forced live", CARD_INPUTS.dry_run, "inherit");
+t("force_slot is empty (window + ledger apply)", CARD_INPUTS.force_slot, "");
+t("daily-post.yml accepts the inherit option",
+  readFileSync(new URL("../.github/workflows/daily-post.yml", import.meta.url), "utf8").includes('- "inherit"'), true);
+{
+  const h = { posts: [
+    { slot: "afternoon", post_type: "daily", posted_at: "2026-12-23T00:01:25+00:00" },   // local Dec 22 17:01
+    { slot: "afternoon", post_type: "emergency", posted_at: "2026-12-23T22:00:00+00:00" },
+  ] };
+  t("a card posted 5pm Dec 22 local counts for Dec 22", hasCardFor(h, "2026-12-22"), true);
+  t("...and not for Dec 23 (UTC date is not the local date)", hasCardFor(h, "2026-12-23"), false);
+  t("an emergency post is not the daily card", hasCardFor({ posts: [h.posts[1]] }, "2026-12-23"), false);
+  t("empty and null history are safe", hasCardFor({}, "2026-12-23") || hasCardFor(null, "2026-12-23"), false);
+}
+async function fire(whenIso, historyBody, dispatchStatus = 204) {
+  const calls = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    calls.push({ url: String(url), body: opts && opts.body });
+    if (String(url).includes("post_history.json")) {
+      if (historyBody === null) return { ok: false, status: 500, json: async () => ({}) };
+      return { ok: true, status: 200, json: async () => historyBody };
+    }
+    if (String(url).includes(`/workflows/${CARD_WORKFLOW}/`)) return { status: dispatchStatus, text: async () => "nope" };
+    return { status: 204, text: async () => "" };
+  };
+  let threw = false;
+  try { await W.scheduled({ cron: HEALTH_CRON, scheduledTime: Date.parse(whenIso) }, { GITHUB_TOKEN: "x" }); }
+  catch { threw = true; }
+  finally { globalThis.fetch = realFetch; }
+  return { calls, threw };
+}
+{
+  const r = await fire("2026-12-23T21:07:00Z", { posts: [] });
+  const card = r.calls.filter(c => c.url.includes(`/workflows/${CARD_WORKFLOW}/dispatches`));
+  t("in the window with no card yet: one card dispatch", card.length, 1);
+  t("...with the inherit inputs", card[0] && JSON.parse(card[0].body).inputs.dry_run, "inherit");
+  t("...and the health dispatch still happens", r.calls.some(c => c.url.endsWith(`/workflows/${HEALTH_WORKFLOW}/dispatches`)), true);
+}
+{
+  const r = await fire("2026-12-23T22:07:00Z", { posts: [{ slot: "afternoon", posted_at: "2026-12-23T21:44:00Z" }] });
+  t("card already up today: no card dispatch", r.calls.some(c => c.url.includes(CARD_WORKFLOW)), false);
+}
+{
+  const r = await fire("2026-12-23T21:07:00Z", null);
+  t("history unreadable: dispatch anyway", r.calls.some(c => c.url.includes(`/workflows/${CARD_WORKFLOW}/dispatches`)), true);
+}
+{
+  const r = await fire("2026-12-23T21:07:00Z", { posts: [] }, 404);
+  t("a failed card dispatch does not stop the health dispatch", r.calls.some(c => c.url.endsWith(`/workflows/${HEALTH_WORKFLOW}/dispatches`)), true);
+  t("...and does not throw", r.threw, false);
+}
+{
+  const r = await fire("2026-12-23T16:07:00Z", { posts: [] });
+  t("outside the window: no history read, no card dispatch", r.calls.some(c => c.url.includes("post_history") || c.url.includes(CARD_WORKFLOW)), false);
+}
 
 console.log(fail ? `\n${fail} FAILED` : "\nALL PASS");
 process.exit(fail ? 1 : 0);
