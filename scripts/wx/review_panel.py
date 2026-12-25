@@ -194,8 +194,11 @@ ask for changes you would not block on.
 - REJECT only when the draft cannot be fixed by editing (the data itself is \
 contradictory or unsafe to publish on).
 - You may overrule a reviewer. When you dismiss a reviewer's critical or major \
-issue, say why in "dismissed". A reviewer that is wrong about the brief is \
-wrong; check the brief yourself.
+issue, say why in "dismissed", and open that entry with the reviewer's quoted \
+sentence, exactly as the reviewer quoted it, in double quotes. A dismissed \
+issue's fix is not applied, so list only issues you are overruling there, \
+never one you are fixing. A reviewer that is wrong about the brief is wrong; \
+check the brief yourself.
 - Anything the automated gate flagged must be either fixed or explicitly \
 judged acceptable in your rationale.
 - Required changes are small edits to the text as written, at most 8, most \
@@ -217,7 +220,7 @@ JSON stays valid:
 {
   "ruling": "approve" | "revise" | "reject",
   "required_changes": ["<quote> -> <replacement or instruction>", ...],
-  "dismissed": ["<reviewer issue you overruled, and why>", ...],
+  "dismissed": ["\\"<the reviewer's quote, exact>\\": <why you overruled it>", ...],
   "title": "<on approve: a 2-6 word headline for the post, plain words, no \
 snow line figure, no colon, no emoji; otherwise empty>",
   "rationale": "<two or three sentences>"
@@ -850,11 +853,16 @@ _DISMISS_MIN_RUN = 6         # words an entry must share verbatim with the quote
 
 
 def _dismissed_quotes(ruling):
-    """The dismissed-list entries that really are dismissals."""
+    """The dismissed-list entries that really are dismissals.
+
+    Every entry in "dismissed" is an overruled issue by contract, so the word
+    "dismissed" is not required: 2026-12-24's entry overruled the lake-high
+    repetition without using it. An entry that says the issue stands is not one.
+    """
     out = []
     for d in (ruling or {}).get("dismissed") or []:
         d = str(d)
-        if _DISMISS_WORD.search(d) and not _UPHOLD_WORDS.search(d):
+        if not _UPHOLD_WORDS.search(d):
             out.append(d)
     return out
 
@@ -878,7 +886,28 @@ def _is_dismissed(issue, ruling):
     return any(len(_longest_shared_run(q, d)) >= need for d in _dismissed_quotes(ruling))
 
 
-def _blocking_fact_issues(facts, text, ruling=None):
+def _addressed(issue, text):
+    """Was this issue's own replacement spliced in? A fix that keeps the quote as
+    a prefix ("<quote> Durango should climb ...", 2026-12-24) leaves the quoted
+    sentence in the text, which used to read as an objection still standing."""
+    fix = ((issue or {}).get("fix") or "").strip()
+    quote = ((issue or {}).get("quote") or "").strip()
+    return bool(fix) and fix != quote and fix in text
+
+
+def _touches(issue, new_texts):
+    """Does this issue's quote sit in text a final-round fix put there?"""
+    q = ((issue or {}).get("quote") or "").strip()
+    if not q:
+        return False
+    need = min(_DISMISS_MIN_RUN, len(_words(q)))
+    for t in new_texts:
+        if q in t or t in q or len(_longest_shared_run(q, t)) >= need:
+            return True
+    return False
+
+
+def _blocking_fact_issues(facts, text, ruling=None, only_new=None):
     """Critical/major fact-checker issues whose sentence is still in the text.
 
     The fact checker is the only guard against stating a number or an event the
@@ -895,12 +924,20 @@ def _blocking_fact_issues(facts, text, ruling=None):
     for i in facts.get("issues", []):
         if i.get("severity") in ("critical", "major"):
             by_quote[_norm(i.get("quote"))] = i
-    return [i for i in by_quote.values()
-            if (i.get("quote") or "").strip() and (i.get("quote") or "").strip() in text
-            and not _is_dismissed(i, ruling)]
+    out = [i for i in by_quote.values()
+           if (i.get("quote") or "").strip() and (i.get("quote") or "").strip() in text
+           and not _is_dismissed(i, ruling) and not _addressed(i, text)]
+    if only_new is not None:
+        # The re-check exists for one job: the patch spliced in sentences no
+        # model has checked. Its objections to sentences round 3's fact check
+        # already passed are a second roll of the dice, not new evidence, and on
+        # 2026-12-24 four of its five "still standing" objections were exactly
+        # that. Count only what touches the new text.
+        out = [i for i in out if _touches(i, only_new)]
+    return out
 
 
-def _final_round_reports(facts, editor, mag_fixes, unapplied):
+def _final_round_reports(facts, editor, mag_fixes, unapplied, ruling=None):
     """What the final-round auto-patch may splice in, and in what order.
 
     THE BUG THIS FIXES: the patch used to apply every replacement any reviewer
@@ -921,9 +958,15 @@ def _final_round_reports(facts, editor, mag_fixes, unapplied):
     sentence (its `unapplied` list): there they are the only way to meet the ruling.
     """
     need = {u["quote"] for u in (unapplied or [])}
+    # A fix for an issue the magistrate overruled is not spliced in: on
+    # 2026-12-24 the fact checker's fix for a repetition the ruling had set
+    # aside added "Durango should climb to 31-38 in the afternoon." beside
+    # Friday's numbers, and the re-check held the post over that sentence.
     fc = [i for i in facts.get("issues", [])
-          if i.get("severity") in ("critical", "major") or i.get("quote") in need]
-    ed = [i for i in editor.get("issues", []) if i.get("quote") in need]
+          if (i.get("severity") in ("critical", "major") or i.get("quote") in need)
+          and not _is_dismissed(i, ruling)]
+    ed = [i for i in editor.get("issues", [])
+          if i.get("quote") in need and not _is_dismissed(i, ruling)]
     return (("magistrate", {"issues": mag_fixes, "overrides": True}),
             ("fact checker", {"issues": fc}),
             ("editor", {"issues": ed}))
@@ -1116,7 +1159,8 @@ def run_panel(bundle, text, *, slot, writer_llm, review_llm=None, calibrated=Fal
             mag_fixes, unapplied = _magistrate_fixes(ruling, text,
                                                      recent_bodies)
             patched, applied, skipped, unsafe = _apply_fixes(
-                text, _final_round_reports(facts, editor, mag_fixes, unapplied),
+                text, _final_round_reports(facts, editor, mag_fixes, unapplied,
+                                           ruling),
                 recent_bodies=recent_bodies)
             if unsafe:
                 log(f"panel round {n}: dropped {len(unsafe)} replacement(s): "
@@ -1157,7 +1201,9 @@ def run_panel(bundle, text, *, slot, writer_llm, review_llm=None, calibrated=Fal
                             recheck_problem = ("the fact re-check of the patched "
                                                "text could not be read")
                         else:
-                            blocking = blocking + _blocking_fact_issues(recheck, patched, ruling)
+                            blocking = blocking + _blocking_fact_issues(
+                                recheck, patched, ruling,
+                                only_new=[a["fix"] for a in applied])
                 auto["recheck_problem"] = recheck_problem
                 auto["gate"] = [g2_verdict, g2_reasons]
                 auto["blocking_facts"] = [i.get("quote") for i in blocking]
