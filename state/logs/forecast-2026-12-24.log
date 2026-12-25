@@ -59,3 +59,8 @@ exit=0
 2026-12-24 16:15 MST is outside every posting window (evening 19:00-22:00, school_call 4:00-9:00 local). Exiting.
 exit=0
 
+=== 2026-12-24T20:23:15-07:00 run 51716455392 ===
+evening is not in WX_SLOTS (['school_call']); skipping.
+evening is not in WX_SLOTS (['school_call']); skipping.
+exit=0
+
