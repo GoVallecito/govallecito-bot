@@ -1,4 +1,4 @@
-=== verify run @ 2026-12-24 13:46 MST ===
-observations: {'date': '2026-12-24', 'sources_used': ['CoCoRaHS', 'SNOTEL'], 'missing': []}
+=== verify run @ 2026-12-25 13:44 MST ===
+observations: {'date': '2026-12-25', 'sources_used': ['CoCoRaHS', 'SNOTEL'], 'missing': []}
 Nothing to verify -- no unverified forecast in window. Exiting.
 exit=0
