@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T16:59:12.168076+00:00",
+  "updated_at": "2026-12-26T15:59:06.180458+00:00",
   "hook_weights": {
     "morning": {},
     "afternoon": {}
@@ -22,16 +22,16 @@
       "Morning check-in from the lake.": 1,
       "Golden hour's coming up at the dam.": 4,
       "Early light on the water.": 1,
-      "Clear skies tonight over the lake.": 4
+      "Clear skies tonight over the lake.": 5
     },
     "grounded_vs_plain": {
-      "grounded": 49,
+      "grounded": 50,
       "plain": 0
     }
   },
   "impressions": {
     "available_count": 0,
-    "checked_count": 49,
+    "checked_count": 50,
     "avg_impressions": null,
     "avg_engagement_rate": null
   }
