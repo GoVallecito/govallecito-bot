@@ -730,18 +730,19 @@ def _clause_span(sentence, pos):
     return start, (min(nxt) if nxt else len(sentence))
 
 
-def lake_temp_mismatch(days, text, post_for_date):
-    """The first lake temperature the site does not support, or None.
+def _walk_lake_temps(days, text, post_for_date):
+    """Yield (sentence, token, cands) for every lake-anchored temperature.
 
-    `days` is the site's days as bundle["lake_forecast"]["days"] carries them
-    (date, high/low {value, range}). Returns a dict: phrase, sentence, date,
-    kind, site (the site's value(s) it was checked against).
+    The zone, day and kind resolution here is the whole of the lake rules'
+    judgement, so both lake_temp_mismatch and lake_range_unprinted read it
+    from this one place. `cands` is the [(day, kind), ...] the token was
+    resolved against; a token the walk cannot place is not yielded at all.
     """
     if not days:
-        return None
+        return
     if post_for_date and days[0]["date"] != post_for_date:
         # The window must start on the post's own day; parse() guarantees it.
-        return None
+        return
     body = text or ""
     if body.lstrip().startswith("---"):
         parts = body.lstrip().split("---", 2)
@@ -791,26 +792,109 @@ def lake_temp_mismatch(days, text, post_for_date):
                     else:
                         kinds = ["high", "low"]
                     cands = [(days[i], k) for i in idx for k in kinds]
-                    ok = _temp_supported(t, cands)
-                    if not ok:
-                        d0 = cands[0][0]
-                        return {
-                            "phrase": sentence[t["start"]:t["end"]].strip(),
-                            "sentence": sentence,
-                            "date": d0["date"],
-                            "kind": "/".join(kinds),
-                            "site": ", ".join(f"{d['date']} {k} {d[k]['value']}"
-                                              + (f" (range {d[k]['range'][0]}-"
-                                                 f"{d[k]['range'][1]})"
-                                                 if d[k].get("range") else "")
-                                              for d, k in cands),
-                        }
+                    yield sentence, t, cands
                 if anchors:
                     zone = anchors[-1][1]
                 if day_words:
                     last = _day_choice(day_words[-1], days, post_for_date)
                     day_ctx = last
+
+
+def _site_says(cands):
+    return ", ".join(f"{d['date']} {k} {d[k]['value']}"
+                     + (f" (range {d[k]['range'][0]}-{d[k]['range'][1]})"
+                        if d[k].get("range") else "")
+                     for d, k in cands)
+
+
+def lake_temp_mismatch(days, text, post_for_date):
+    """The first lake temperature the site does not support, or None.
+
+    `days` is the site's days as bundle["lake_forecast"]["days"] carries them
+    (date, high/low {value, range}). Returns a dict: phrase, sentence, date,
+    kind, site (the site's value(s) it was checked against).
+    """
+    for sentence, t, cands in _walk_lake_temps(days, text, post_for_date):
+        if not _temp_supported(t, cands):
+            return {
+                "phrase": sentence[t["start"]:t["end"]].strip(),
+                "sentence": sentence,
+                "date": cands[0][0]["date"],
+                "kind": "/".join(dict.fromkeys(k for _, k in cands)),
+                "site": _site_says(cands),
+            }
     return None
+
+
+def _printed_numbers(sentence, skip):
+    """Every integer in the sentence except the ones inside `skip` (start, end).
+
+    A leading minus counts, because the site's winter lows reach below zero
+    and "(range -1 to 10)" has to read as -1, not 1. A hyphen sitting between
+    two digits is a range dash, not a sign: "(range 35-41)" is 35 and 41.
+    """
+    out = []
+    for m in re.finditer(r"(?<![\w.])-?\d+", sentence):
+        if m.start() >= skip[0] and m.end() <= skip[1]:
+            continue
+        out.append(int(m.group(0)))
+    return out
+
+
+def lake_range_unprinted(days, text, post_for_date):
+    """The first lake temperature printed as a bare value where the site gives
+    a range and the post does not print it, or None.
+
+    This is the point-value rule reaching the one place it never covered.
+    `lake_temp_mismatch` *requires* govallecito.com's own high and low be
+    quoted exactly, so the figure itself cannot be a range -- which left the
+    post free to print "a high of 37 and a low of 10" with [35,41] and [2,12]
+    sitting unused in its own frontmatter. The 12-25 and 12-22 posts printed
+    the range beside the value and read as this voice is supposed to read;
+    12-26 did not, and the editor could only call it taste. The ask is not to
+    stop quoting the site's number, it is to print the spread the site gives
+    with it.
+
+    The width is the whole post, not the sentence, and that was settled by
+    replay rather than taste. Sentence width fires on 7 of the 11 published
+    posts that carry lake data, 12-22 among them -- the morning the audit
+    record keeps as its control, which prints "(range 29-35)" and "(range -1
+    to 10)" and reads exactly as it should. A rule that cannot tell 12-22
+    from 12-26 belongs with the editor. So the gate takes only what it can
+    prove: a post that quotes the site's lake figures and never once shows
+    the reader the spread behind any of them. A post that prints one range
+    and leaves another bare is a judgement about emphasis, and the editor
+    keeps it.
+
+    Returns a dict: phrase, sentence, date, kind, value, range, site.
+    """
+    first_bare = None
+    for sentence, t, cands in _walk_lake_temps(days, text, post_for_date):
+        if len(cands) != 1:
+            continue          # which side it is was never settled; say nothing
+        day, kind = cands[0]
+        side = day.get(kind) or {}
+        rng = side.get("range")
+        if not rng or len(rng) != 2 or rng[0] >= rng[1]:
+            continue          # the site gives no spread, so there is none to print
+        if "nums" not in t or len(t["nums"]) != 1:
+            return None       # a range or a bucket: the post shows a spread
+        if abs(t["nums"][0] - side.get("value", t["nums"][0])) > LAKE_TEMP_TOLERANCE_F:
+            continue          # not the site's figure; lake_temp_mismatch owns that
+        printed = _printed_numbers(sentence, (t["start"], t["end"]))
+        if rng[0] in printed and rng[1] in printed:
+            return None       # the range is right there
+        if first_bare is None:
+            first_bare = {
+                "phrase": sentence[t["start"]:t["end"]].strip(),
+                "sentence": sentence,
+                "date": day["date"],
+                "kind": kind,
+                "value": side.get("value"),
+                "range": list(rng),
+                "site": _site_says(cands),
+            }
+    return first_bare
 
 
 def _temp_supported(tok, cands):
@@ -900,6 +984,30 @@ def evaluate(bundle, draft_text, *, first_30_days=False, calibrated=False):
                      f"govallecito.com's lake forecast ({bad['site']}); quote "
                      "the site's number exactly, or a range only where the "
                      "site gives one")
+
+        # "Ranges, not point values" never reached the lake line, because
+        # lake_temp_mismatch requires the site's figure be quoted exactly.
+        # That left the spread the site publishes sitting unread in the
+        # post's own frontmatter: 12-26 printed "a high of 37 and a low of
+        # 10" with [35,41] and [2,12] behind them, and the editor could only
+        # call it taste. REVIEW, not BLOCK: the reader loses nothing they can
+        # prove wrong from their porch, and a held morning is the one failure
+        # this pipeline exists to prevent. A fault in the detector returns
+        # nothing rather than costing a post.
+        try:
+            bare = lake_range_unprinted(
+                lake.get("days"), draft_text,
+                bundle.get("post_for_date") or lake["days"][0]["date"])
+        except Exception:
+            bare = None
+        if bare and not bad:
+            escalate(REVIEW,
+                     f"draft prints the site's lake {bare['kind']} as a bare "
+                     f"value ({bare['phrase']!r}, in {bare['sentence']!r}) and "
+                     f"never shows the spread behind any lake figure; "
+                     f"govallecito.com gives {bare['range'][0]}-{bare['range'][1]} "
+                     f"for it -- print the range beside the number, as the "
+                     "12-22 and 12-25 posts did")
 
     # Road status without a road-status source.
     if not bundle.get("roads"):
