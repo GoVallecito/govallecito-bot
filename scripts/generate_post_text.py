@@ -633,6 +633,30 @@ def _fire_badge_color(fire):
     return DANGER if (stage >= 2 or nearby_count > 0) else WARN
 
 
+
+def _streamflow_value(streamflow):
+    """The streamflow line's words, shared by the caption and the card, or None.
+
+    Never "0 cfs" for creeks the gauges cannot see: an iced or offline gauge
+    has no measured flow (fetch_conditions._streamflow_from_snapshot, which
+    mirrors govallecito.com's own wording)."""
+    if not streamflow:
+        return None
+    status = streamflow.get("status")
+    if status == "ice":
+        return "creek gauges iced in for winter"
+    if status == "offline":
+        return "creek gauges offline, no reading"
+    cfs = streamflow.get("cfs")
+    if cfs is None:
+        return None
+    if status == "partial":
+        tail = (f" ({streamflow['off_name']} {streamflow.get('off_word') or 'offline'})"
+                if streamflow.get("off_name") else "")
+        return f"{cfs:.0f} cfs {streamflow.get('name') or 'one creek'}{tail}"
+    label = "cfs combined inflow" if streamflow.get("combined") else "cfs (Vallecito Creek)"
+    return f"{cfs:.0f} {label}"
+
 def build_post(conditions, slot, dt=None, image_dest_path=None, force_grounded_day=False):
     """conditions: the dict from fetch_conditions.fetch_all().
     slot: "morning" or "afternoon".
@@ -788,13 +812,13 @@ def build_post(conditions, slot, dt=None, image_dest_path=None, force_grounded_d
     # labeled the same way it always used to be. The number and the label
     # change together so the two can never disagree about what's actually
     # being measured.
-    if streamflow and streamflow.get("cfs") is not None:
-        flow_label = "cfs combined inflow" if streamflow.get("combined") else "cfs (Vallecito Creek)"
-        caption_lines.append(f"🌊 Streamflow: {streamflow['cfs']:.0f} {flow_label}")
+    flow_value = _streamflow_value(streamflow)
+    if flow_value:
+        caption_lines.append(f"🌊 Streamflow: {flow_value}")
         rows.append({
             "icon": "wave",
             "label": "STREAMFLOW",
-            "value": f"{streamflow['cfs']:.0f} {flow_label}",
+            "value": flow_value,
             "badge": LAKE_2,
             "icon_color": WHITE,
         })
