@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T15:59:06.180458+00:00",
+  "updated_at": "2026-12-27T16:45:40.658222+00:00",
   "hook_weights": {
     "morning": {},
     "afternoon": {}
@@ -8,7 +8,7 @@
   "sample_counts": {
     "hooks": {
       "Cast lines are already out this morning.": 2,
-      "Afternoon bite report from the lake.": 5,
+      "Afternoon bite report from the lake.": 6,
       "Trailheads are filling in early.": 2,
       "Trail conditions holding up this week.": 5,
       "Good morning, Vallecito.": 2,
@@ -25,13 +25,13 @@
       "Clear skies tonight over the lake.": 5
     },
     "grounded_vs_plain": {
-      "grounded": 50,
+      "grounded": 51,
       "plain": 0
     }
   },
   "impressions": {
     "available_count": 0,
-    "checked_count": 50,
+    "checked_count": 51,
     "avg_impressions": null,
     "avg_engagement_rate": null
   }
