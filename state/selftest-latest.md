@@ -1,6 +1,6 @@
 # Self-test: live endpoint check
 
-Run: 2026-12-21T21:39:48+00:00
+Run: 2026-12-28T23:21:25+00:00
 Result: **15/16 sources reachable**
 
 ## The elevation thesis
@@ -8,10 +8,10 @@ Result: **15/16 sources reachable**
 
 | Band | Elevation requested (m) | Elevation used (m) | First-hour temp |
 |---|---|---|---|
-| Durango and the Animas Valley | 1981 | 1981.0 | 33.9 |
-| Bayfield and up the Pine | 2103 | 2103.0 | 28.4 |
-| Vallecito and the Florida | 2332 | 2332.0 | 30.7 |
-| The high Weminuche | 3200 | 3200.0 | 24.6 |
+| Durango and the Animas Valley | 1981 | 1981.0 | 27.0 |
+| Bayfield and up the Pine | 2103 | 2103.0 | 21.5 |
+| Vallecito and the Florida | 2332 | 2332.0 | 20.4 |
+| The high Weminuche | 3200 | 3200.0 | 12.9 |
 
 ## NWS zones
 | Point | Forecast zone | Fire zone | Grid |
