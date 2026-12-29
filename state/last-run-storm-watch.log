@@ -1,4 +1,10 @@
-=== storm watch @ 2026-12-28 21:11 MST ===
-decision: fire=False -- below threshold (0.0in liquid / 0.0in snow in the window)
-  window 2026-12-30T00:00 -> 2027-01-01T23:00, 0.0in liquid / 0.0in snow, peak 2026-12-30T00:00
+=== storm watch @ 2026-12-29 03:53 MST ===
+decision: fire=True -- new system peaking 2027-01-02 clears the threshold
+  window 2026-12-31T00:00 -> 2027-01-02T23:00, 0.7in liquid / 4.7in snow, peak 2027-01-02T13:00
+guardrails: BLOCK
+  - draft prints the site's lake high as a bare value ('42', in 'At the lake, govallecito.com has a high of 42 today and a low of 17, then a high of 43 and a low of 15 Wednesday.') and never shows the spread behind any lake figure; govallecito.com gives 40-46 for it -- print the range beside the number, as the 12-22 and 12-25 posts did
+  - draft states a present-tense road surface condition ("The passes are dry in the forecast through Wednesday, but the forecast isn't the road status.") with no live CDOT data behind it -- forecast the roads and the passes, link CDOT for status
+  - mentions avalanche conditions -- link CAIC, never interpret
+  - first-30-days policy: review everything
+BLOCKED -- nothing published.
 exit=0
