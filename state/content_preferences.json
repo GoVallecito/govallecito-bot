@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T17:39:51.827700+00:00",
+  "updated_at": "2026-12-30T17:25:03.108905+00:00",
   "hook_weights": {
     "morning": {},
     "afternoon": {}
@@ -14,7 +14,7 @@
       "Good morning, Vallecito.": 2,
       "Afternoon at the lake.": 4,
       "Rise and shine, lake people.": 2,
-      "Here's where things stand.": 4,
+      "Here's where things stand.": 5,
       "Here's the morning read.": 2,
       "Midday conditions check.": 6,
       "Coffee's on \u2014 here's today's conditions.": 2,
@@ -25,13 +25,13 @@
       "Clear skies tonight over the lake.": 5
     },
     "grounded_vs_plain": {
-      "grounded": 53,
+      "grounded": 54,
       "plain": 0
     }
   },
   "impressions": {
     "available_count": 0,
-    "checked_count": 53,
+    "checked_count": 54,
     "avg_impressions": null,
     "avg_engagement_rate": null
   }
