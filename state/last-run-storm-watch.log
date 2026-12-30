@@ -1,4 +1,39 @@
-=== storm watch @ 2026-12-30 03:39 MST ===
-decision: fire=False -- already posted about the 2027-01-02 system and it has not materially escalated
-  window 2027-01-01T00:00 -> 2027-01-03T23:00, 0.68in liquid / 4.5in snow, peak 2027-01-02T13:00
+=== storm watch @ 2026-12-30 15:45 MST ===
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+ABORT -- preconditions not met: ['no forecast for durango', 'no forecast for bayfield', 'no forecast for vallecito']
 exit=0
