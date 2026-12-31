@@ -619,20 +619,6 @@ def _decide_wildfire_situational_line(fire):
     return show_note, (note if show_note else None)
 
 
-def _fire_badge_color(fire):
-    if not fire:
-        return WARN
-    try:
-        stage = int(fire.get("stage", 0))
-    except (TypeError, ValueError):
-        stage = 0
-    try:
-        nearby_count = int((fire.get("nearby_wildfires") or {}).get("count", 0))
-    except (TypeError, ValueError):
-        nearby_count = 0
-    return DANGER if (stage >= 2 or nearby_count > 0) else WARN
-
-
 def _fire_value(fire, stage_label, raw_summary):
     """The fire line's words, shared by the caption and the card.
 
@@ -661,6 +647,20 @@ def _fire_value(fire, stage_label, raw_summary):
             if len(pointed) <= ROW_VALUE_CHAR_BUDGET:
                 return pointed
     return _condense(full, ROW_VALUE_CHAR_BUDGET)
+
+
+def _fire_badge_color(fire):
+    if not fire:
+        return WARN
+    try:
+        stage = int(fire.get("stage", 0))
+    except (TypeError, ValueError):
+        stage = 0
+    try:
+        nearby_count = int((fire.get("nearby_wildfires") or {}).get("count", 0))
+    except (TypeError, ValueError):
+        nearby_count = 0
+    return DANGER if (stage >= 2 or nearby_count > 0) else WARN
 
 
 def build_post(conditions, slot, dt=None, image_dest_path=None, force_grounded_day=False):
