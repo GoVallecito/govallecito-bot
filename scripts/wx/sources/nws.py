@@ -73,6 +73,13 @@ def fetch_alerts(zones=None):
                     "severity": p.get("severity"),
                     "urgency": p.get("urgency"),
                     "onset": p.get("onset"),
+                    # `ends` is when the hazard ends. `expires` is only when
+                    # this MESSAGE is due to be replaced (api.weather.gov's
+                    # CAP fields). On Jan 1 2027 the Avalanche Watch's
+                    # `expires` (4pm Sat) was its START, and the draft gave it
+                    # as the end. Carry both; the brief uses `ends`.
+                    "effective": p.get("effective"),
+                    "ends": p.get("ends"),
                     "expires": p.get("expires"),
                     "sender": p.get("senderName"),
                     "life_safety": event in LIFE_SAFETY_EVENTS,

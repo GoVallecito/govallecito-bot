@@ -199,6 +199,54 @@ def _lake_forecast_lines(bundle):
     return []
 
 
+def _local(iso):
+    """An ISO time from the alert feed as a Denver datetime, or None."""
+    if not iso:
+        return None
+    try:
+        t = _dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if t.tzinfo is None:
+        return None
+    return t.astimezone(_tz())
+
+
+def _tz():
+    from zoneinfo import ZoneInfo
+    return ZoneInfo(C.TIMEZONE)
+
+
+def _say(t):
+    return t.strftime("%A %b %-d, %-I:%M%p").replace("AM", "am").replace("PM", "pm")
+
+
+def _alert_timing(a, generated_at):
+    """When an alert starts and ends, in words the writer can't misread.
+
+    The feed's `expires` is when the message is replaced, not when the hazard
+    ends, so it is never offered as an end. An alert whose onset is still
+    ahead is "not yet in effect": on Jan 1 2027 the draft called a warning
+    that began the next morning "in effect" (held after three rounds).
+    """
+    onset, ends = _local(a.get("onset")), _local(a.get("ends"))
+    now = _local(generated_at)
+    out = []
+    if onset and now and onset > now:
+        out.append(f"STARTS {_say(onset)}. NOT YET IN EFFECT: say it starts "
+                   f"then, never that it is in effect now.")
+    elif onset:
+        out.append(f"in effect since {_say(onset)}")
+    else:
+        out.append("start time: not given")
+    if ends:
+        out.append(f"ENDS {_say(ends)}")
+    else:
+        out.append("end time: not given in the alert. Take it from the "
+                   "headline above if it says one, otherwise give no end time.")
+    return out
+
+
 def render_bundle(bundle, post_type="school_call"):
     """Turn the bundle into the compact brief the model actually reads."""
     L = []
@@ -272,7 +320,8 @@ def render_bundle(bundle, post_type="school_call"):
                 zone_note = "  [COZ022 ONLY, Durango/Bayfield, NOT Vallecito]"
             A(f"  - {a['event']} ({zones}){zone_note}")
             A(f"    {a.get('headline','')}")
-            A(f"    onset {a.get('onset')}  expires {a.get('expires')}")
+            for line in _alert_timing(a, bundle.get("generated_at")):
+                A(f"    {line}")
         A("")
     else:
         A("ACTIVE NWS ALERTS: none for COZ019 or COZ022.")
