@@ -132,3 +132,10 @@ staged for review -> site/weather/_pending/2027-01-01-winter-storm-warning-for-v
 Wrote state/forecast-status.md
 exit=0
 
+=== 2027-01-01T10:59:03-07:00 run 53176968348 ===
+2027-01-01 10:59 MST is outside every posting window (evening 19:00-22:00, school_call 4:00-9:00 local). Exiting.
+MISS: no school_call went out for 2027-01-01. Recent misses: ['2027-01-01']
+[notify] opened miss issue #252
+2027-01-01 10:59 MST is outside every posting window (evening 19:00-22:00, school_call 4:00-9:00 local). Exiting.
+exit=0
+
