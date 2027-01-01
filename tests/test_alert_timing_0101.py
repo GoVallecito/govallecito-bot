@@ -58,3 +58,23 @@ def test_nws_source_carries_ends(monkeypatch):
     assert a["ends"] == "2027-01-03T08:00:00-07:00"
     assert a["effective"] == "2027-01-01T06:31:00-07:00"
     assert a["expires"] == "2027-01-01T18:45:00-07:00"
+
+
+DESC = ("* WHAT...Moderate to heavy snow and blowing snow expected. Total snow\n"
+        "  accumulations between 8 and 16 inches with locally higher amounts\n"
+        "  possible. Winds gusting as high as 50 mph above 9500 feet.\n\n"
+        "* WHERE...Southwest San Juan Mountains.\n\n"
+        "* WHEN...From 5 AM Saturday to 8 AM MST Sunday.\n\n"
+        "* IMPACTS...Travel could be very difficult to impossible.")
+
+
+def test_official_amounts_reach_the_brief():
+    lines = compose._alert_says({"description": DESC})
+    assert len(lines) == 2
+    assert "between 8 and 16 inches" in lines[0] and "WHERE" not in lines[0]
+    assert lines[1].endswith("Travel could be very difficult to impossible.")
+    assert "attribute them to the NWS" in lines[0]
+
+
+def test_no_description_adds_nothing():
+    assert compose._alert_says({"description": ""}) == []

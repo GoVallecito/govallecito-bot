@@ -19,6 +19,7 @@ testable offline and so swapping providers later touches one function.
 
 import datetime as _dt
 import json
+import re
 import os
 
 from . import constants as C
@@ -221,6 +222,24 @@ def _say(t):
     return t.strftime("%A %b %-d, %-I:%M%p").replace("AM", "am").replace("PM", "pm")
 
 
+def _alert_says(a):
+    """The alert's own WHAT / IMPACTS lines, word for word and attributed.
+
+    Jan 1 2027: the warning said 8 to 16 inches and "travel could be very
+    difficult to impossible", but the brief printed only the headline, so the
+    post gave the models' 3 to 6" and never the Weather Service's numbers.
+    """
+    text = " ".join((a.get("description") or "").split())
+    out = []
+    for key in ("WHAT", "IMPACTS"):
+        m = re.search(r"\* " + key + r"\.\.\.(.*?)(?=\* [A-Z]+\.\.\.|$)", text)
+        if m and m.group(1).strip():
+            out.append(f"NWS {key} (the Weather Service's own words; if you use "
+                       f"them, attribute them to the NWS and keep them apart "
+                       f"from the model numbers): {m.group(1).strip()}")
+    return out
+
+
 def _alert_timing(a, generated_at):
     """When an alert starts and ends, in words the writer can't misread.
 
@@ -321,6 +340,8 @@ def render_bundle(bundle, post_type="school_call"):
             A(f"  - {a['event']} ({zones}){zone_note}")
             A(f"    {a.get('headline','')}")
             for line in _alert_timing(a, bundle.get("generated_at")):
+                A(f"    {line}")
+            for line in _alert_says(a):
                 A(f"    {line}")
         A("")
     else:
