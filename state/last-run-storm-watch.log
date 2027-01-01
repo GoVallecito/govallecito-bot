@@ -1,10 +1,4 @@
-=== storm watch @ 2026-12-31 19:39 MST ===
-decision: fire=True -- the 2027-01-02 system escalated materially since the last post
-  window 2027-01-02T00:00 -> 2027-01-04T23:00, 1.17in liquid / 8.2in snow, peak 2027-01-02T08:00
-guardrails: BLOCK
-  - draft is malformed: a word repeated back to back ('today.\n\nToday')
-  - draft prints the site's lake high as a bare value ('51', in "The lake's forecast from govallecito.com has a high of 51 and a low of 21 for Friday, and every band is dry through tomorrow.") and never shows the spread behind any lake figure; govallecito.com gives 49-55 for it -- print the range beside the number, as the 12-22 and 12-25 posts did
-  - mentions avalanche conditions -- link CAIC, never interpret
-  - first-30-days policy: review everything
-BLOCKED -- nothing published.
+=== storm watch @ 2027-01-01 03:58 MST ===
+decision: fire=False -- below threshold (0.01in liquid / 0.1in snow in the window)
+  window 2027-01-03T00:00 -> 2027-01-05T23:00, 0.01in liquid / 0.1in snow, peak 2027-01-03T12:00
 exit=0
