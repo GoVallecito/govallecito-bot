@@ -1,40 +1,39 @@
-# Forecast run: published to website (approved by review panel)
+# Forecast run: held for review
 
-When: 2026-12-31T05:03:05-07:00 (Mountain)
-Slot: `school_call`
-heldDays: 0
+When: 2027-01-01T04:54:14-07:00 (Mountain)
+Slot: `life_safety`
+heldDays: 1
 
 ## Detail
 
 ```
-approved by the magistrate in round 3
-```
+review panel: not approved after 3 round(s): The draft is sound on the lake temperatures, the model liquid numbers, the avalanche watch expiry, the pass totals and the CDOT and CAIC handoffs, and it states no road condition. The one real problem is the Winter Storm Warning end time. The brief contradicts itself (January 3 8:00AM versus an expiry of 2027-01-01T11:45), so the post should not assert "until 8:00am Sunday". The editor's restructuring and voice suggestions are advisory and do not block approval.
 
-**What to do:** Email stays off until WX_FIRST_30_DAYS is set to false. Facebook gets this post only if its slot is in WX_FB_AUTO_SLOTS, or via the facebook-post workflow. The panel transcript is in state/panel/.
+The gate flags for the life-safety alert and the avalanche mention are acceptable. The warning is correctly scoped to COZ019, and avalanche danger is not interpreted and links to CAIC.
+draft prints the site's lake high as a bare value ('50', in 'The lake should reach a high of 50 with a low of 20, dry all day.') and never shows the spread behind any lake figure; govallecito.com gives 49-55 for it -- print the range beside the number, as the 12-22 and 12-25 posts did
+active life-safety alert(s): ['Winter Storm Warning']
+mentions avalanche conditions -- link CAIC, never interpret
+```
 
 ## What the data looked like
 
-- Snow line: no precipitation forecast
-- Alerts: ['Winter Storm Watch']
+- Snow line: 5650
+- Alerts: ['Winter Storm Warning', 'Avalanche Watch']
 - Missing sources: none
 - Pass forecast: built
 
 ## Draft
 
 ```
-12/31/26 5:45am: Morning, it's Thursday. Every band is dry through tomorrow, and the Euro, GFS, ICON and GEM all show 0.0" of liquid at Vallecito, so there's no snow line to talk about today. Looks like a likely school break, so this one's for whoever's headed to town, the lake or the trail.
+01/01/27 5:52am: Morning, it's Friday. The NWS office in Grand Junction has a Winter Storm Warning out for Vallecito and up (COZ019), with the alert running until 8:00am Sunday, and the snow itself expected Saturday morning through the evening. Durango and Bayfield (COZ022) are not under the warning.
 
-Durango and the Animas Valley (6,500'): Around 29-30 early, climbing into the 40s this afternoon (42-48 from noon to 5pm). Gusts 0-15, nothing to speak of.
+Vallecito and the Florida should see around 3 inches by tomorrow night, most of it Saturday morning, and the models disagree on the liquid total: the Euro has 0.41", GFS 0.44", ICON 0.56" and GEM 1.09", a spread of 0.68", so treat the amount as uncertain. Bayfield looks like 1-3" and Durango under an inch, most of it Saturday morning. The snow line is a rough estimate, around 5,650', falling through Saturday, so expect snow in every band, valley floor included, during the storm. Wolf Creek should get 6-11" with gusts 50-60, and Coal Bank 8-14" with gusts 45-55. If you have to cross a pass, today looks like the better window on the forecast alone, but check CDOT for the actual status.
 
-Bayfield and up the Pine (6,900'): A little colder in the morning, 25-30 before sunrise, then 41-47 by the afternoon. Gusts 0-10 through the day.
+An Avalanche Watch from the NWS Denver office is also out for Vallecito and up (COZ019), through Saturday 4:00pm. I don't interpret avalanche danger; the CAIC forecast is the place for that: https://avalanche.state.co.us/
 
-Vallecito and the Florida (7,650'+): govallecito.com has a high of 46 (range 45-50) and a low of 18 (range 11-21) for today. Friday is a high of 51 (range 50-55) and a low of 21 (range 14-24), then Saturday a high of 43 (range 42-47) and a low of 22 (range 16-25). Gusts 0-15 today. The 501 and the Florida Road should be fine for the drive to the lake, but check https://www.cotrip.org/ for current conditions before you head out.
+Today is the easy part. The lake should reach a high of 50 (range 49-55) with a low of 20, dry all day. Saturday's high is 41 (range 39-45).
 
-The high Weminuche (10,000'+): 17-18 early, reaching 26-32 in the afternoon. Gusts 15-25 this afternoon, so the ridges will feel breezy even though nothing is falling.
+Pass status is CDOT's, not mine: https://www.cotrip.org/
 
-The passes: The forecast for Coal Bank, Molas, Red Mountain and Wolf Creek is dry through the day, so I'd expect no new snow on any of them. That's the forecast, not the road status. Current closures and chain law are at https://www.cotrip.org/
-
-One thing to keep an eye on: there's a Winter Storm Watch for Vallecito and up (COZ019 only, not Durango or Bayfield) from the NWS Grand Junction office, with the onset set for early Saturday. The Grand Junction discussion points to an active weekend for the southern mountains, so check the NWS product for current timing.
-
-What's the best use of a dry, mild New Year's Eve up your way?
+What's left on your list to finish before Saturday morning?
 ```
