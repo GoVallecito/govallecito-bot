@@ -1,23 +1,30 @@
-NOTE: running at 06:00, inside the 4:00-9:00 window but later than the 4:00 target. Posting anyway, flagged late.
-=== Vallecito forecast: school_call @ 2027-01-01 06:00 MST ===
+NOTE: running at 07:00, inside the 4:00-9:00 window but later than the 4:00 target. Posting anyway, flagged late.
+=== Vallecito forecast: school_call @ 2027-01-01 07:00 MST ===
 snow-line calibration: offset=0.0ft active=False
 life-safety alert(s) active ['Winter Storm Warning'] -- composing as life_safety
-guardrails: REVIEW
-  - draft prints the site's lake high as a bare value ('50', in 'Today at the lake is a high of 50 and a low of 20, and Saturday a high of 41 and a low of 20.') and never shows the spread behind any lake figure; govallecito.com gives 49-55 for it -- print the range beside the number, as the 12-22 and 12-25 posts did
+guardrails: BLOCK
+  - draft gives a Vallecito temperature ('40', in "The lake's forecast is a high of 51 today, a low of 19, then a high of 40 Saturday.") that does not match govallecito.com's lake forecast (2027-01-01 high 51 (range 49-55)); quote the site's number exactly, or a range only where the site gives one
   - active life-safety alert(s): ['Winter Storm Warning']
   - mentions avalanche conditions -- link CAIC, never interpret
-  - publishes an uncalibrated snow line without a hedge
   - first-30-days policy: review everything
+BLOCK is about the wording, not the data. Rewriting once.
+guardrails after rewrite: REVIEW
+  - draft prints the site's lake high as a bare value ('51', in "The lake's forecast is a high of 51 and a low of 19.") and never shows the spread behind any lake figure; govallecito.com gives 49-55 for it -- print the range beside the number, as the 12-22 and 12-25 posts did
+  - active life-safety alert(s): ['Winter Storm Warning']
+  - mentions avalanche conditions -- link CAIC, never interpret
+  - first-30-days policy: review everything
+rewrite cleared the gate
 review panel: fact checker + editor -> magistrate
-panel round 1/3: facts=issues editor=issues (critical/major=4) gate=review -> magistrate REVISE
-panel round 2/3: facts=issues editor=issues (critical/major=5) gate=review -> magistrate REVISE
+panel round 1/3: facts=issues editor=issues (critical/major=7) gate=review -> magistrate REVISE
+panel round 2/3: facts=issues editor=issues (critical/major=4) gate=review -> magistrate REVISE
 panel round 3/3: facts=issues editor=issues (critical/major=3) gate=review -> magistrate REVISE
-panel round 3: final-round auto-patch applied 6 replacement(s), skipped 3, outstanding 0; gate=review, unresolved fact issues=5
+panel round 3: 1 required change(s) could not be applied and still stand: "Today's the calm part. govallecito.com has the lake at a hig"
+panel round 3: final-round auto-patch applied 3 replacement(s), skipped 2, outstanding 1; gate=review, unresolved fact issues=1
 panel transcript -> state/panel/2027-01-01-life_safety.md
 Archived draft -> state/drafts/2027-01-01-life_safety.md
 HELD FOR REVIEW -- draft saved to output/draft.txt
 staged for review -> site/weather/_pending/2027-01-01-winter-storm-warning-for-vallecito-bayfield-and-durango.md
   promote with: python scripts/wx/promote_draft.py 2027-01-01
-[notify] an issue for this draft is already open: https://github.com/GoVallecito/govallecito-bot/issues/249
+Review issue opened: https://github.com/GoVallecito/govallecito-bot/issues/250
 Wrote state/forecast-status.md
 exit=0
