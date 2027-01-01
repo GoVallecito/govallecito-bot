@@ -1,16 +1,17 @@
 # Forecast run: held for review
 
-When: 2027-01-01T05:02:38-07:00 (Mountain)
+When: 2027-01-01T06:02:40-07:00 (Mountain)
 Slot: `life_safety`
 heldDays: 1
 
 ## Detail
 
 ```
-review panel: not approved after 3 round(s): The facts are largely supported, with totals, gusts, model values, the lake's high and low, and the alert zones all matching the brief. The gate's road-condition block is cleared by rewriting the present-tense passes sentence into forecast language while keeping the CDOT link. The Winter Storm Warning is prominently and accurately reported, and the avalanche mention only names the watch and links CAIC without interpreting it. The pass totals are forecast figures from the brief (3-7" to 8-14"), which the snow-amounts-beyond-day-3 flag does not actually apply to: all snow falls Saturday, within 48 hours.
-draft prints the site's lake high as a bare value ('50', in 'Today is dry and mild for everyone, with Vallecito at a high of 50 and a low of 20.') and never shows the spread behind any lake figure; govallecito.com gives 49-55 for it -- print the range beside the number, as the 12-22 and 12-25 posts did
+review panel: not approved after 3 round(s): The draft says the Winter Storm Warning is "in effect" when its onset is Saturday 05:00, which is unsupported for Friday. It also repeats the Saturday snow start three times and claims afternoon light snow for the whole area when only Vallecito shows it. The avalanche watch is a gate flag I judge acceptable as written, with the CAIC link and no interpretation, and the fixes above tighten its timing from the brief's expiry.
+draft prints the site's lake high as a bare value ('50', in 'Today at the lake is a high of 50 and a low of 20, and Saturday a high of 41 and a low of 20.') and never shows the spread behind any lake figure; govallecito.com gives 49-55 for it -- print the range beside the number, as the 12-22 and 12-25 posts did
 active life-safety alert(s): ['Winter Storm Warning']
 mentions avalanche conditions -- link CAIC, never interpret
+publishes an uncalibrated snow line without a hedge
 ```
 
 ## What the data looked like
@@ -23,13 +24,13 @@ mentions avalanche conditions -- link CAIC, never interpret
 ## Draft
 
 ```
-01/01/27 5:00am: Morning, it's Friday. A Winter Storm Warning from NWS Grand Junction covers Vallecito and up (zone COZ019), with snow starting early Saturday and the heaviest expected Saturday morning, about 6am to 11am. NWS Denver also has an Avalanche Watch for the same zone, expected to run through about 4pm Saturday, January 2.
+01/01/27 6:00am: Morning, it's Friday. A Winter Storm Warning is in effect for Vallecito and up (zone COZ019) from NWS Grand Junction, running until January 3 at 8:00AM MST, with snow starting Saturday morning. Snow starts Saturday morning, around 6 to 7am, and my rough estimate puts the snow line near 5,650' falling toward 3,600'. Treat that as a loose estimate (it's an uncalibrated heuristic), but on it every band falls on the snow side.
 
-Durango and Bayfield (COZ022) are not under the warning. Durango looks to get under an inch of snow and Bayfield around 2 to 2.5 inches over the next 48 hours, nearly all of it Saturday. Vallecito and the Florida are forecast for about 3 inches, and the high Weminuche 5 to 5.5 inches, with gusts 35-45 up high Saturday morning. Saturday's snow line is a rough, uncalibrated estimate near 5,650 feet, falling through the day, so every band here is looking at snow.
+That warning covers the Vallecito and Florida zone and higher, not Durango or Bayfield (COZ022). There's also an Avalanche Watch out for COZ019.
 
-Vallecito's high today is 50 (range 49-55) and the low is 20. At the lake the Euro has 0.41" of liquid and the GEM 1.09", with the GFS at 0.44" and the ICON at 0.56", so the models disagree widely on moisture, though all four put snowfall between 2.87" and 3.25". Treat the amounts as loose (the snow line is a rough estimate and the GEM is well off the other three).
+The Vallecito forecast shows 3.0" of snow over the next 48 hours, with the Euro, GFS, ICON and GEM spread wide on liquid, 0.41" to 1.09". Gusts of 15-25 are expected at the lake Saturday morning, picking up to 25-35 in the afternoon. The high Weminuche could see 5.36" with gusts 35-45. Coal Bank should get 8-14" with gusts 45-55, Molas 4-8" and Red Mountain 3-7" with gusts 35-45, and Wolf Creek 6-11" with gusts 50-60. Today at the lake is a high of 50 (range 49-55) and a low of 20, and Saturday a high of 41 (range 39-45) and a low of 20 (range 12-22).
 
-If you're headed over the passes this weekend, today stays dry and the snow and wind arrive Saturday morning. Coal Bank is forecast 8-14" with gusts 45-55 up high, Molas 4-8", Red Mountain 3-7", and Wolf Creek 6-11" with gusts 50-60. That's the forecast, not the road status. Road status and chain law: https://www.cotrip.org/. Avalanche info is CAIC's, so check their zone forecast.
+If you're headed over the passes, I'd aim to be done before the snow starts Saturday morning, and I'd expect the heaviest of it from about 6am to 11am, with lighter snow continuing through the afternoon and evening. Warning text: weather.gov/gjt. Road status: https://www.cotrip.org/. For avalanche terrain, see CAIC's forecast for the zone: https://avalanche.state.co.us/
 
-What's your plan for getting ahead of Saturday?
+Who's moving a trip up to beat this?
 ```
