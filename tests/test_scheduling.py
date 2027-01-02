@@ -1087,3 +1087,23 @@ def test_workflow_morning_cron_agrees_with_the_arithmetic():
         # One dead hour each way is unavoidable for a single expression serving
         # both offsets; more than one means the range drifted wider again.
         assert len(dead) == 1, "UTC%+d: expected exactly 1 dead hour, got %r" % (offset, dead)
+
+
+def test_a_life_safety_post_spends_the_scheduled_slot_too(monkeypatch):
+    """Jan 1-2 2027: a school call that became a life-safety post recorded only
+    `life_safety`, so determine_slot() found `school_call` still open and every
+    hourly run from 5 to 8am composed, reviewed and staged a new storm post."""
+    monkeypatch.delenv("WX_DRY_LEDGER", raising=False)
+    with _TempState():
+        bundle = {"post_for_date": "2026-09-08", "scheduled_slot": "school_call"}
+        RF._record_day(bundle, "life_safety", "review")
+        assert LG.done("2026-09-08", "life_safety")
+        assert LG.done("2026-09-08", "school_call")
+        assert RF.determine_slot(now=_at(6, 2)) is None
+
+
+def test_an_ordinary_post_records_only_its_own_slot(monkeypatch):
+    monkeypatch.delenv("WX_DRY_LEDGER", raising=False)
+    with _TempState():
+        RF._record_day({"post_for_date": "2026-09-08"}, "school_call", "pass")
+        assert set(LG.load()["2026-09-08"]) == {"school_call"}

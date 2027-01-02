@@ -264,3 +264,18 @@ def test_a_dry_run_of_any_date_at_any_hour_still_works(env, capsys):
 ])
 def test_staleness(date, slot, now, stale):
     assert (PF.staleness(date, slot, now) is not None) is stale
+
+
+def test_a_storm_post_can_be_mirrored_by_hand(env):
+    """Jan 2 2027: the 6am storm post went to the site only (life_safety is not
+    in WX_FB_AUTO_SLOTS), and the workflow offered no life_safety slot, so it
+    could not be mirrored. The workflow now offers it; the script already
+    matched on postType."""
+    SITE.publish(BODY, bundle(), "life_safety", out_dir=str(env))
+    post = Poster()
+    assert _run("--date", DATE, "--slot", "life_safety", "--live", post=post) == 0
+    assert post.calls == [(BODY, {"force_live": True})]
+    assert LG.flagged(DATE, "fb:life_safety")
+    wf = open(os.path.join(os.path.dirname(__file__), "..", ".github",
+                           "workflows", "facebook-post.yml")).read()
+    assert "options: [school_call, evening, life_safety]" in wf
