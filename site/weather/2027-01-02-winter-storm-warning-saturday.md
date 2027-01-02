@@ -14,7 +14,7 @@ generatedBy: "govallecito-wx"
 slug: "2027-01-02-winter-storm-warning-saturday"
 ---
 
-01/02/27 6:00am: Morning, it's Saturday. NWS Grand Junction has a Winter Storm Warning out for Vallecito and up (zone COZ019), in effect until 8am Sunday. Two Avalanche Watches for the same zone, issued by NWS Denver, run until 4pm today.
+01/02/27 6:00am: Morning, it's Saturday. NWS Grand Junction has a Winter Storm Warning out for Vallecito and up (zone COZ019), in effect until 8am Sunday. The warning calls for 6 to 16 inches in the Southwest San Juan Mountains, with gusts as high as 55 mph, and the NWS says travel could be very difficult to impossible. An Avalanche Watch from the Colorado Avalanche Information Center covers the San Juans from 4pm today to 5pm Sunday.
 
 That covers the Vallecito and Florida zone and the high Weminuche only. Durango and Bayfield (COZ022) are not under the warning.
 
