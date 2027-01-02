@@ -216,10 +216,60 @@ def fetch_weather(snapshot=None):
 
 # ---- streamflow -------------------------------------------------------
 
+# Short words for a gauge with no measured flow, from the Worker's
+# stream.inflows[].status (govallecito.com worker/inflow-status.js).
+_INFLOW_OFF = {"ice": "iced in", "equipment": "offline", "seasonal": "offline",
+               "unavailable": "offline"}
+
+
+def _num(v):
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0 else None
+
+
 def _streamflow_from_snapshot(snapshot):
+    """The Worker's inflow reading, worded the way govallecito.com words it.
+
+    THE BUG THIS FIXES: both creeks into the lake went "Ice" at USGS on
+    2026-12-05/06. The Worker still builds stream.combinedCfs as the sum of
+    the gauges' readings, and with both iced that sum is 0, so every afternoon
+    card from Dec 11 to Dec 25 said "0 cfs combined inflow" about creeks that
+    were running under the ice. The Worker has published WHY since 2026-12-09
+    (stream.combinedStatus + stream.inflows[], inflow-status.js inflowWording),
+    and the site, the fishing report and the chat already use it. This mirrors
+    that one wording:
+      live    -> the combined number, as before
+      partial -> the one live gauge by name, never called combined
+      ice     -> no number: the gauges are iced in
+      offline -> no number: both gauges off for another reason
+    An older feed with no combinedStatus keeps the old behaviour, except that
+    a gauges list with no reading in it (the "sum of nothing") says nothing.
+    """
     s = (snapshot or {}).get("stream") or {}
-    if s.get("status") != "ok" or s.get("stale"):
+    if s.get("status") != "ok":
         return None
+    cs = s.get("combinedStatus")
+    ts = s.get("asOf")
+    if cs in ("ice", "equipment", "seasonal", "unavailable"):
+        # No number to be stale. Iced gauges keep reporting "Ice"; that is news.
+        return {"cfs": None, "timestamp": ts, "combined": True,
+                "status": "ice" if cs == "ice" else "offline"}
+    if s.get("stale"):
+        return None
+    if cs == "partial":
+        inflows = [g for g in (s.get("inflows") or []) if isinstance(g, dict)]
+        on = next((g for g in inflows if g.get("status") == "live" and _num(g.get("cfs")) is not None), None)
+        off = next((g for g in inflows if g.get("status") != "live"), None)
+        if not on:
+            return None
+        return {"cfs": float(on["cfs"]), "timestamp": on.get("asOf") or ts, "combined": False,
+                "status": "partial", "name": on.get("name") or "one creek",
+                "off_name": (off or {}).get("name"),
+                "off_word": _INFLOW_OFF.get((off or {}).get("status"), "offline")}
+    if cs is None:
+        gauges = s.get("gauges")
+        if isinstance(gauges, list) and not any(isinstance(g, dict) and _num(g.get("cfs")) is not None
+                                                for g in gauges):
+            return None
     cfs = s.get("combinedCfs")
     if cfs is None:
         return None
@@ -232,7 +282,7 @@ def _streamflow_from_snapshot(snapshot):
     # correctly either way (this path vs. the single-gauge USGS fallback
     # below) instead of always claiming "combined" even when a Worker outage
     # quietly switched the actual reading to a single gauge.
-    return {"cfs": float(cfs), "timestamp": s.get("asOf"), "combined": True}
+    return {"cfs": float(cfs), "timestamp": ts, "combined": True, "status": "live"}
 
 
 def _fetch_streamflow_from_usgs():
