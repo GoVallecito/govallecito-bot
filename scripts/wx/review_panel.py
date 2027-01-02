@@ -1206,6 +1206,7 @@ def run_panel(bundle, text, *, slot, writer_llm, review_llm=None, calibrated=Fal
                                 only_new=[a["fix"] for a in applied])
                 auto["recheck_problem"] = recheck_problem
                 auto["gate"] = [g2_verdict, g2_reasons]
+                auto["text"] = patched
                 auto["blocking_facts"] = [i.get("quote") for i in blocking]
                 record["autopatch"] = auto
                 log(f"panel round {n}: final-round auto-patch applied "
@@ -1247,9 +1248,28 @@ def run_panel(bundle, text, *, slot, writer_llm, review_llm=None, calibrated=Fal
             text = revised
 
     last = history[-1]["ruling"] if history else {}
-    return {"approved": False, "text": text, "title": "", "rounds": history,
+    held_text, note = _held_text(history, text)
+    return {"approved": False, "text": held_text, "title": "", "rounds": history,
             "reason": f"not approved after {rounds} round(s): "
-                      f"{last.get('rationale', 'no ruling')}"}
+                      f"{last.get('rationale', 'no ruling')}{note}"}
+
+
+def _held_text(history, text):
+    """The text to stage for a person when the panel holds the post.
+
+    THE BUG THIS FIXES: a held day staged the writer's round-3 text in
+    site/weather/_pending/, so the draft a person would promote lacked every
+    final-round edit the magistrate had ruled (2026-12-24, 2026-12-30). When
+    the auto-patch ran and the rule gate does not BLOCK the patched text, that
+    patched text is the better starting point, so it is what gets staged. The
+    transcript still shows both, and the objections that held it.
+    """
+    ap = (history[-1].get("autopatch") if history else None) or {}
+    patched = ap.get("text")
+    gate = (ap.get("gate") or [None])[0]
+    if patched and patched != text and gate != G.BLOCK:
+        return patched, " [staged with the final-round edits applied]"
+    return text, ""
 
 
 def transcript(result, bundle, slot):

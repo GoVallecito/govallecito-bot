@@ -17,6 +17,7 @@ The LLM call is injected rather than hardcoded so the whole pipeline is
 testable offline and so swapping providers later touches one function.
 """
 
+import math
 import datetime as _dt
 import json
 import os
@@ -199,6 +200,24 @@ def _lake_forecast_lines(bundle):
     return []
 
 
+def _whole(f):
+    """A band temperature in whole degrees, half up (48.7 -> 49, -5.5 -> -5).
+
+    THE BUG THIS FIXES: the brief printed band temperatures to a tenth
+    ("43.0-48.7F"), and the panel could not agree how a post should round
+    them. On 2026-12-30 round 1 required "43-49" become "43-48" (49 is above
+    48.7) and round 3 required "43-48" go back to "43-49" (48 undershoots
+    48.7). The day was held over one degree. Rounding once, here, gives the
+    writer and every reviewer the same number to quote.
+    """
+    if f is None:
+        return f
+    try:
+        return int(math.floor(float(f) + 0.5))
+    except (TypeError, ValueError):
+        return f
+
+
 def render_bundle(bundle, post_type="school_call"):
     """Turn the bundle into the compact brief the model actually reads."""
     L = []
@@ -344,9 +363,12 @@ def render_bundle(bundle, post_type="school_call"):
         if no_temps:
             A("    temperatures: NOT HERE. Use the VALLECITO (THE LAKE) high and "
               "low above, and only those.")
+        if not no_temps:
+            A("    temperatures: whole degrees, already rounded. Quote them as "
+              "given, never re-round them.")
         for blk in (s.get("blocks") or [])[:8]:
             temp = ("" if no_temps
-                    else f"{blk['temp_f_min']}-{blk['temp_f_max']}F, ")
+                    else f"{_whole(blk['temp_f_min'])}-{_whole(blk['temp_f_max'])}F, ")
             A(f"    {blk['from']} -> {blk['to']}: {temp}"
               f"snow {blk['snow_in']}in, liquid {blk['precip_in']}in, "
               f"gusts {gust_range(blk['gust_mph_max'] or 0)}mph, pop {blk['pop_max']}%")
