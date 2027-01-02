@@ -79,3 +79,50 @@ Review issue opened: https://github.com/GoVallecito/govallecito-bot/issues/255
 Wrote state/forecast-status.md
 exit=0
 
+=== 2027-01-02T08:06:24-07:00 run 53314234123 ===
+NOTE: running at 08:00, inside the 4:00-9:00 window but later than the 4:00 target. Posting anyway, flagged late.
+=== Vallecito forecast: school_call @ 2027-01-02 08:00 MST ===
+snow-line calibration: offset=0.0ft active=False
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+[http] 429, Retry-After 8s
+ABORT -- preconditions not met, posting nothing:
+  - no forecast for durango
+  - no forecast for bayfield
+  - no forecast for vallecito
+Wrote state/forecast-status.md
+exit=0
+
