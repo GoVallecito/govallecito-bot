@@ -150,3 +150,10 @@ Wrote state/forecast-status.md
 logged forecast 2027-01-02-47 for tomorrow's verification
 exit=0
 
+=== 2027-01-02T09:49:20-07:00 run 53327260696 ===
+2027-01-02 09:49 MST is outside every posting window (evening 19:00-22:00, school_call 4:00-9:00 local). Exiting.
+MISS: no school_call went out for 2027-01-02. Recent misses: ['2027-01-01', '2027-01-02']
+[notify] opened miss issue #257
+2027-01-02 09:49 MST is outside every posting window (evening 19:00-22:00, school_call 4:00-9:00 local). Exiting.
+exit=0
+
