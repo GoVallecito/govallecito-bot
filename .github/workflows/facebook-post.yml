@@ -32,7 +32,7 @@ on:
       slot:
         description: "Which slot"
         type: choice
-        options: [school_call, evening]
+        options: [school_call, evening, life_safety]
         default: school_call
       allow_pending:
         description: "Allow a HELD draft from _pending/ (read its panel transcript first)"

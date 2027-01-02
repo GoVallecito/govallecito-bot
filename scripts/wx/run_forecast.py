@@ -367,6 +367,10 @@ def run(slot=None, llm=None, first_30_days=None, site_dir=None, dry_bundle=None,
     if bundle.get("life_safety_alerts") and slot in ("school_call", "evening"):
         events = sorted({a["event"] for a in bundle["life_safety_alerts"]})
         print(f"life-safety alert(s) active {events} -- composing as life_safety")
+        # Remember the slot this run was scheduled for. determine_slot() checks
+        # the ledger under THAT name, so the day must be spent under it too
+        # (see _record_day), or every later run in the window composes again.
+        bundle["scheduled_slot"] = slot
         slot = "life_safety"
 
     if llm is None:
@@ -697,11 +701,22 @@ def _record_day(bundle, slot, verdict):
               f"{bundle.get('post_for_date') or bundle.get('local_date')}. "
               f"The next in-window run for this date will compose normally.")
         return
-    try:
-        _ledger().record(bundle.get("post_for_date") or bundle.get("local_date"),
-                         slot, note=verdict)
-    except Exception as exc:  # noqa: BLE001 -- never lose a post over bookkeeping
-        print(f"[ledger] record failed: {exc}")
+    date = bundle.get("post_for_date") or bundle.get("local_date")
+    # A school call or evening run that became a life-safety post spends the
+    # slot it was scheduled as, as well as life_safety. Jan 1-2 2027: only
+    # life_safety was recorded, determine_slot() kept finding school_call
+    # open, and every hourly run from 5 to 8am composed a new storm post
+    # (three full review panels each), published one at 6am and held another
+    # at 7am, until Open-Meteo rate-limited the 8am run.
+    slots = [slot]
+    scheduled = bundle.get("scheduled_slot")
+    if scheduled and scheduled != slot:
+        slots.append(scheduled)
+    for name in slots:
+        try:
+            _ledger().record(date, name, note=verdict)
+        except Exception as exc:  # noqa: BLE001 -- never lose a post over bookkeeping
+            print(f"[ledger] record failed: {exc}")
 
 
 def _hold_for_review(text, verdict, reasons, bundle, slot, site_dir):
