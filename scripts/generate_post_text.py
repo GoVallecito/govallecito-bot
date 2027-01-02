@@ -619,6 +619,36 @@ def _decide_wildfire_situational_line(fire):
     return show_note, (note if show_note else None)
 
 
+def _fire_value(fire, stage_label, raw_summary):
+    """The fire line's words, shared by the caption and the card.
+
+    THE BUG THIS FIXES: the line was the label plus the county's full summary,
+    cut to the card's 75 characters, so from Dec 2026 every card read "Fire
+    restrictions: Campfires are allowed again, at the lake and on the..." and
+    stopped mid-sentence. When that line does not fit, the card now uses
+    govallecito.com's own approved short strings (restriction.short, the one
+    fire vocabulary the site's pages and its build check use), which are whole
+    sentences: both authorities when they fit together, otherwise the chip
+    naming both stages with a pointer to the site. Never a shorter line that
+    could read safer than the full one. A feed without them keeps the old cut.
+    """
+    full = f"{stage_label}: {raw_summary}" if raw_summary else stage_label
+    if len(full) <= ROW_VALUE_CHAR_BUDGET:
+        return full
+    short = fire.get("short") or {}
+    parts = [p for p in (short.get("county"), short.get("forest")) if isinstance(p, str) and p.strip()]
+    if parts:
+        both = " · ".join(parts)
+        if len(both) <= ROW_VALUE_CHAR_BUDGET:
+            return both
+        chip = short.get("chip")
+        if isinstance(chip, str) and chip.strip():
+            pointed = f"{chip}: details at govallecito.com"
+            if len(pointed) <= ROW_VALUE_CHAR_BUDGET:
+                return pointed
+    return _condense(full, ROW_VALUE_CHAR_BUDGET)
+
+
 def _fire_badge_color(fire):
     if not fire:
         return WARN
@@ -758,7 +788,7 @@ def build_post(conditions, slot, dt=None, image_dest_path=None, force_grounded_d
         # string is exactly what has to fit in the card row -- the caption
         # line then just adds the emoji on top of the same text, so caption
         # and image can never show different fire information.
-        fire_value = _condense(f"{stage_label}: {raw_summary}", ROW_VALUE_CHAR_BUDGET)
+        fire_value = _fire_value(fire, stage_label, raw_summary)
         caption_lines.append(f"🔥 {fire_value}")
         rows.append({
             "icon": "flame",

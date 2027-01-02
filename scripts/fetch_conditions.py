@@ -454,6 +454,9 @@ def _fire_from_snapshot(snapshot):
         # shorter summary here) means whatever's shown is always derived
         # directly from the authoritative source text, never editorialized.
         "restrictions_summary": restriction.get("summary") or restriction.get("note") or "",
+        # govallecito.com's approved short strings per authority (fire-vocab.ts,
+        # published as restriction.short): whole sentences that fit the card.
+        "short": restriction.get("short") if isinstance(restriction.get("short"), dict) else None,
         "source": restriction.get("issuedBy") or restriction.get("governing") or "La Plata County",
         "source_url": restriction.get("sourceUrl") or restriction.get("source") or restriction.get("url") or "",
         "nearby_wildfires": {
