@@ -1,115 +1,8 @@
 {
-  "generatedAt": "2027-01-02T08:54:02-07:00",
-  "count": 56,
+  "generatedAt": "2027-01-02T10:49:40-07:00",
+  "count": 55,
   "truncated": false,
   "posts": [
-    {
-      "title": "Winter Storm Warning for Vallecito",
-      "date": "2027-01-02T08:52:17.724104-07:00",
-      "forDate": "2027-01-02",
-      "postType": "life_safety",
-      "snowLineFt": 6400,
-      "snowLineTrend": "falling",
-      "bands": {
-        "durango": {
-          "elevationFt": 6500,
-          "precipType": "rain/snow line -- could go either way",
-          "label": "Durango and the Animas Valley"
-        },
-        "bayfield": {
-          "elevationFt": 6900,
-          "precipType": "snow",
-          "label": "Bayfield and up the Pine"
-        },
-        "vallecito": {
-          "elevationFt": 7650,
-          "precipType": "snow",
-          "label": "Vallecito and the Florida"
-        },
-        "weminuche": {
-          "elevationFt": 10500,
-          "precipType": "snow",
-          "label": "The high Weminuche"
-        }
-      },
-      "basinPercentOfMedian": 79,
-      "alerts": [
-        "Winter Storm Warning",
-        "Avalanche Watch",
-        "Avalanche Watch"
-      ],
-      "sources": [
-        "CAIC map-layer",
-        "CDOT",
-        "Colorado DWR (CDSS)",
-        "NRCS SNOTEL",
-        "NWS GJT AFD",
-        "NWS alerts",
-        "Open-Meteo bayfield",
-        "Open-Meteo durango",
-        "Open-Meteo vallecito",
-        "Open-Meteo weminuche",
-        "Pass forecast (Open-Meteo)",
-        "USGS NWIS",
-        "govallecito.com lake forecast (Valley Forecaster)"
-      ],
-      "lakeForecast": {
-        "asof": "2027-01-02T15:30:59.025Z",
-        "days": [
-          {
-            "date": "2027-01-02",
-            "high": {
-              "value": 44,
-              "range": null
-            },
-            "low": {
-              "value": 18,
-              "range": [
-                11,
-                21
-              ]
-            }
-          },
-          {
-            "date": "2027-01-03",
-            "high": {
-              "value": 33,
-              "range": [
-                31,
-                37
-              ]
-            },
-            "low": {
-              "value": 10,
-              "range": [
-                3,
-                13
-              ]
-            }
-          },
-          {
-            "date": "2027-01-04",
-            "high": {
-              "value": 35,
-              "range": [
-                33,
-                39
-              ]
-            },
-            "low": {
-              "value": 14,
-              "range": [
-                8,
-                16
-              ]
-            }
-          }
-        ]
-      },
-      "generatedBy": "govallecito-wx",
-      "slug": "2027-01-02-winter-storm-warning-for-vallecito",
-      "body": "01/02/27 8:52am: Morning, it's Saturday. NWS Grand Junction has a Winter Storm Warning out for Vallecito and up (zone COZ019). The NWS text says it runs until 8am Sunday, though the alert feed lists an expiry of 2:15pm today, so check the NWS page for the current end time. Durango and Bayfield are not in that zone.\n\nAt the lake and up the Florida, snow should start early this morning and peak through the afternoon, with 2.7\" possible over the next 48 hours and gusts 35-45 this morning. The Euro and GFS are near 2.7-2.8\", the ICON has 3.5\" and the GEM 4.9\", and the four models sit 0.88\" of liquid apart, so I wouldn't bank on any one number. The lake's forecast is a high of 44 and a low of 18 today (range 11-21).\n\nNWS Denver has two Avalanche Watches out for COZ019, both running until 4pm today. For avalanche conditions, see the CAIC zone forecast: https://avalanche.state.co.us/\n\nCoal Bank on US-550 should see 7-12\" with gusts 55-65, and Wolf Creek on US-160 4-9\" with gusts 45-55, so expect blowing snow up high. That's the forecast, not the road status. Durango (6,500') sits right at the rough snow line near 6,400' and falling, so it could go either way, with most of the snow coming this evening and about an inch over the next 48 hours. Bayfield (6,900') should get snow, 0.7\" or so over the same stretch.\n\nIf you don't need to be up high today, stay low. For closures and chain law, use CDOT: https://www.cotrip.org/\n\nWhere were you planning to be this afternoon?"
-    },
     {
       "title": "Winter Storm Warning Saturday",
       "date": "2027-01-02T06:00:25.445133-07:00",
@@ -215,7 +108,7 @@
       },
       "generatedBy": "govallecito-wx",
       "slug": "2027-01-02-winter-storm-warning-saturday",
-      "body": "01/02/27 6:00am: Morning, it's Saturday. NWS Grand Junction has a Winter Storm Warning out for Vallecito and up (zone COZ019), in effect until 8am Sunday. Two Avalanche Watches for the same zone, issued by NWS Denver, run until 4pm today.\n\nThat covers the Vallecito and Florida zone and the high Weminuche only. Durango and Bayfield (COZ022) are not under the warning.\n\nAt the lake, snow starts early this morning and it looks to keep going through the afternoon and into the evening, with gusts 30-40 until about 5pm. Model totals for the next 48 hours at Vallecito run from 3.4\" on the GFS to 4.9\" on the GEM, and the GEM also has well over twice the liquid the GFS does. I wouldn't pin the lake's total on any one of them, since the Euro and ICON sit in between at 0.63\" and 0.65\" of liquid. govallecito.com has the lake at a high of 42 today, with a low of 19 (range 12-22).\n\nDurango and Bayfield get precipitation starting this morning. Bayfield could see a little snow by late morning, and Durango should turn to snow this evening as it cools. The snow line is a rough estimate near 5,800' and falling through the day, so hold the totals loosely: Durango may pick up 1-2\" and Bayfield 2-3\" over the next 48 hours. Durango's snow comes mostly this evening and Bayfield's from midday into the evening.\n\nThe passes get the worst of it. On US-550, Coal Bank, Molas and Red Mountain are forecast for 5-14\" with gusts 40-60 up high, and Wolf Creek on US-160 for 6-11\" with gusts 45-55. That's the forecast, not the road status. Current closures and chain law: https://www.cotrip.org/\n\nFor avalanche conditions, see the CAIC zone page for our area: https://avalanche.state.co.us/ . I don't interpret it.\n\nWhat's your plan for the day, stay low or stay in?"
+      "body": "01/02/27 6:00am: Morning, it's Saturday. NWS Grand Junction has a Winter Storm Warning out for Vallecito and up (zone COZ019), in effect until 8am Sunday. The warning calls for 6 to 16 inches in the Southwest San Juan Mountains, with gusts as high as 55 mph, and the NWS says travel could be very difficult to impossible. An Avalanche Watch from the Colorado Avalanche Information Center covers the San Juans from 4pm today to 5pm Sunday.\n\nThat covers the Vallecito and Florida zone and the high Weminuche only. Durango and Bayfield (COZ022) are not under the warning.\n\nAt the lake, snow starts early this morning and it looks to keep going through the afternoon and into the evening, with gusts 30-40 until about 5pm. Model totals for the next 48 hours at Vallecito run from 3.4\" on the GFS to 4.9\" on the GEM, and the GEM also has well over twice the liquid the GFS does. I wouldn't pin the lake's total on any one of them, since the Euro and ICON sit in between at 0.63\" and 0.65\" of liquid. govallecito.com has the lake at a high of 42 today, with a low of 19 (range 12-22).\n\nDurango and Bayfield get precipitation starting this morning. Bayfield could see a little snow by late morning, and Durango should turn to snow this evening as it cools. The snow line is a rough estimate near 5,800' and falling through the day, so hold the totals loosely: Durango may pick up 1-2\" and Bayfield 2-3\" over the next 48 hours. Durango's snow comes mostly this evening and Bayfield's from midday into the evening.\n\nThe passes get the worst of it. On US-550, Coal Bank, Molas and Red Mountain are forecast for 5-14\" with gusts 40-60 up high, and Wolf Creek on US-160 for 6-11\" with gusts 45-55. That's the forecast, not the road status. Current closures and chain law: https://www.cotrip.org/\n\nFor avalanche conditions, see the CAIC zone page for our area: https://avalanche.state.co.us/ . I don't interpret it.\n\nWhat's your plan for the day, stay low or stay in?"
     },
     {
       "title": "Dry New Year's Eve, Watch Saturday",
