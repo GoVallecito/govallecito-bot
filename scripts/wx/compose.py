@@ -19,6 +19,7 @@ testable offline and so swapping providers later touches one function.
 
 import datetime as _dt
 import json
+import re
 import os
 
 from . import constants as C
@@ -272,7 +273,10 @@ def render_bundle(bundle, post_type="school_call"):
                 zone_note = "  [COZ022 ONLY, Durango/Bayfield, NOT Vallecito]"
             A(f"  - {a['event']} ({zones}){zone_note}")
             A(f"    {a.get('headline','')}")
-            A(f"    onset {a.get('onset')}  expires {a.get('expires')}")
+            for line in _alert_timing(a, bundle.get("generated_at")):
+                A(f"    {line}")
+            for line in _alert_says(a):
+                A(f"    {line}")
         A("")
     else:
         A("ACTIVE NWS ALERTS: none for COZ019 or COZ022.")
@@ -557,6 +561,72 @@ def render_bundle(bundle, post_type="school_call"):
         A("")
 
     return "\n".join(L)
+
+
+def _local(iso):
+    """An ISO time from the alert feed as a Denver datetime, or None."""
+    if not iso:
+        return None
+    try:
+        t = _dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if t.tzinfo is None:
+        return None
+    return t.astimezone(_tz())
+
+
+def _tz():
+    from zoneinfo import ZoneInfo
+    return ZoneInfo(C.TIMEZONE)
+
+
+def _say(t):
+    return t.strftime("%A %b %-d, %-I:%M%p").replace("AM", "am").replace("PM", "pm")
+
+
+def _alert_says(a):
+    """The alert's own WHAT / IMPACTS lines, word for word and attributed.
+
+    Jan 1 2027: the warning said 8 to 16 inches and "travel could be very
+    difficult to impossible", but the brief printed only the headline, so the
+    post gave the models' 3 to 6" and never the Weather Service's numbers.
+    """
+    text = " ".join((a.get("description") or "").split())
+    out = []
+    for key in ("WHAT", "IMPACTS"):
+        m = re.search(r"\* " + key + r"\.\.\.(.*?)(?=\* [A-Z]+\.\.\.|$)", text)
+        if m and m.group(1).strip():
+            out.append(f"NWS {key} (the Weather Service's own words; if you use "
+                       f"them, attribute them to the NWS and keep them apart "
+                       f"from the model numbers): {m.group(1).strip()}")
+    return out
+
+
+def _alert_timing(a, generated_at):
+    """When an alert starts and ends, in words the writer can't misread.
+
+    The feed's `expires` is when the message is replaced, not when the hazard
+    ends, so it is never offered as an end. An alert whose onset is still
+    ahead is "not yet in effect": on Jan 1 2027 the draft called a warning
+    that began the next morning "in effect" (held after three rounds).
+    """
+    onset, ends = _local(a.get("onset")), _local(a.get("ends"))
+    now = _local(generated_at)
+    out = []
+    if onset and now and onset > now:
+        out.append(f"STARTS {_say(onset)}. NOT YET IN EFFECT: say it starts "
+                   f"then, never that it is in effect now.")
+    elif onset:
+        out.append(f"in effect since {_say(onset)}")
+    else:
+        out.append("start time: not given")
+    if ends:
+        out.append(f"ENDS {_say(ends)}")
+    else:
+        out.append("end time: not given in the alert. Take it from the "
+                   "headline above if it says one, otherwise give no end time.")
+    return out
 
 
 def build_messages(bundle, post_type="school_call", recent_posts=None,

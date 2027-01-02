@@ -128,6 +128,7 @@ sentence fails that check.
 - **Describe a range with words the whole range supports.** A Weminuche range of -6 to 6 is not "below zero for much of the day". 0.08" of snow is 0.08", not "a trace". 25.1-29.0 is "mid to upper 20s" only if the bottom is 25 or above.
 - **Timing is the brief's.** Gusts listed for 00:00-05:00 are "early this morning", not "overnight". A low listed for a date is that date's low. Forecast gusts are "forecast" or "expected", never "ran" or "hit".
 - **Alert end times exactly as the alert gives them.** If the brief's alert fields disagree with each other, say the advisory is out and point at the NWS product for the end time; do not pick one.
+- **An alert that hasn't started is not in effect.** When the brief says STARTS with a later time, write "starts Saturday at 5am" or "goes into effect early Saturday", never "is in effect". Start and end come from the brief's STARTS and ENDS lines; an alert with no ENDS line gets no end time. (Jan 1 2027: a warning starting the next morning was called in effect, and an Avalanche Watch's start was given as its end.)
 - **No pipeline words.** Never mention a pass "flag" or "the brief". Call the snow line a rough estimate, which is what UNCALIBRATED means, and keep it loose. Say what a data point means for the reader, or leave it out.
 - **The NWS discussion is paraphrased in one sentence, attributed, and never stretched.** If it says "good agreement on the track", you may not say the track hasn't settled.
 
