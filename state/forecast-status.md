@@ -1,39 +1,38 @@
 # Forecast run: held for review
 
-When: 2027-01-01T08:02:45-07:00 (Mountain)
+When: 2027-01-02T05:02:32-07:00 (Mountain)
 Slot: `life_safety`
-heldDays: 1
+heldDays: 2
 
 ## Detail
 
 ```
-review panel: not approved after 3 round(s): The facts mostly match the brief, but the Avalanche Watch expiry is wrong: the brief gives 2027-01-02T16:00, which is Saturday 4pm, and the draft says Sunday. That is a safety-relevant error that must be fixed. The gate's temperature flag is a misfire, since Saturday's 40 (38-44) matches the brief's Saturday line and Friday's numbers are quoted exactly. The avalanche mention only names the watch and links CAIC, so it is acceptable.
-draft prints the site's lake high as a bare value ('51', in "The lake's forecast is a high of 51 today, with Saturday at a high of 40 and a low of 19.") and never shows the spread behind any lake figure; govallecito.com gives 49-55 for it -- print the range beside the number, as the 12-22 and 12-25 posts did
+review panel: not approved after 3 round(s): The post's warning end time is unsafe to state: the brief contradicts itself (8am Jan 3 in the header text versus a 2:15pm structured expiry), so the fix defers readers to the NWS text for the end time. The pass gust range overstated Coal Bank and Red Mountain, which the brief gives as 45-55. The gate's avalanche flag is acceptable: the draft links CAIC and doesn't interpret danger, and the alert expiries (4pm today) match the brief. The Avalanche Watch line stands as is. Everything else is advisory polish, so with these two edits the post is safe to publish.
 active life-safety alert(s): ['Winter Storm Warning']
 mentions avalanche conditions -- link CAIC, never interpret
 ```
 
 ## What the data looked like
 
-- Snow line: 5750
-- Alerts: ['Winter Storm Warning', 'Avalanche Watch']
+- Snow line: 6100
+- Alerts: ['Winter Storm Warning', 'Avalanche Watch', 'Avalanche Watch']
 - Missing sources: none
 - Pass forecast: built
 
 ## Draft
 
 ```
-01/01/27 8:00am: A Winter Storm Warning from NWS Grand Junction is in effect for Vallecito and up (COZ019), issued January 1 at 6:31am and running until 8:00am Sunday morning. An Avalanche Watch for the same zone, out of NWS Denver, runs until 4:00pm Sunday.
+01/02/27 5:00am: Morning, it's Saturday. NWS Grand Junction has a Winter Storm Warning out for Vallecito and up (COZ019), and it covers only that zone, not Durango or Bayfield. It runs until 8am Sunday, January 3, per the NWS text, and the NWS Grand Junction warning text has the full details.
 
-This covers Vallecito, the Florida and the high Weminuche only. Durango and Bayfield (COZ022) are not under the warning. The warning's onset is 5:00am Saturday. Today should stay dry and mild.
+The Euro, GFS, ICON and GEM all have snow at the lake, with 3.5" to 5" of it in the next 48 hours, though the GEM is carrying 1.27" of liquid against 0.52" on the GFS. Most of it falls from early this morning into tonight. govallecito.com has the lake at a high of 40 (range 38-44) and a low of 19 (range 12-22) today. Gusts of 25-35 are forecast up at the lake this morning, and 40-50 in the high Weminuche.
 
-The forecast puts snow at Vallecito from early Saturday morning through the day and into Saturday night. The Euro shows 3.33", the GFS 6.17", the ICON 3.25" and the GEM 2.95". That's a wide spread, so I wouldn't lean on any one total (the GFS is the wet outlier and the Euro, ICON and GEM cluster near 3"). The snow line is a rough, uncalibrated estimate near 5,750', falling from about 6,250' toward 4,800' on Saturday, so hold it loosely.
+Two Avalanche Watches from NWS Denver are also out for COZ019, both through 4pm today. I don't interpret avalanche danger, so check CAIC for that.
 
-The lake's forecast is a high of 51 (range 49-55) and a low of 19 (range 12-21) today, then a high of 40 (range 38-44) and a low of 19 (range 12-22) Saturday. Gusts of 40-50 are in the forecast for Bayfield and up the Pine on Saturday morning, and Wolf Creek is forecast to see gusts of 50-60.
+The passes get the most: Coal Bank 7-12", Molas 4-9", Red Mountain 7-13" and Wolf Creek 7-13", with gusts of 40-50 on Molas and 45-60 on the others, so blowing snow is the thing to plan around. Travel on the passes looks like it'll be hard today and tonight.
 
-The passes are the bigger story. The three US-550 passes close as a unit, and they look like Coal Bank 7-13", Red Mountain 5-9" and Molas 3-6", with gusts 35-50. Wolf Creek on the 160 looks like 6-11". If you've got travel planned Saturday, get it done today.
+In Durango it's rain turning to snow this evening; up the Pine some snow can start this morning. The 48-hour snow forecast is 0.74" in the Animas Valley and 2.98" up the Pine, with a rough snow line near 6,100 ft and falling, and I'd hold all of these totals loosely (the GEM and GFS are more than half an inch of liquid apart, and the snow line is an uncertain estimate).
 
-Current closures and chain law are at https://www.cotrip.org/. For the avalanche forecast, see the Colorado Avalanche Information Center (https://avalanche.state.co.us); I'm not interpreting it here.
+Current closures and chain law: https://www.cotrip.org/ and the NWS Grand Junction warning text.
 
-Who's changing their Saturday plans around this one?
+Who's got to be on the road up the Florida today?
 ```
